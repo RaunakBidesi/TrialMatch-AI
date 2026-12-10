@@ -4,7 +4,7 @@ import pytest
 from conftest import sign_in
 from app import store,main
 
-# plan1.1 S1: seeded p1-p5 were removed; the same people are dataset patients 90007-90011 (expected_outcomes.json).
+# seeded p1-p5 were removed; the same people are dataset patients 90007-90011 (expected_outcomes.json).
 # p1 Eleanor Brooks -> TM-00090007 (FAIL: prior transplant) · p2 Olivia Chen -> TM-00090008 (FAIL: FLT3)
 # p3 Noah Williams -> TM-00090009 (UNKNOWN: stale ECOG, no FAIL) · p4 James Wilson -> TM-00090010
 def create(c,patient='TM-00090007',trial='AML-204'):
@@ -61,7 +61,7 @@ def test_non_admin_access(env,role):
     assert c.get('/api/db/status').status_code==403
     assert c.get('/api/system').status_code==403
     assert c.post('/api/users',json={'name':'Test User','email':'a@example.com','role':'admin','password':'long-test-password'}).status_code==403
-    d=c.get('/api/state').json();assert not d['users'];assert len(d['patients'])==0   # plan1.1 S1: nothing seeded; snapshots appear only when screenings start
+    d=c.get('/api/state').json();assert not d['users'];assert len(d['patients'])==0   # nothing seeded; snapshots appear only when screenings start
 
 def test_admin_no_clinical_data(env):
     c=sign_in(env,'admin');d=c.get('/api/state').json()
@@ -335,7 +335,7 @@ def test_failed_sign_ins_are_counted_twice_in_a_row(env):
         assert client.post('/api/auth/login',json={'email':email,'password':'wrong-password-123','role':'crc'}).status_code==401
 
 def test_dataset_is_the_only_patient_source(env,dataset,monkeypatch):
-    """plan1.1 S1.2: no seeded fallback. Without the dataset the clinical write path says so (503); with it, old seed ids are unknown."""
+    """no seeded fallback. Without the dataset the clinical write path says so (503); with it, old seed ids are unknown."""
     c=sign_in(env,'crc')
     r=c.post('/api/screenings',json={'patient':'TM-00090007','trial':'AML-204'})
     assert r.status_code==503 and r.json()['detail']=='Patient dataset not configured: set PROJECT_DATABASE_URL'
@@ -351,7 +351,7 @@ def test_dataset_is_the_only_patient_source(env,dataset,monkeypatch):
         assert [r[0] for r in con.execute('SELECT id FROM trials')]==['AML-204']
 
 def test_ready_for_outreach_only_when_every_criterion_passes(ds):
-    """plan1.1 S3 (report §5/§10): CRC_REVIEWED -> READY_FOR_OUTREACH by a coordinator only when all criteria PASS."""
+    """Midterm report §5/§10: CRC_REVIEWED -> READY_FOR_OUTREACH by a coordinator only when all criteria PASS."""
     env,dataset=ds
     assert dataset['expected']['patients']['90001']['expected']==['PASS']*7
     c=sign_in(env,'crc')
@@ -377,7 +377,7 @@ def test_ready_for_outreach_only_when_every_criterion_passes(ds):
     r=move(c,ready,'PENDING_MD_REVIEW');assert r.status_code==200 and r.json()['status']=='PENDING_MD_REVIEW'   # coordinator may still escalate
 
 def test_rate_limit_buckets_follow_the_client_behind_a_proxy(env,monkeypatch):
-    """plan1.1 S5.1: behind a hosting proxy every request comes from the proxy; with TRUSTED_PROXY_HOPS=1 the
+    """behind a hosting proxy every request comes from the proxy; with TRUSTED_PROXY_HOPS=1 the
     proxy-appended X-Forwarded-For entry identifies the client, and a client-supplied entry cannot spoof it."""
     from starlette.requests import Request
     def req(xff,peer='10.0.0.1'):
@@ -395,7 +395,7 @@ def test_rate_limit_buckets_follow_the_client_behind_a_proxy(env,monkeypatch):
     assert c.post('/api/auth/login',json={'email':'y@example.com','password':'wrong-password','role':'crc'},headers={'X-Forwarded-For':'198.51.100.2'}).status_code==401   # client B has its own bucket
 
 def test_session_reports_whether_the_ai_model_is_available(env,monkeypatch):
-    """plan1.1 S5.3: hosted builds run with AI_PROVIDER=disabled; the browser learns it at sign-in and disables Ask."""
+    """hosted builds run with AI_PROVIDER=disabled; the browser learns it at sign-in and disables Ask."""
     client,accounts=env;email,pwd=accounts['crc']
     monkeypatch.setenv('AI_PROVIDER','disabled')
     r=client.post('/api/auth/login',json={'email':email,'password':pwd,'role':'crc'})
@@ -404,7 +404,7 @@ def test_session_reports_whether_the_ai_model_is_available(env,monkeypatch):
     assert client.get('/api/auth/me').json()['ai_enabled'] is True
 
 def test_scale_benchmark_is_admin_only_and_served_from_the_saved_file(env):
-    """plan1.1 S7.5: GET /api/admin/benchmarks returns docs/reports/benchmarks-scale.json unchanged, to admins only."""
+    """GET /api/admin/benchmarks returns docs/reports/benchmarks-scale.json unchanged, to admins only."""
     import json as _json
     from pathlib import Path as _P
     client,accounts=env
@@ -416,7 +416,7 @@ def test_scale_benchmark_is_admin_only_and_served_from_the_saved_file(env):
     r=client.get('/api/admin/benchmarks');assert r.status_code==200 and r.json()==saved
 
 def test_case_notes_roles_versions_limits_and_audit(ds):
-    """plan1.1 S8b: crc and pi append notes to a case; version-checked; length-limited; audited; text stored as typed."""
+    """crc and pi append notes to a case; version-checked; length-limited; audited; text stored as typed."""
     env,_=ds
     c=sign_in(env,'crc');s=create(c,'TM-00090002')
     note=lambda cl,sc,text:cl.post(f"/api/screenings/{sc['id']}/notes",json={'text':text,'version':sc['version']})

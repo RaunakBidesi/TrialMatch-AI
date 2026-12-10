@@ -196,7 +196,7 @@ def test_precomputed_queue_matches_csv(ds):
 def test_workflow_from_dataset_patient_to_pi_approval(ds):
     env, _ = ds
     c = sign_in(env, 'crc')
-    # plan1.1 S1: no seeded trial rows exist; store an outdated AML-204 snapshot so the synchronization path is exercised
+    # no seeded trial rows exist; store an outdated AML-204 snapshot so the synchronization path is exercised
     with store.db(True) as con:
         con.execute('INSERT INTO trials VALUES(?,?)', ('AML-204', json.dumps({'id': 'AML-204', 'protocol_version': 'old-v1', 'criteria': [], 'status': 'Recruiting', 'title': 'outdated'})))
     r = c.post('/api/screenings', json={'patient': 'TM-00090001', 'trial': 'AML-204'})
@@ -293,7 +293,7 @@ def test_patient_level_reads_are_audited(ds):
 
 
 def test_existing_workflow_rows_load_and_move_with_or_without_the_dataset(env, dataset, monkeypatch):
-    """plan1.1 S1.2(c): a screening that already exists (TM-00090001) keeps loading and moving through the workflow,
+    """A screening that already exists (TM-00090001) keeps loading and moving through the workflow,
     also when the dataset is not configured (the workflow store holds its own patient/trial snapshots)."""
     monkeypatch.setenv('PROJECT_DATABASE_URL', 'sqlite:///' + dataset['db'].as_posix())
     c = sign_in(env, 'crc')

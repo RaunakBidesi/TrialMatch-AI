@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Remove the legacy seeded demo records from the workflow store (plan1.1 S2). Dry run unless --apply.
+"""Remove the legacy seeded demo records from the workflow store. Dry run unless --apply.
 
-Before plan1.1 the workflow store was seeded with 5 demo patients (p1-p5: Eleanor Brooks, Olivia Chen, Noah Williams,
+Before release 2.0 the workflow store was seeded with 5 demo patients (p1-p5: Eleanor Brooks, Olivia Chen, Noah Williams,
 James Wilson, Amara Patel) and 4 one-criterion demo trials. The same patients exist in the dataset as 90007-90011 and
 the trial codes exist there with full criteria, so the seeded copies are duplicates.
 
@@ -91,7 +91,7 @@ def run(apply=False, backup_dir=None):
         for t in rows['trials']:
             con.execute('DELETE FROM trials WHERE id = ?', (t['id'],))
         store.audit(con, 'system', 'Legacy demo records removed', 'workspace',
-                    json.dumps(dict(what, reason='Seeded demo duplicates of dataset patients 90007-90011 and one-criterion demo trials (plan1.1 S2)'),
+                    json.dumps(dict(what, reason='Seeded demo duplicates of dataset patients 90007-90011 and one-criterion demo trials'),
                                sort_keys=True), 'system')
         return 0, what, path
 

@@ -1,4 +1,4 @@
-"""plan1.1 S11: the project page has every rubric section, its generated blocks are current, prose numbers match
+"""the project page has every rubric section, its generated blocks are current, prose numbers match
 their JSON sources, and the published HTML opens in Chromium with the three sample sign-ins."""
 import importlib.util, json, re
 from pathlib import Path

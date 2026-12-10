@@ -20,7 +20,7 @@ data_pipeline/output-smoke/
 data_pipeline/output-reference/
 data_pipeline/output-scale-*/
 
-# Generated project page with filled-in sign-ins (plan1.1 S11)
+# Generated project page with filled-in sign-ins
 publish/
 
 # Test artifacts

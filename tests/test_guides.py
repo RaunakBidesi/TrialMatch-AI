@@ -1,4 +1,4 @@
-"""plan1.1 S10: the role guides and the user-guide index."""
+"""the role guides and the user-guide index."""
 import re
 from pathlib import Path
 import pytest

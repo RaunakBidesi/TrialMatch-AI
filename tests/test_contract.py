@@ -1,4 +1,4 @@
-"""plan1.1 S4: static contract between the browser (app/app.js), the server (app/main.py) and the docs (docs/API.md).
+"""static contract between the browser (app/app.js), the server (app/main.py) and the docs (docs/API.md).
 
 Catches drift such as the UI calling an endpoint that no longer exists, an endpoint missing from the API reference,
 a workflow status without a label, or a page that a role can navigate to but is not allowed to open.
@@ -94,7 +94,7 @@ def test_system_status_text_matches_what_is_built():
 
 
 def test_role_permissions_page_matches_the_workflow_rules():
-    """plan1.1 S3 (verifier finding): the admin 'Role permissions' page must describe the rules the server enforces."""
+    """The admin 'Role permissions' page must describe the rules the server enforces."""
     crc = re.search(r"\{role:'Coordinator \(CRC\)'.*?\]\]\}", JS, re.S).group(0)
     pi = re.search(r"\{role:'Investigator \(PI / Sub-I\)'.*?\]\]\}", JS, re.S).group(0)
     assert "['Mark READY_FOR_OUTREACH (every criterion PASS)','Allowed']" in crc

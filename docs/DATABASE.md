@@ -13,9 +13,122 @@ TrialMatch AI uses PostgreSQL (Supabase) with **two separate schemas**, plus a S
 
 The normalized relational design from the midterm, implemented as 12 tables (layout **v2**; v1 lacked names, protocol codes and freshness windows). How the rows are generated: [`../data_pipeline/README.md`](../data_pipeline/README.md); the actual figures: [DATA-PROFILE.md](DATA-PROFILE.md); the design rationale: [DATA-SPEC.md](DATA-SPEC.md).
 
-![Entity relationship diagram](images/er-diagram.png)
+```mermaid
+erDiagram
+    FACILITY ||--o{ PROVIDER : employs
+    FACILITY ||--o{ ENCOUNTER : hosts
+    FACILITY ||--o{ APP_USER : "has staff"
+    PROVIDER ||--o{ ENCOUNTER : sees
+    PROVIDER ||--o{ CLINICAL_EVENT : records
+    PATIENT ||--o{ ENCOUNTER : has
+    PATIENT ||--o{ CLINICAL_EVENT : has
+    PATIENT ||--o{ CLINICAL_NOTE : has
+    PATIENT ||--o{ GENOMIC_RESULT : has
+    PATIENT ||--o{ SCREENING_RESULT : "screened in"
+    ENCOUNTER ||--o{ CLINICAL_EVENT : contains
+    TRIAL ||--o{ ELIGIBILITY_CRITERION : defines
+    TRIAL ||--o{ SCREENING_RESULT : "screens for"
+    SCREENING_RESULT ||--o{ SCREENING_EVIDENCE : "backed by"
+    ELIGIBILITY_CRITERION ||--o{ SCREENING_EVIDENCE : "evaluated in"
 
-> The diagram is the midterm design. v2 adds columns to it: `patient.display_name`, `patient.primary_diagnosis`, `trial.protocol_code`, `eligibility_criterion.max_age_days`, `screening_result.engine_version`, `screening_result.as_of`. The table/relationship structure is unchanged.
+    FACILITY {
+        bigint facility_id PK
+        varchar name
+        varchar facility_type
+        varchar state
+    }
+    PROVIDER {
+        bigint provider_id PK
+        bigint facility_id FK
+        varchar specialty
+        varchar npi
+    }
+    PATIENT {
+        bigint patient_id PK
+        varchar mrn "TM-00000000"
+        varchar display_name
+        date date_of_birth
+        varchar sex
+        boolean deceased_flag
+        varchar primary_diagnosis "AML MDS ALL ..."
+    }
+    ENCOUNTER {
+        bigint encounter_id PK
+        bigint patient_id FK
+        timestamp encounter_date
+        varchar encounter_type
+        bigint facility_id FK
+        bigint provider_id FK
+    }
+    CLINICAL_EVENT {
+        bigint event_id PK
+        bigint patient_id FK
+        timestamp event_date
+        varchar event_type "DIAGNOSIS LAB VITAL ..."
+        varchar diagnosis_code
+        varchar lab_code
+        decimal lab_value
+        varchar medication_code
+        varchar procedure_code
+        bigint encounter_id FK
+    }
+    CLINICAL_NOTE {
+        bigint note_id PK
+        bigint patient_id FK
+        timestamp note_date
+        varchar note_type
+        text note_text
+    }
+    GENOMIC_RESULT {
+        bigint genomic_id PK
+        bigint patient_id FK
+        timestamp test_date
+        varchar gene
+        varchar variant
+        varchar result
+    }
+    TRIAL {
+        bigint trial_id PK
+        varchar nct_id
+        varchar protocol_code "AML-204"
+        varchar phase
+        varchar condition
+        varchar status
+    }
+    ELIGIBILITY_CRITERION {
+        bigint criterion_id PK
+        bigint trial_id FK
+        varchar criterion_type
+        varchar structured_field
+        varchar operator
+        varchar value
+        int max_age_days "freshness window"
+    }
+    SCREENING_RESULT {
+        bigint screening_id PK
+        bigint patient_id FK
+        bigint trial_id FK
+        decimal match_score
+        varchar screening_status
+        varchar engine_version
+        date as_of
+    }
+    SCREENING_EVIDENCE {
+        bigint evidence_id PK
+        bigint screening_id FK
+        bigint criterion_id FK
+        varchar result "PASS FAIL UNKNOWN"
+        varchar source_type
+        bigint source_id
+    }
+    APP_USER {
+        bigint user_id PK
+        bigint facility_id FK
+        varchar role
+    }
+```
+
+The diagram is the final v2 schema (source: [images/er-diagram-v2.mmd](images/er-diagram-v2.mmd)). Compared with the midterm design ([images/er-diagram.png](images/er-diagram.png), v1), v2 adds `patient.display_name`, `patient.primary_diagnosis`, `trial.protocol_code`, `eligibility_criterion.max_age_days`, `screening_result.engine_version` and `screening_result.as_of`; the table/relationship structure is unchanged.
 
 ### Tables and sizes (default scale)
 
@@ -87,12 +200,64 @@ The v1 tables (uniform random data, no names) are incompatible with v2's columns
 
 ## 2. Application schema — `trialmatch_app`
 
+```mermaid
+erDiagram
+    USERS ||--o{ SESSIONS : "signs in"
+    PATIENTS ||--o{ SCREENINGS : "screened in"
+    TRIALS ||--o{ SCREENINGS : "screens for"
+    SCREENINGS ||--o{ DECISIONS : "decided by PI"
+
+    USERS {
+        text id PK
+        text email UK
+        text role "crc pi admin"
+        int active
+        text hash "scrypt + salt"
+    }
+    SESSIONS {
+        text token PK "sha256 of the cookie token"
+        text user_id FK
+        float expires
+        text csrf
+    }
+    PATIENTS {
+        text id PK "MRN"
+        text payload "snapshot from trialmatch_project"
+    }
+    TRIALS {
+        text id PK "protocol code"
+        text payload "criteria snapshot"
+    }
+    SCREENINGS {
+        text id PK
+        text patient FK
+        text trial FK
+        text payload "status, criteria, version, notes"
+    }
+    DECISIONS {
+        bigint id PK
+        text screening FK
+        text payload "PI decision + rationale"
+    }
+    AUDIT {
+        bigint id PK
+        text payload
+        text prev "previous hash"
+        text hash "sha256(prev + payload)"
+    }
+    ATTEMPTS {
+        text key PK "email: or ip:"
+        int count
+        float until
+    }
+```
+
 | Table | Purpose | Notes |
 |---|---|---|
 | `users` | Accounts | `role` ∈ `crc` / `pi` / `admin` (CHECK); `active` 0/1; `hash` = `salt:scrypt` |
 | `sessions` | Server-side sessions | Primary key is the **SHA-256 of the cookie token**, never the raw token; stores CSRF token and expiry |
-| `patients` | The seeded synthetic patients | `id`, JSON `payload` |
-| `trials` | The seeded synthetic trials + criteria | `id`, JSON `payload` |
+| `patients` | Snapshots of dataset patients that entered the workflow (evidence frozen when screened) | `id` (`TM-…`), JSON `payload` |
+| `trials` | Snapshots of dataset trials and their criteria used by a screening | `id` (protocol code), JSON `payload` |
 | `screenings` | One per patient/trial pair | FKs to patients/trials, `UNIQUE(patient, trial)`, JSON `payload` (criteria snapshot, status, version) |
 | `decisions` | PI medical decisions | FK to screenings |
 | `audit` | Append-only audit log | `payload`, `prev`, `hash`; a trigger raises on any `UPDATE`/`DELETE` |

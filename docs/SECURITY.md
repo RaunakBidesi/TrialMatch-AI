@@ -9,19 +9,19 @@ TrialMatch AI is a **synthetic-data evaluation application**. It is built with h
 - Passwords hashed with **scrypt** (`n=16384, r=8, p=1`, 16-byte random salt); constant-time comparison; a dummy hash is checked for unknown emails to blunt user enumeration.
 - Server-side sessions: random 256-bit cookie token, only its **SHA-256** is stored. Cookie is `HttpOnly`, `SameSite=Strict`, `Secure` when `COOKIE_SECURE=true`. Absolute 30-minute lifetime (`SESSION_MINUTES`) — not an idle timeout.
 - Sessions are revoked on password change, role/activation change and logout.
-- Sign-in throttling: 10 failures per email and 50 per IP per 15 minutes → `429`.
+- Sign-in throttling: 10 failures per email and 50 per IP per 15 minutes → `429`. Behind a reverse proxy (Render) the client IP is read from `X-Forwarded-For`, trusting only `TRUSTED_PROXY_HOPS` entries from the right, so a client cannot spoof a fresh bucket.
 - Passwords must be ≥ 14 characters (change and user creation).
 
 ### Authorization
 - Three roles enforced **on the server** for every endpoint; denials are audited.
-- Administrators cannot read clinical records or use the Copilot; coordinators cannot authorize outreach; only PIs can make medical decisions or record source reviews.
+- Administrators cannot read clinical records or use the Copilot; coordinators can mark a case ready for outreach only when every criterion is `PASS` (anything else goes to the investigator); only PIs can make medical decisions or record source reviews.
 - Workflow transitions are validated against an allow-list; PI approval requires every criterion `PASS`.
 
 ### Request protection
 - CSRF token required on authenticated mutations; `Origin` must match the app origin (or `PUBLIC_ORIGIN`); `Sec-Fetch-Site: cross-site` rejected; no wildcard CORS.
 - JSON-only mutations, 32 KB body cap enforced on streamed/chunked bodies, strict Pydantic models that reject unknown fields.
 - Responses carry a strict CSP (`script-src 'self'`, no inline scripts), `X-Frame-Options: DENY`, `nosniff`, `no-referrer`, `no-store`; HSTS when secure cookies are on.
-- Only `index.html` and `app.js` are served; Python source and seed data are not exposed. UI text is escaped; no `eval`/inline handlers (enforced by a test).
+- Only `index.html` and `app.js` are served; Python source and configuration are not exposed. UI text is escaped; no `eval`/inline handlers (enforced by a test).
 - Audit CSV export neutralizes spreadsheet formula injection.
 
 ### Data & integrity

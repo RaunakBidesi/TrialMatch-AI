@@ -13,7 +13,7 @@ def test_html_identifiers_and_no_inline_execution():
     assert len(p.ids)==len(set(p.ids));assert not p.events
     assert 'id="systemStatus"' in (ROOT/'app/index.html').read_text(encoding='utf-8')
 def test_no_seeded_patients_or_trials():
-    # plan1.1 S1: the 5 seeded demo patients duplicated dataset patients 90007-90011; patients/trials now come only from the dataset
+    # the 5 seeded demo patients duplicated dataset patients 90007-90011; patients/trials now come only from the dataset
     assert not (ROOT/'app/seed.json').exists()
     for f in ['app/store.py','app/main.py','app/app.js','scripts/launch.py']:
         text=(ROOT/f).read_text(encoding='utf-8')

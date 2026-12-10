@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live end-to-end run against Supabase in a real browser (plan1.1 S9).
+"""Live end-to-end run against Supabase in a real browser.
 
 Starts the app locally on the configured Supabase stores (.env; AI disabled), signs in with the demo accounts from
 data/demo-sign-ins.txt (never printed) and drives every role through the real UI:
@@ -10,7 +10,7 @@ data/demo-sign-ins.txt (never printed) and drives every role through the real UI
   PI     sees both (the READY case read-only) and medically excludes the pending one through the decision dialog.
   Admin  dashboard, users, Performance at scale; the audit chain must stay valid.
 
-WRITES TO SUPABASE (approved, plan1.1 U7): two screenings, their transitions, one note, one PI decision and the audit
+WRITES TO SUPABASE: two screenings, their transitions, one note, one PI decision and the audit
 rows. Every rationale/note starts with "[E2E test <date>]". Screenshots go to docs/images/guide/ (for the role guides).
 
     python scripts/e2e_live.py [--output docs/evidence/e2e-live.json]

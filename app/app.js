@@ -101,7 +101,7 @@ const permData=[
 function renderPermissions(){document.getElementById('permissionCards').innerHTML=permData.map(d=>`<div class="panel"><div class="panelhead"><h3>${d.role}</h3></div><div class="panelbody"><p class="tiny muted" style="margin-top:0">${d.desc}</p>${d.items.map(x=>`<div class="permission"><span>${x[0]}</span><b class="${x[1]==='Denied'?'cross':'check'}">${x[1]}</b></div>`).join('')}</div></div>`).join('')}
 function renderAudit(){let q=(document.getElementById('auditSearch')?.value||'').toLowerCase(),f=document.getElementById('auditType')?.value||'all';document.getElementById('auditRows').innerHTML=audit.filter(a=>(a.actor+' '+a.action+' '+a.record+' '+a.details).toLowerCase().includes(q)&&(f==='all'||a.type===f)).map(a=>`<tr><td>${a.time}</td><td>${a.actor}</td><td><b>${a.action}</b></td><td>${a.record}</td><td style="white-space:normal;min-width:180px">${a.details}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No audit events match.</td></tr>'}
 function exportAudit(){let rows=[['Timestamp','Actor','Action','Record','Details'],...(rawState.audit||[]).map(a=>[a.time,a.actor,a.action,a.record,a.details])];let csv=rows.map(r=>r.map(v=>{v=String(v);if(/^[=+@\-\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='trialmatch-audit-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-// plan1.1 S7.5: the saved 10K/100K/1M benchmark. Every value from the file is escaped.
+// the saved 10K/100K/1M benchmark. Every value from the file is escaped.
 async function renderScale(){const box=document.getElementById('scaleReport');if(!box)return;box.innerHTML='<div class="empty">Loading…</div>';
  let d;try{d=await api('/api/admin/benchmarks');}catch(e){box.innerHTML='<div class="notice">'+escapeHTML(e.message)+'</div>';return;}
  const E=escapeHTML,S=d.scales||[],ms=x=>!x?'n/a':x.timed_out?'> '+E(Math.round(x.limit_ms/1000))+' s (stopped)':E(Number(x.execution_ms).toFixed(2));
@@ -152,7 +152,7 @@ async function api(path,payload,method='POST',timeoutMs=150000){
 async function loadState(){rawState=await api('/api/state');const d=safe(rawState);({patients,trials,screenings,users,audit,decisions}=d);if(!pBy(activePatient))activePatient=patients[0]?.id||'';if(!sBy(activeScreen))activeScreen=screenings[0]?.id||'';for(let t of trials)t.matches=screenings.filter(s=>s.trial===t.id).length;}
 async function enterWorkspace(){await loadState();clearTimeout(sessionTimer);sessionTimer=setTimeout(()=>{clearWorkspace();toast('Session expired. Sign in again.');},Math.max(0,sessionExpires*1000-Date.now()));currentRole=sessionUser.role;let r=roleInfo[currentRole];r.name=sessionUser.name;r.initials=sessionUser.name.split(' ').map(x=>x[0]).slice(0,2).join('');for(let id of ['sideAvatar','topAvatar','workspaceAvatar'])document.getElementById(id).textContent=r.initials;for(let id of ['sideName','topName'])document.getElementById(id).textContent=r.name;document.getElementById('sideRole').textContent=r.label;document.getElementById('topRole').textContent=r.short;document.getElementById('workspaceRole').textContent=roleLabels[currentRole];document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='';document.querySelector('.ai-launch').style.display=currentRole==='admin'?'none':'flex';renderNav();go(allowed[currentRole][0]);refreshServiceStatus();}
 function clearWorkspace(){clearTimeout(sessionTimer);clearInterval(dashboardTimer);document.getElementById('dashAuto').checked=false;for(const id of ['patientChart','piPatientChart','screenDossier','piEvidence','crcRecent','queueRows','trialRows','decisionRows','piQueueRows','piHomeQueue','piRecentDecisions','auditRows','userRows','adminMetrics','dashRecent','dashChart','dashRoles','dashWorkflow','dashServices','systemStatus'])document.getElementById(id).textContent='';sessionExpires=0;csrf='';sessionUser=null;currentRole=null;rawState={};activePatient='';activeScreen='';patients=[];trials=[];screenings=[];users=[];audit=[];decisions=[];document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('navigation').innerHTML='';document.getElementById('aiPanel').classList.remove('open');document.querySelector('.ai-launch').style.display='none';document.getElementById('aiMessages').textContent='';document.getElementById('aiPatient').innerHTML='';document.getElementById('aiTrial').innerHTML='';closeModal();}
-// plan1.1 S8b: operational case notes. Note text is stored as typed and escaped by safe() when the state loads
+// operational case notes. Note text is stored as typed and escaped by safe() when the state loads
 async function addNote(id){const el=document.getElementById('noteText'),text=(el&&el.value||'').trim();if(text.length<3)return toast('A note needs at least 3 characters.');try{await api('/api/screenings/'+id+'/notes',{text,version:sBy(id).version});await loadState();renderPage(currentPage);toast('Note added.');}catch(e){toast(e.message);await loadState();renderPage(currentPage);}}
 async function moveScreen(id,status,rationale){try{await api('/api/screenings/'+id+'/transition',{status,rationale,version:sBy(id).version});await loadState();closeModal();renderNav();renderPage(currentPage);toast('Decision persisted.');}catch(e){toast(e.message);await loadState();renderPage(currentPage);}}
 async function updateUser(i,role,active){try{await api('/api/users/'+users[i].id,{role,active},'PATCH');toast('Access updated; sessions revoked.');}catch(e){toast(e.message);}await loadState();renderUsers();}
@@ -188,14 +188,14 @@ api('/api/auth/me').then(async d=>{csrf=d.csrf;sessionUser=d.user;sessionExpires
 
 // ============================================================================
 // Synthetic EHR dataset (trialmatch_project): directory, chart, trials, candidates, Copilot selectors.
-// Active when GET /api/clinical/status says configured; otherwise clinical pages show the DS_OFF notice (no seeded data, plan1.1 S1).
+// Active when GET /api/clinical/status says configured; otherwise clinical pages show the DS_OFF notice (no seeded data).
 // Every interpolated value is escaped with h().
 // ============================================================================
 const h=v=>escapeHTML(v===null||v===undefined?'':v);
 let ds={on:false,status:null,trials:null,dir:{after:0,stack:[],last:null},chart:null,cand:null};
 statusLabels.POTENTIAL_MATCH='Potential match';statusLabels.REVIEW_REQUIRED='Review required';statusLabels.NOT_MATCH='Not a match';
 const legacyFns={enterWorkspace,clearWorkspace};
-// PLAN1.1 S1: there is no seeded patient/trial data any more. Without the dataset, clinical pages show this notice.
+// There is no seeded patient/trial data any more. Without the dataset, clinical pages show this notice.
 const DS_OFF='Patient dataset not configured. Set PROJECT_DATABASE_URL (see docs/OPERATIONS.md).';
 function dsOff(id,row){const e=document.getElementById(id);if(e)e.innerHTML=row?`<tr><td colspan="6" class="empty">${h(DS_OFF)}</td></tr>`:`<div class="notice">${h(DS_OFF)}</div>`;}
 // Every status is escaped (dataset values such as screening_status are not trusted to be from the known vocabulary).
@@ -211,7 +211,7 @@ async function dsDetect(){ds.on=false;ds.status=null;ds.trials=null;if(!['crc','
 async function dsTrials(){if(!ds.trials)ds.trials=(await api('/api/clinical/trials')).trials;return ds.trials;}
 
 enterWorkspace=async function(){await dsDetect();const r=await legacyFns.enterWorkspace();aiApplyAvailability();return r;};
-// plan1.1 S5.3: a server without a model (AI_PROVIDER=disabled, e.g. the hosted demo) says so up front; Analyze still shows the rule engine's results.
+// a server without a model (AI_PROVIDER=disabled, e.g. the hosted demo) says so up front; Analyze still shows the rule engine's results.
 const AI_OFF='The AI Copilot is not available on this server. Rule-based results are shown.';
 function aiApplyAvailability(){const p=document.getElementById('aiPrompt'),b=document.querySelector('[data-click="askAICopilot()"]'),st=document.getElementById('aiStatus');if(!p||!b)return;p.disabled=!aiEnabled;b.disabled=!aiEnabled;if(!aiEnabled){p.placeholder=AI_OFF;if(st)st.textContent=AI_OFF;}}
 clearWorkspace=function(){ds={on:false,status:null,trials:null,dir:{after:0,stack:[],last:null},chart:null,cand:null};for(const id of ['crcDirectory','piDirectory','candidateView'])document.getElementById(id).textContent='';document.getElementById('aiPatientSearch').value='';return legacyFns.clearWorkspace();};

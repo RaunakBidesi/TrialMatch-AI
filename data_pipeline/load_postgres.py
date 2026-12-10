@@ -41,7 +41,7 @@ def main():
     parser.add_argument(
         "--schema",
         default=SCHEMA,
-        help="target schema: trialmatch_project (default) or a temporary trialmatch_scale_* copy (plan1.1 S7)"
+        help="target schema: trialmatch_project (default) or a temporary trialmatch_scale_* copy"
     )
     parser.add_argument(
         "--input",

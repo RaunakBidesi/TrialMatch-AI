@@ -17,7 +17,7 @@ from app.evidence import DX_PREFIX_GROUP, CNS_CODE   # noqa: E402  (shared vocab
 S = "trialmatch_project"
 sys.path.insert(0, str(ROOT))
 from data_pipeline.schemas import check_schema  # noqa: E402
-SIZE_LIMIT_MB = 480          # Supabase free plan is 500 MB; includes the kept 10K/100K benchmark schemas (~55 MB, plan1.1 U6b)
+SIZE_LIMIT_MB = 480          # Supabase free plan is 500 MB; includes the kept 10K/100K benchmark schemas (~38 MB)
 
 # (name, child table, child column, parent table, parent column): the 15 declared FKs in sql/schema.sql
 # (defense in depth: these fail only if a constraint is missing) plus one logical FK, evidence source -> event.
@@ -112,7 +112,7 @@ def run(conn, manifest, expected_outcomes):
 
 
 def use_schema(schema):
-    """Point every check at another allowed schema (plan1.1 S7: temporary trialmatch_scale_* copies)."""
+    """Point every check at another allowed schema (temporary trialmatch_scale_* copies)."""
     global S
     check_schema(schema)
     for k, q in list(CONSISTENCY.items()):

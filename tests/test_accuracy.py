@@ -1,4 +1,4 @@
-"""plan1.1 S8a: the accuracy evaluation (data_pipeline/evaluate_accuracy.py)."""
+"""the accuracy evaluation (data_pipeline/evaluate_accuracy.py)."""
 import filecmp, json, subprocess, sys
 from datetime import date
 from pathlib import Path

@@ -110,7 +110,7 @@ def main():
     p.add_argument("--repeats", type=int, default=5)
     p.add_argument("--compare-indexes", action="store_true")
     p.add_argument("--json", help="write results to this JSON file")
-    p.add_argument("--schema", default="trialmatch_project", help="trialmatch_project (default) or a trialmatch_scale_* copy (plan1.1 S7)")
+    p.add_argument("--schema", default="trialmatch_project", help="trialmatch_project (default) or a trialmatch_scale_* copy")
     a = p.parse_args()
     if a.repeats < 1:
         raise SystemExit("--repeats must be at least 1")

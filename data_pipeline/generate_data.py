@@ -477,7 +477,7 @@ TRUTH_LABS = ("CREATININE", "BILIRUBIN", "AST", "ALT", "PLATELETS", "WBC", "HEMO
 
 
 def truth_record(P):
-    """The patient's latent state at the as-of date (plan1.1 S8a), before measurement noise, missingness and errors:
+    """The patient's latent state at the as-of date, before measurement noise, missingness and errors:
     true current labs = baseline with the same induction-nadir rule sample_value applies at the final visit
     (curated patients: their fixed values); ECOG = the trajectory's final value; plus the data-quality flags applied."""
     labs = {}
@@ -506,7 +506,7 @@ def main():
     ap.add_argument("--seed", type=int, default=R.SEED)
     ap.add_argument("--scale", type=float, default=1.0, help="scale every row-count target (e.g. 0.01)")
     ap.add_argument("--force", action="store_true", help="overwrite existing CSV files")
-    ap.add_argument("--truth", help="also write each patient's latent ground truth as JSON lines here (plan1.1 S8a)")
+    ap.add_argument("--truth", help="also write each patient's latent ground truth as JSON lines here")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

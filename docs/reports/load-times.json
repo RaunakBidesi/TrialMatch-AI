@@ -3,10 +3,10 @@
  "runs": [
   {"schema": "trialmatch_scale_1pct", "label": "10K events", "rows": 17700, "seconds": 14, "date": "2026-12-10",
    "command": "python data_pipeline/load_postgres.py --schema trialmatch_scale_1pct --input data_pipeline/output-scale-1pct",
-   "source": "progress1.1.md, step S7.2"},
+   "source": "wall-clock time of the command above (scale benchmark run)"},
   {"schema": "trialmatch_scale_10pct", "label": "100K events", "rows": 179733, "seconds": 25, "date": "2026-12-10",
    "command": "python data_pipeline/load_postgres.py --schema trialmatch_scale_10pct --input data_pipeline/output-scale-10pct",
-   "source": "progress1.1.md, step S7.2"},
+   "source": "wall-clock time of the command above (scale benchmark run)"},
   {"schema": "trialmatch_project", "label": "1M events", "rows": 1830530, "seconds": 114, "date": "2026-12-09",
    "command": "python data_pipeline/load_postgres.py --reset-schema trialmatch_project",
    "source": "docs/SUPABASE-SETUP.md and CHANGELOG.md (dataset v2 load)"}

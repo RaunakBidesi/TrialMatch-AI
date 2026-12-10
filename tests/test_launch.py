@@ -14,7 +14,7 @@ def test_port_conflict_actionable(tmp_path):
     assert r.returncode==1 and 'is in use' in r.stdout
 
 def test_demo_mode_builds_the_offline_dataset_once(tmp_path, dataset):
-    """plan1.1 S1.4: demo mode has no seeded patients, so the launcher builds the 1 % dataset (511 patients) once."""
+    """demo mode has no seeded patients, so the launcher builds the 1 % dataset (511 patients) once."""
     import sqlite3
     sys.path.insert(0, str(ROOT))
     from data_pipeline import demo_dataset as mod

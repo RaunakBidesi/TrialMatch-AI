@@ -17,7 +17,7 @@
 | [guides/INSTALL-MAC.md](guides/INSTALL-MAC.md) | Mac users | Installation and troubleshooting |
 | [reports/](reports/README.md) | Reviewers | Audit and test reports (PDF) |
 | [evidence/](evidence/README.md) | Reviewers | Raw logs and JSON behind those reports |
-| [images/er-diagram.png](images/er-diagram.png) | Everyone | Entity-relationship diagram of the 12-table dataset |
+| [images/er-diagram-v2.mmd](images/er-diagram-v2.mmd) · [images/er-diagram-app.mmd](images/er-diagram-app.mmd) | Everyone | Entity-relationship diagrams (Mermaid) of the 12-table dataset and the workflow store; rendered in [DATABASE.md](DATABASE.md). `er-diagram.png` is the midterm (v1) design |
 
 Other docs live next to the code they describe:
 [`app/`](../app/README.md) · [`supabase/`](../supabase/README.md) · [`data_pipeline/`](../data_pipeline/README.md) · [`scripts/`](../scripts/README.md) · [`tests/`](../tests/README.md) · [`data/`](../data/README.md) · [`requirements/`](../requirements/README.md) · [`../CHANGELOG.md`](../CHANGELOG.md)

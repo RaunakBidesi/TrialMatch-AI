@@ -135,7 +135,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             html = page.evaluate("pill('<b class=pwn>X</b>')")     # an unknown status value from the dataset
             assert '&lt;b' in html and '<b' not in html, html
             record('5.5 status pills escape values outside the known vocabulary')
-            # plan1.1 S1: the seeded demo patients (MRN-008421..25) are gone from every list, including the Copilot selector
+            # the seeded demo patients (MRN-008421..25) are gone from every list, including the Copilot selector
             assert 'MRN-0084' not in page.content()
             assert not [o for o in page.locator('#aiPatient option').all_text_contents() if 'MRN-0084' in o]
             record('S1 no seeded demo patients anywhere (directory, Copilot selector)')
@@ -151,7 +151,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             page.locator('#chartEvalGo').click()
             expect(page.locator('#chartOutcome')).to_contain_text('Potential match')
             assert page.locator('#chartEval .criterion .pill.pass').count() == 7
-            # plan1.1 S9 finding: with every event loaded, "Load more" must be hidden ([hidden] vs .btn display)
+            # with every event loaded, "Load more" must be hidden ([hidden] vs .btn display)
             n_ev = page.locator('#chartEvents tr').count()
             assert n_ev < 50, n_ev
             expect(page.locator('#eventsShown')).to_contain_text(f'Showing {n_ev} of {n_ev} events')
@@ -178,7 +178,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             page.select_option('#aiTrial', 'AML-204')
             page.locator('[data-click="runAIAnalysis()"]').click()
             expect(offer).to_contain_text('All 7 criteria pass on the structured rules')
-            expect(offer).to_contain_text('Mark Marcus Webb (TM-00090001) ready for coordinator outreach on AML-204?')   # plan1.1 S3
+            expect(offer).to_contain_text('Mark Marcus Webb (TM-00090001) ready for coordinator outreach on AML-204?')
             assert 'enroll' not in offer.inner_text().lower()
             shot('07-review-prompt')
             offer.get_by_role('button', name='No').click()
@@ -198,7 +198,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             nav('crc-queue')
             expect(page.locator('#queueRows tr', has_text='Marcus Webb')).to_contain_text('Ready for outreach')
             record('9.3b coordinator: Yes creates the screening and marks it ready for outreach; no repeat prompt')
-            # plan1.1 S3.2: a ready-for-outreach dossier shows the notice and lets the coordinator still escalate
+            # a ready-for-outreach dossier shows the notice and lets the coordinator still escalate
             page.locator('#queueRows tr', has_text='Marcus Webb').get_by_role('button', name='Open dossier').click()
             expect(page.locator('#screenDossier')).to_contain_text('Ready for coordinator outreach')
             assert page.get_by_role('button', name='Mark ready for outreach').count() == 0
@@ -325,7 +325,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             page.locator('#aiPanel [aria-label="Close AI Copilot"]').click()
             record('9.3f stale state: Yes reports the true status and writes nothing')
 
-            # ---------------- plan1.1 S3.2: "Mark ready for outreach" only when every criterion passes
+            # ---------------- "Mark ready for outreach" only when every criterion passes
             ready = page.evaluate("""(async()=>{await loadState();
               const ts=(await api('/api/clinical/trials?'+qs({status:'RECRUITING'}))).trials.map(t=>t.protocol_code);
               for(const code of ts){let after=0;
@@ -349,7 +349,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             assert screenings_for(ready['mrn'], ready['code']) == ['READY_FOR_OUTREACH']
             ready_name = page.evaluate(f"pBy('{ready['mrn']}').name")
             record('S3 dossier: ready-for-outreach action only when every criterion passes', f"{ready['mrn']} {ready['code']}; none for TM-00090004")
-            # plan1.1 S8b: the coordinator adds a case note; markup in it is shown as text, never rendered
+            # the coordinator adds a case note; markup in it is shown as text, never rendered
             NOTE = '<img src=x onerror=alert(1)> Prefers a call after 3 pm'
             page.fill('#noteText', 'ab')
             page.get_by_role('button', name='Add note').click()
@@ -404,7 +404,7 @@ with tempfile.TemporaryDirectory(prefix='trialmatch-dsui-') as tmp:
             assert screenings_for('TM-00090001') == ['PENDING_MD_REVIEW']
             record('9.3d investigator: prompt opens the screening dossier; nothing approved')
 
-            # ---------------- plan1.1 S1: without a dataset the clinical pages show one notice (no seeded fallback)
+            # ---------------- without a dataset the clinical pages show one notice (no seeded fallback)
             ctx2 = browser.new_context(); p2 = ctx2.new_page(); p2.set_default_timeout(30000)
             p2.on('pageerror', lambda e: page_errors.append(str(e)))
             p2.route('**/api/clinical/status', lambda r: r.fulfill(status=200, content_type='application/json', body='{"configured": false}'))

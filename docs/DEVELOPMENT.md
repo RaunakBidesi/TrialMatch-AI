@@ -19,7 +19,7 @@ Run the app from source in demo mode: `python scripts/launch.py --demo` (or `sta
 ## Tests
 
 ```bash
-python -m pytest -q          # 198 tests, ~60 s, no network, no Supabase
+python -m pytest -q          # 256 tests, ~1.5–2.5 min, no network, no Supabase
 ```
 
 The suite forces `DATABASE_MODE=sqlite_demo` and a temporary data directory, so it never touches your `.env` databases. See [../tests/README.md](../tests/README.md) for what each file covers and the opt-in browser/Ollama/clean-install checks.
@@ -38,8 +38,8 @@ The suite forces `DATABASE_MODE=sqlite_demo` and a temporary data directory, so 
 
 | To add… | Touch |
 |---|---|
-| An API endpoint | Model + route in `app/main.py`, role dependency, audit call, test in `tests/test_api.py`, entry in [API.md](API.md) |
-| A trial with criteria | `app/seed.json` (or, for Supabase, insert into `trials`) — fields: `id, name, field, operator (eq/gte/range), value, kind, version, max_age_days` |
+| An API endpoint | Model + route in `app/main.py`, role dependency, audit call, test in `tests/test_api.py`, entry in [API.md](API.md) (`tests/test_contract.py` fails if a route is undocumented) |
+| A trial with criteria | `data_pipeline/datagen/trials.py` (structured criteria: `field, operator (eq/gte/lte/range), value, unit, max_age_days`), then regenerate and reload the dataset; the app reads trials from `trialmatch_project` |
 | A new rule operator | `app/eligibility.py` + tests in `tests/test_eligibility.py` |
 | A table in the app schema | `supabase/schema.sql` **and** the SQLite block in `store.initialize()` |
 | A table or column in the academic schema | `data_pipeline/sql/schema.sql`, `datagen/reference.py` `COLUMNS`, `generate_data.py`, `load_postgres.py` `TABLES`, `profile_data.py`/`validate_data.py`, [DATABASE.md](DATABASE.md); re-run `profile_data.py` |

@@ -11,18 +11,21 @@ Copy [`.env.example`](../.env.example) to `.env` (the launcher does this automat
 | `DATABASE_MODE` | `supabase` | `supabase` or `sqlite_demo`. The launcher never silently falls back from Supabase to SQLite |
 | `SUPABASE_DB_URL` | — | PostgreSQL URL (session pooler) for the web app store (`trialmatch_app`) |
 | `SUPABASE_SSLMODE` | `require` | `require`, `verify-ca` or `verify-full` (weaker modes are refused) |
-| `PROJECT_DATABASE_URL` | — | The 50,011-patient dataset (`trialmatch_project`): `postgresql://…` (Supabase), or `sqlite:///<absolute path>` for an offline copy from `data_pipeline/build_sqlite.py`. Used by `data_pipeline/` and by the app (directory, charts, candidates, Copilot), read-only. Unset → the app uses the 5 seeded demo patients |
+| `PROJECT_DATABASE_URL` | — | The 50,011-patient dataset (`trialmatch_project`): `postgresql://…` (Supabase), or `sqlite:///<absolute path>` for an offline copy from `data_pipeline/build_sqlite.py`. Used by `data_pipeline/` and by the app (directory, charts, candidates, Copilot), read-only. Unset → the clinical pages show a "dataset not configured" notice (no seeded patients); `--demo` builds an offline 1 % copy |
 | `PROJECT_DATABASE_SSLMODE` | `require` | TLS mode for the above |
 | `DATASET_AS_OF` | `2026-12-01` | The date dataset patients are evaluated at (the dataset's fixed as-of date). Changing it makes live results differ from the precomputed screenings |
-| `AI_PROVIDER` | `disabled` (`ollama` in `.env.example`) | Enables the local Ollama Copilot |
+| `AI_PROVIDER` | `disabled` (`ollama` in `.env.example`) | `ollama` enables the local Ollama Copilot. Anything else disables it: the hosted site runs with `disabled`, and the Copilot panel says the AI is not available while rule-based results still show |
 | `OLLAMA_HOST` | `http://127.0.0.1:11434` | Must be loopback `http` |
 | `OLLAMA_MODEL` | `llama3.1:8b` | Model name; changing it requires re-evaluation |
 | `OLLAMA_TIMEOUT_SECONDS` | `120` | Per-request model timeout. Use `300` for `llama3.2:3b` on a CPU-only laptop. The value is sent to the browser at sign-in, and the Copilot panel waits that long plus 60 s; other requests time out at 150 s |
 | `OLLAMA_NUM_CTX` | `8192` | Model context window in tokens (2048–131072). The app sends `truncate: false`, so a prompt that doesn't fit gets a 422 asking the user to shorten the question, instead of being cut silently |
-| `APP_PORT` | `8000` | Listening port (always bound to `127.0.0.1`) |
+| `APP_PORT` | `8000` | Listening port of the local launcher (always bound to `127.0.0.1`) |
+| `PORT` | `8000` | Container only (`Dockerfile`): the port uvicorn binds on `0.0.0.0`; set by Render |
 | `SESSION_MINUTES` | `30` | Absolute session lifetime |
 | `COOKIE_SECURE` | `false` | `true` only behind HTTPS |
-| `PUBLIC_ORIGIN` | — | Browser-visible HTTPS origin for remote evaluation |
+| `PUBLIC_ORIGIN` | — | Browser-visible HTTPS origin, e.g. `https://trialmatch-ai-um3m.onrender.com` (no trailing slash). If it doesn't match the real URL, every browser sign-in gets `403 Cross-origin request rejected` |
+| `TRUSTED_PROXY_HOPS` | `0` | Number of reverse proxies in front of the app (`1` on Render). With N > 0 the client IP for sign-in throttling is the N-th `X-Forwarded-For` entry from the right |
+| `SUPABASE_POOL_SIZE` | `4` | Idle PostgreSQL connections the workflow store keeps for reuse (0 disables the pool) |
 | `TRIALMATCH_DATA_DIR` | `data/` (`data/demo/` with `--demo`) | Where SQLite DB, initial accounts and Ollama log live |
 | `TRIALMATCH_SKIP_INSTALL` | `0` | `1` skips `pip install` in the Mac/Linux launcher |
 
@@ -40,7 +43,13 @@ The launcher, in order: checks the port → initializes the database → (if `AI
 
 ### Resetting the demo store
 
-Stop the app and delete `data/demo/trialmatch.sqlite3` and `data/demo/initial-accounts.txt`; the next `--demo` start recreates the database, seed data and **new** account passwords.
+Stop the app and delete `data/demo/trialmatch.sqlite3` and `data/demo/initial-accounts.txt`; the next `--demo` start recreates the workflow database (no seed data; patients and trials come from the dataset) and **new** account passwords.
+
+## Demo accounts (hosted site)
+
+`python scripts/create_demo_accounts.py` creates `demo.crc@`, `demo.pi@` and `demo.admin@trialmatch.demo` in the configured workflow store and writes their generated passwords **only** to `data/demo-sign-ins.txt` (git-ignored). Existing accounts are skipped; `--rotate` gives them new passwords and revokes their sessions. `python scripts/build_project_page.py --html` puts the sign-ins on the published project page (`publish/`, git-ignored). After a rotation, rebuild that page.
+
+Hosting: [DEPLOY.md](DEPLOY.md). Check a deployed site with `python scripts/smoke_container.py --url <site> --accounts data/demo-sign-ins.txt --expect-ai-disabled --expect-benchmarks`.
 
 ## AI Copilot (Ollama)
 

@@ -44,7 +44,7 @@ start.bat            # Windows
 bash start.sh        # macOS / Linux
 ```
 
-On first start the launcher connects, checks that `users` exists, and — because the table is empty — creates three accounts (`crc`, `pi`, `admin`) with random passwords, seeds the 5 patients and 4 trials from `app/seed.json`, and writes the audit genesis entry. The passwords are written **once** to `data/initial-accounts.txt` (override the folder with `TRIALMATCH_DATA_DIR`).
+On first start the launcher connects, checks that `users` exists, and — because the table is empty — creates three accounts (`crc`, `pi`, `admin`) with random passwords (no patients or trials are seeded; they come from the dataset), and writes the audit genesis entry. The passwords are written **once** to `data/initial-accounts.txt` (override the folder with `TRIALMATCH_DATA_DIR`).
 
 1. Sign in to each role with its generated password.
 2. Change each password (top bar → *Change password*).
@@ -63,7 +63,7 @@ PROJECT_DATABASE_SSLMODE=require
 
 Use a dedicated database/schema and, ideally, a least-privilege role.
 
-**Current state of this project (9 Dec 2026):** `trialmatch_project` holds **dataset v2**: 50,011 patients, 1,830,530 rows, loaded in 114 s and validated by `validate_data.py` (48/48 checks at load time; 49/49 since the diagnosis-group check was added). The database is 386.6 MB of the plan's 500 MB. The older v1 data (uniform random, no names) was replaced. `trialmatch_app` (users, workflow, audit) was not touched by the reload.
+**Current state of this project (10 Dec 2026):** `trialmatch_project` holds **dataset v2**: 50,011 patients, 1,830,530 rows, loaded in 114 s and validated by `validate_data.py` (48/48 checks at load time; 49/49 since the diagnosis-group check was added). The same 49 checks pass on the 10K and 100K copies (`trialmatch_scale_1pct`, `trialmatch_scale_10pct`, kept for the scale demo). The whole database is 425 MB of the plan's 500 MB. The workflow store `trialmatch_app` holds the three demo accounts (`scripts/create_demo_accounts.py`) and the hosted site https://trialmatch-ai-um3m.onrender.com uses both. The older v1 data (uniform random, no names) was replaced. `trialmatch_app` (users, workflow, audit) was not touched by the reload.
 
 To rebuild it from scratch (or on another project):
 
@@ -81,7 +81,7 @@ python data_pipeline/profile_data.py
 python data_pipeline/load_postgres.py --reset-schema trialmatch_project
 #    (any later reload of the same layout:)  python data_pipeline/load_postgres.py --truncate
 
-# 4. Verify: counts vs manifest, all 16 foreign keys, consistency/chronology, the 11 curated outcomes, size < 450 MB
+# 4. Verify: counts vs manifest, all 16 foreign keys, consistency/chronology, the 11 curated outcomes, size < 480 MB
 python data_pipeline/validate_data.py            # add --json for a machine-readable report
 
 # 5. Timings + EXPLAIN (ANALYZE, BUFFERS) for the report
@@ -91,7 +91,7 @@ python data_pipeline/benchmark.py --repeats 5
 Notes:
 
 - `--reset-schema` removes only `trialmatch_project` (it requires that exact name as its argument) and never touches `trialmatch_app`. The drop is committed before loading, so old and new data never coexist (that keeps peak disk use inside the 500 MB plan). The load itself is one transaction: a failure part-way leaves empty tables. Re-run the load from the local CSVs.
-- **Size:** the v2 load measures **386.6 MB** for the whole database (`clinical_event` alone is 210 MB with its indexes), under the free plan's 500 MB with about 110 MB of headroom. Don't add large indexes casually. A 1 % trial load is cheap, but **on a database that already holds the full dataset it replaces it**; use a separate project, and reload the full CSVs afterwards: `generate_data.py --scale 0.01 --out data_pipeline/output-smoke`, `load_postgres.py --input data_pipeline/output-smoke --reset-schema trialmatch_project`, `validate_data.py --manifest data_pipeline/output-smoke/manifest.json`.
+- **Size:** `trialmatch_project` measures **375 MB** with its indexes (`docs/reports/table-sizes.json`); with the 10K and 100K benchmark copies (`trialmatch_scale_1pct`, `trialmatch_scale_10pct`, 38 MB together) the whole database is **425 MB** of the free plan's 500 MB. Don't add large indexes casually. A 1 % trial load is cheap, but **on a database that already holds the full dataset it replaces it**; use a separate project, and reload the full CSVs afterwards: `generate_data.py --scale 0.01 --out data_pipeline/output-smoke`, `load_postgres.py --input data_pipeline/output-smoke --reset-schema trialmatch_project`, `validate_data.py --manifest data_pipeline/output-smoke/manifest.json`.
 - **Time:** about 2 minutes for the full `COPY` and index build over the session pooler; validation takes about 50 s.
 - Later reloads of the same layout use `--truncate` instead (only on a dedicated coursework database; it empties the 12 tables).
 - The optional `import_clinicaltrials.py` produces *reference text* in `output-reference/` and is not loaded (see [data_pipeline/README.md](../data_pipeline/README.md)).

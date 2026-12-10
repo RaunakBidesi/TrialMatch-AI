@@ -1,4 +1,4 @@
-"""plan1.1 S7.3: docs/BENCHMARKS-SCALE.md is exactly what scripts/report_scale.py renders from the saved JSON, and the
+"""docs/BENCHMARKS-SCALE.md is exactly what scripts/report_scale.py renders from the saved JSON, and the
 JSON has every query at every size."""
 import importlib.util, json, re
 from pathlib import Path

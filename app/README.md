@@ -11,7 +11,7 @@ FastAPI backend and single-page UI. Start it with the launchers in the repo root
 | `clinical_data.py` | Read-only dataset access layer for `trialmatch_project` (PostgreSQL pool or SQLite): directory, chart, history, trials, live evaluation as of `DATASET_AS_OF`, candidate search, workflow snapshots, Copilot context |
 | `index.html` | UI markup, styles and the three role workspaces |
 | `app.js` | UI logic (served at `/assets/app.js`); talks only to `/api/*` |
-| (no seed file) | Patients and trials come only from the dataset `trialmatch_project` (plan1.1 S1). Without `PROJECT_DATABASE_URL` the clinical pages show a "not configured" notice; demo mode builds an offline 1 % copy automatically |
+| (no seed file) | Patients and trials come only from the dataset `trialmatch_project`. Without `PROJECT_DATABASE_URL` the clinical pages show a "not configured" notice; demo mode builds an offline 1 % copy automatically |
 
 How the pieces interact: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md). Endpoints: [docs/API.md](../docs/API.md). Schemas: [docs/DATABASE.md](../docs/DATABASE.md).
 

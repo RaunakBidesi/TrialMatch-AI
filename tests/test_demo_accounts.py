@@ -1,4 +1,4 @@
-"""plan1.1 S6: scripts/create_demo_accounts.py creates, skips and rotates the 3 demo accounts; passwords stay in the file."""
+"""scripts/create_demo_accounts.py creates, skips and rotates the 3 demo accounts; passwords stay in the file."""
 import importlib.util, json
 from pathlib import Path
 from app import store

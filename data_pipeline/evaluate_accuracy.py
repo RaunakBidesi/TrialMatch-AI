@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How accurate is the rule engine? (plan1.1 S8a; project report section 12)
+"""How accurate is the rule engine? (project report section 12)
 
 The data is synthetic, so we know every patient's *true* state: the generator draws a latent profile (diagnosis, genes,
 organ function, ECOG, CNS disease, transplant history) and only then writes noisy, partly missing and occasionally wrong

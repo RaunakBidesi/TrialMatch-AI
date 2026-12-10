@@ -1,4 +1,4 @@
-"""plan1.1 S2: scripts/remove_legacy_demo.py removes exactly the seeded demo duplicates, refuses otherwise, keeps the audit chain."""
+"""scripts/remove_legacy_demo.py removes exactly the seeded demo duplicates, refuses otherwise, keeps the audit chain."""
 import importlib.util, json
 from pathlib import Path
 import pytest

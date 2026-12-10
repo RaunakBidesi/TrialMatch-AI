@@ -26,7 +26,7 @@ There are **two independent data stores** on purpose:
 
 | Store | Config variable | Schema | Purpose |
 |---|---|---|---|
-| Application store | `SUPABASE_DB_URL` (or SQLite in demo mode) | `trialmatch_app` | Users, sessions, workflow screenings and decisions, the audit log, and **snapshots** of the patients/trials that screenings refer to (plus the 5 seeded demo patients and 4 demo trials) |
+| Application store | `SUPABASE_DB_URL` (or SQLite in demo mode) | `trialmatch_app` | Users, sessions, workflow screenings and decisions, the audit log, and **snapshots** of the patients/trials that screenings refer to |
 | Academic dataset | `PROJECT_DATABASE_URL` | `trialmatch_project` | The 12-table, ~1.83 M-row synthetic EHR dataset (50,011 patients with full histories) used for the data-management coursework (indexing, `EXPLAIN ANALYZE`, benchmarks) **and as the application's patient and trial source** (read-only). `PROJECT_DATABASE_URL` may also be `sqlite:///…`, an offline copy built by `data_pipeline/build_sqlite.py` |
 
 They can point at the same Supabase project or at different ones; the schemas never overlap.
@@ -38,12 +38,11 @@ They can point at the same Supabase project or at different ones; the schemas ne
 | File | Responsibility |
 |---|---|
 | `main.py` | FastAPI app: request guards middleware, auth, workflow endpoints, admin dashboard, AI endpoints, clinical dataset endpoints. Serves `index.html` and `app.js`. |
-| `store.py` | Persistence layer. One `db()` context manager yields either a SQLite or a PostgreSQL connection; PostgreSQL SQL is translated from the SQLite dialect (`?`→`%s`, `json_extract`→`->>`, `rowid`→`id`). Also: password hashing (scrypt), the hash-chained `audit()` writer, first-run initialization and seeding. |
+| `store.py` | Persistence layer. One `db()` context manager yields either a SQLite or a PostgreSQL connection; PostgreSQL SQL is translated from the SQLite dialect (`?`→`%s`, `json_extract`→`->>`, `rowid`→`id`). Also: password hashing (scrypt), the hash-chained `audit()` writer, first-run initialization (no seed data: every patient and trial comes from the dataset), and a small PostgreSQL connection pool (`SUPABASE_POOL_SIZE`, default 4) so requests reuse connections. |
 | `eligibility.py` | The rule engine `evaluate(patient, trial, today)` → one result per criterion (`rules-2.1`). Conservative by design; see below. |
 | `evidence.py` | The evidence adapter `build_evidence(dob, as_of, events, genomics, notes)` → the `{field: evidence}` the engine evaluates. Pure (no database access); shared by the data generator and `clinical_data.py`, so a precomputed screening and a live evaluation always agree. Encodes how raw rows become `age`, `diagnosis`, `ecog`, `organ_function`, gene status, CNS/transplant history, and how a conflicting note makes evidence *contradictory* |
 | `clinical_data.py` | The dataset access layer: a read-only connection pool (or SQLite), patient directory (keyset paging), chart, full event/note history, trials, batched evidence, live evaluation, candidate search with an SQL pre-filter, precomputed queues, workflow snapshots and the Copilot context. See *Dataset access layer* below. |
 | `index.html`, `app.js` | The UI: login screen, role-specific workspaces, Copilot panel. No inline scripts or event attributes (enforced by a test and by CSP). |
-| `seed.json` | The 5 synthetic patients and 4 trials loaded on first initialization. |
 
 ### Rule engine — `app/eligibility.py`
 
@@ -55,7 +54,7 @@ For each criterion on the trial, the engine looks up `patient.evidence[criterion
 
 Only then is it `PASS` or `FAIL`. Operators are `eq`, `gte`, `lte`, `range`; plausibility bounds are per field (e.g. ECOG 0–4, platelets 1–3000) and anything outside is a data error, not a result. A trial with no configured protocol criteria yields a single `UNKNOWN` ("Approved protocol eligibility criteria unavailable"). Only **AML-204** has configured (illustrative) criteria. The engine never interprets free text.
 
-Each screening stores a **snapshot** of the patient and the evaluated criteria, plus the engine version (`rules-2.0`) and protocol version, so a decision can always be traced to the exact evidence used.
+Each screening stores a **snapshot** of the patient and the evaluated criteria, plus the engine version (`rules-2.1`) and protocol version, so a decision can always be traced to the exact evidence used.
 
 ### Workflow & concurrency
 
@@ -69,7 +68,7 @@ Each screening stores a **snapshot** of the patient and the evaluated criteria, 
 - `POST /api/ai/ask` — sends the selected patient/trial context to a **local** Ollama model (`temperature 0`, fixed seed). A refusal filter blocks prompts about enrolling, prescribing, dosing, contacting patients or overriding instructions. The answer is prefixed `UNVERIFIED AI-GENERATED TEXT`, its SHA-256 is audited, and it never mutates any record.
 - Only a loopback `http://` Ollama host is accepted. Failures return HTTP 503 with an explicit message — there is no fake fallback answer.
 - `POST /api/ai/ask/stream` — the same pipeline as `/api/ai/ask`, as NDJSON: `stage` events at each real step (`rules`, `chart`, `model_reading`, `model_writing`), `token` events while the model writes (Ollama `stream: true`), then a `done` event identical to the `/api/ai/ask` result, or an `error` event with `status` and `detail`. Errors before streaming starts (role, validation, rate limit, unknown patient) are ordinary HTTP errors.
-- **Review prompt (UI).** The decision to offer "send for investigator review" uses the rule engine's results (`rules` on Ask, the criteria on Analyze), never the model text. The action calls the existing `/api/screenings` and `/transition` endpoints, so role checks, version checks and audit entries are unchanged.
+- **Review prompt (UI).** When every criterion passes, the Copilot offers the next step: a coordinator can mark the case *ready for outreach*, an investigator can open a pending dossier. The offer is based on the rule engine's results (`rules` on Ask, the criteria on Analyze), never the model text. The action calls the existing `/api/screenings` and `/transition` endpoints, so role checks, version checks and audit entries are unchanged.
 - **No silent truncation.** Requests use `truncate: false` with `num_ctx` = `OLLAMA_NUM_CTX` (default 8192): a prompt longer than the window gets HTTP 422 (shorten the question) instead of being cut. An answer that hits the 300-token limit is returned with `answer_truncated: true` and a visible marker.
 
 ### Dataset access layer — `app/clinical_data.py`
@@ -98,6 +97,7 @@ Command-line tools: `generate_data.py` → patient-first synthetic CSVs (with sc
 
 | Decision | Reason |
 |---|---|
+| One Docker container (`Dockerfile`, `render.yaml`), no state on the web host | Both stores are on Supabase, so the host can sleep, restart or redeploy without losing data; the hosted build runs with `AI_PROVIDER=disabled` and trusts one proxy hop (`TRUSTED_PROXY_HOPS=1`) for the client IP. See [DEPLOY.md](DEPLOY.md) |
 | Backend owns the database connection; no Supabase Auth, no browser REST access | One enforcement point for RBAC; no database credentials or API keys in the browser |
 | Rules, not an LLM, decide eligibility | Exact checks must be reproducible and explainable |
 | `UNKNOWN` as a first-class result | Absent data must never be mistaken for a negative finding |

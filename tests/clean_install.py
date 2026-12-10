@@ -1,5 +1,5 @@
 """Opt-in Linux/macOS clean venv install, actual launcher restart and persistence test.
-plan1.1 S1: demo mode builds the offline 1 % dataset on first start, so data_pipeline/ is copied and readiness waits longer."""
+demo mode builds the offline 1 % dataset on first start, so data_pipeline/ is copied and readiness waits longer."""
 import os,sys,tempfile,shutil,subprocess,time,socket,signal,json
 from pathlib import Path
 import httpx

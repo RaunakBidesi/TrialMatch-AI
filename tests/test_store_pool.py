@@ -1,4 +1,4 @@
-"""plan1.1 S5.2: the Supabase connection pool in app/store.py, exercised offline with fake psycopg connections."""
+"""the Supabase connection pool in app/store.py, exercised offline with fake psycopg connections."""
 import pytest
 from app import store
 

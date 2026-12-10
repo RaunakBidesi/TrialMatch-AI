@@ -6,6 +6,8 @@ Explainable clinical-trial prescreening for Acute Myeloid Leukemia (AML). TrialM
 
 Course project for *Data Management for Advanced Data Science Applications* (Rutgers, Fall 2026). The assignment brief is in [requirements/](requirements/).
 
+**Live site:** https://trialmatch-ai-um3m.onrender.com (free plan: the first load after 15 idle minutes takes about a minute; the AI Copilot is off on the hosted site). Sample sign-ins for each role are on the project page submitted for the course. **Project page:** [docs/PROJECT-PAGE.md](docs/PROJECT-PAGE.md).
+
 ---
 
 ## What it does
@@ -22,8 +24,11 @@ Screening lifecycle:
 
 ```
 AUTOMATED_MATCH ──CRC──▶ CRC_REVIEWED ─┬─▶ NOT_ELIGIBLE            (needs a documented FAIL)
-                                       └─▶ PENDING_MD_REVIEW ──PI──▶ APPROVED_FOR_CONTACT
-                                                                 └─▶ MEDICALLY_EXCLUDED
+                                       ├─▶ READY_FOR_OUTREACH      (every criterion PASS) ─┐
+                                       └─▶ PENDING_MD_REVIEW ◀─────────────────────────────┘
+                                              │ PI
+                                              ├─▶ APPROVED_FOR_CONTACT   (every criterion PASS)
+                                              └─▶ MEDICALLY_EXCLUDED
 ```
 
 ## Quick start
@@ -43,7 +48,7 @@ Open <http://127.0.0.1:8000>. The three sign-in accounts and their generated pas
 
 **Run against Supabase PostgreSQL (the intended production backend):** follow [docs/SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md), then run `start.bat` / `bash start.sh`.
 
-**Patient data.** The patient directory, charts, candidate search and Copilot read the 50,011-patient dataset from `PROJECT_DATABASE_URL`. That works in both modes, so the demo (SQLite workflow store) also browses the Supabase dataset when `.env` sets that variable. For fully offline use, build a local copy with `python data_pipeline/build_sqlite.py` and set `PROJECT_DATABASE_URL=sqlite:///<absolute path to data/project.sqlite3>`. Without the variable, the app falls back to the 5 seeded demo patients.
+**Patient data.** The patient directory, charts, candidate search and Copilot read the 50,011-patient dataset from `PROJECT_DATABASE_URL`. That works in both modes, so the demo (SQLite workflow store) also browses the Supabase dataset when `.env` sets that variable. For fully offline use, build a local copy with `python data_pipeline/build_sqlite.py` and set `PROJECT_DATABASE_URL=sqlite:///<absolute path to data/project.sqlite3>`. There are no seeded patients: without the variable the clinical pages show a "dataset not configured" notice, and `--demo` builds an offline 1 % copy of the dataset on first run.
 
 ## Repository map
 
@@ -91,10 +96,12 @@ Open <http://127.0.0.1:8000>. The three sign-in accounts and their generated pas
 
 | Area | State |
 |---|---|
-| Web app, auth, RBAC, screening workflow, audit log | Working; covered by automated tests (SQLite demo mode) |
+| Web app, auth, RBAC, screening workflow, case notes, audit log | Working; 256 automated tests (SQLite demo mode), browser suites, and a live end-to-end run on Supabase |
 | Local AI Copilot (Ollama) | Working, with live answers on the 50,011-patient dataset verified with `llama3.2:3b` (`scripts/smoke_copilot.py`, 9/9). Answers are grounded in the records, and unsafe requests are refused. The model always reads the whole prompt: a prompt too long for the window is rejected, never cut. An answer cut off at the 300-token length limit is labelled as cut. CPU-only latency on a cold start is about 42–92 s per answer, and about 3.8 min in the worst case. The panel shows the server's real progress stages and streams the answer as it is written; when the rule engine passes every criterion, it offers to send the case for investigator review (see [OPERATIONS](docs/OPERATIONS.md#ai-copilot-ollama)). `llama3.1:8b` was tested on Linux/CPU in the 6 Nov audit |
 | Synthetic dataset v2 (50,011 patients, 1,000,000 events, computed screenings) | Generated, profiled and **loaded into Supabase** (1,830,530 rows, 375 MB with indexes); `validate_data.py` 49/49 checks |
 | Web UI on the full dataset | **Working.** Patient directory over all 50,011 patients, a complete chart with full event/note history, live eligibility evaluation, candidate search over any of the 100 trials, CRC → PI workflow on dataset patients, and a Copilot grounded in database records. Verified by API tests, a Playwright browser check and a live Supabase smoke test (`scripts/smoke_dataset.py`) |
-| Query performance | Measured on Supabase with and without indexes, in [docs/BENCHMARKS.md](docs/BENCHMARKS.md) |
+| Query performance | Measured on Supabase with and without indexes ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)), and at 10K / 100K / 1M events ([docs/BENCHMARKS-SCALE.md](docs/BENCHMARKS-SCALE.md)) |
+| Screening accuracy | Evaluated against the generator's known truth over 3.0M patient × trial pairs; every disagreement explained ([docs/ACCURACY.md](docs/ACCURACY.md)) |
+| Hosting | **Live on Render** (Docker, `render.yaml`) with both stores on Supabase; the hosted smoke test passes 23/23 ([docs/DEPLOY.md](docs/DEPLOY.md)) |
 
 Third-party licenses must be reviewed before any distribution — see [LICENSE-NOTICE.txt](LICENSE-NOTICE.txt).

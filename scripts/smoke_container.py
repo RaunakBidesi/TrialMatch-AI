@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke-test a running TrialMatch AI instance (the Docker container, or the hosted site) end to end (plan1.1 S5.5).
+"""Smoke-test a running TrialMatch AI instance (the Docker container, or the hosted site) end to end.
 
 Signs in with each demo account and exercises the main read paths of every role against the live databases:
 health, session (AI availability), workspace state, dataset status, directory search, chart, live evaluation,

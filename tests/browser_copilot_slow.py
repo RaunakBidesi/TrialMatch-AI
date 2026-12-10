@@ -88,7 +88,7 @@ fake = ThreadingHTTPServer(('127.0.0.1', free_port()), FakeOllama)
 threading.Thread(target=fake.serve_forever, daemon=True).start()
 with tempfile.TemporaryDirectory(prefix='trialmatch-slowai-') as tmp:
     tmp, port = Path(tmp), free_port()
-    # plan1.1 S1: no seeded patients; use the offline 1 % dataset (data_pipeline/demo_dataset.py, about 1 minute)
+    # no seeded patients; use the offline 1 % dataset (data_pipeline/demo_dataset.py, about 1 minute)
     sys.path.insert(0, str(ROOT))
     from data_pipeline.demo_dataset import ensure_demo_dataset
     dataset_url = ensure_demo_dataset(tmp / 'dataset', quiet=True)

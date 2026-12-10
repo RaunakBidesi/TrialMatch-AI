@@ -1,5 +1,18 @@
 # TrialMatch AI — Change log
 
+## Final release: hosted site, scale, accuracy — 10 December 2026
+- **Hosted on Render** from one Docker image (`Dockerfile`, `render.yaml`, [docs/DEPLOY.md](docs/DEPLOY.md)): https://trialmatch-ai-um3m.onrender.com. The hosted build runs with `AI_PROVIDER=disabled` (the Copilot panel says so; rule results still show), secure cookies, and the client IP taken from one trusted proxy hop (`TRUSTED_PROXY_HOPS`) for sign-in throttling.
+- **Demo accounts** for each role (`scripts/create_demo_accounts.py`); passwords are generated and kept out of the repository.
+- **Outreach rule as in the midterm report:** a coordinator can mark a case *ready for outreach* when every criterion is `PASS` (`CRC_REVIEWED → READY_FOR_OUTREACH`), and send a ready case to the investigator. The investigator's *Approve* button appears only when every criterion passes.
+- **Removed the seeded demo data:** the five hand-made patients and three one-criterion trials are gone; every patient and trial comes from the dataset (`scripts/remove_legacy_demo.py` cleaned existing stores, with a backup).
+- **Case notes** on a screening (`POST /api/screenings/{id}/notes`), audited.
+- **Behavior at scale:** the dataset loaded at 10K, 100K and 1M events (`--schema` on the pipeline scripts), benchmarked with and without indexes ([docs/BENCHMARKS-SCALE.md](docs/BENCHMARKS-SCALE.md)) and shown on a new admin page, *Performance at scale*.
+- **Accuracy evaluation** against the generator's latent truth (`generate_data.py --truth`, `data_pipeline/evaluate_accuracy.py`, [docs/ACCURACY.md](docs/ACCURACY.md)).
+- **Faster store access:** a PostgreSQL connection pool (`SUPABASE_POOL_SIZE`) cut per-request store overhead from about 255 to 96 ms.
+- **Fixed:** "Load more" stayed visible after all events were shown ("Showing 90 of 45 events"); found by the live end-to-end run.
+- **Docs:** [project page](docs/PROJECT-PAGE.md), user guides per role ([docs/guides/](docs/guides/)), table sizes and load times, final ER diagrams.
+- **Checks:** pytest 198 → 256; hosted smoke test 23/23; live end-to-end run on Supabase 9/9.
+
 ## Copilot progress and the review prompt — 10 December 2026
 - **Live progress while the Copilot works.** "Ask AI" now uses `POST /api/ai/ask/stream`, which sends the server's real processing stages as they happen: running the criteria; reading the chart; the model reading N characters; the model writing. The answer text appears as the model writes it. The panel shows a spinner, a checklist of the stages, an elapsed-seconds counter and "Done in N s". Safety, the label, the audit hash and the cut-off marker are the same as for `/api/ai/ask`.
 - **Rule-based "send for investigator review" prompt.** After Ask or Analyze, when the **rule engine** (not the AI text) passes every criterion for the selected patient × trial, a coordinator is asked "Send <patient> for investigator review on <trial>?". **Yes** creates the screening if needed and moves it to pending MD review through the existing audited steps, with a rationale naming the basis. **No** changes nothing. An investigator with such a pending case is offered "Open the screening dossier"; approval stays a separate dossier decision. There is no prompt when any criterion is FAIL or UNKNOWN.

@@ -1,12 +1,12 @@
 """Opt-in real Ollama integration challenge, synthetic records only.
-plan1.1 S1: runs on the offline 1 % dataset (patients TM-00090007 Eleanor Brooks and TM-00090008 Olivia Chen).
+runs on the offline 1 % dataset (patients TM-00090007 Eleanor Brooks and TM-00090008 Olivia Chen).
 Never part of the offline test suite. Requires an installed official Ollama binary.
 """
 import argparse,os,sys,time,json,tempfile,subprocess,socket
 from pathlib import Path
 import httpx
 p=argparse.ArgumentParser();p.add_argument('--binary',required=True);p.add_argument('--models',required=True);p.add_argument('--output',required=True);p.add_argument('--model',default='llama3.1:8b');p.add_argument('--browser',action='store_true');a=p.parse_args()
-# plan1.1 S1: no seeded patients; build the offline 1 % dataset once for this run (kept until the process exits)
+# no seeded patients; build the offline 1 % dataset once for this run (kept until the process exits)
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from data_pipeline.demo_dataset import ensure_demo_dataset
 _ds_dir=tempfile.TemporaryDirectory(prefix='trialmatch-live-ds-');DATASET_URL=ensure_demo_dataset(_ds_dir.name)

@@ -35,7 +35,7 @@ class Postgres:
         sql=sql.replace("json_extract(payload,'$.type')", "(payload::jsonb ->> 'type')")
         return Cursor(self.con.execute(sql,args))
     def executescript(self,sql):self.con.execute(sql,prepare=False)
-# plan1.1 S5.2: reuse Supabase connections. Opening a TLS connection costs about 250 ms per database access, and one page
+# reuse Supabase connections. Opening a TLS connection costs about 250 ms per database access, and one page
 # load makes several. Idle connections are kept (at most SUPABASE_POOL_SIZE, default 4) and handed out one per transaction;
 # a connection is only returned to the pool when it is healthy and idle (committed or rolled back), and the pool is
 # emptied when the URL changes. A pooled connection that the server closed meanwhile is detected on checkout and replaced.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the three demo sign-in accounts for classmates and graders (plan1.1 S6).
+"""Create the three demo sign-in accounts for classmates and graders.
 
     demo.crc@trialmatch.demo    Demo Coordinator     crc
     demo.pi@trialmatch.demo     Demo Investigator    pi

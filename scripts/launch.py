@@ -16,7 +16,7 @@ def tags(host):
             r=client.get(host+'/api/tags');r.raise_for_status();return r.json()
     except Exception:return None
 
-from data_pipeline.demo_dataset import ensure_demo_dataset   # plan1.1 S1.4: no seeded data; demo mode builds an offline 1 % dataset
+from data_pipeline.demo_dataset import ensure_demo_dataset   # no seeded data; demo mode builds an offline 1 % dataset
 
 def main():
     port=int(os.getenv('APP_PORT','8000'))

@@ -124,7 +124,7 @@ def js():return FileResponse(ROOT/'app.js',media_type='text/javascript')
 @app.get('/api/health')
 def health():return {'status':'ok','version':'2.0.0','synthetic_only':True}
 def client_ip(request:Request)->str:
-    """The caller's IP for sign-in rate limiting (plan1.1 S5.1).
+    """The caller's IP for sign-in rate limiting.
 
     Locally (TRUSTED_PROXY_HOPS=0, the default) this is the socket peer. Behind a hosting proxy (Render, Hugging Face)
     every request arrives from the proxy, so all users would share one rate-limit bucket. With TRUSTED_PROXY_HOPS=N the
@@ -208,7 +208,7 @@ DATASET_OFF='Patient dataset not configured: set PROJECT_DATABASE_URL'
 def dataset_records(con,patient_id,trial_id):
     """Resolve a (patient, trial) pair for the workflow/Copilot.
 
-    The dataset (trialmatch_project) is the only source of patients and trials (plan1.1 S1: the seeded demo
+    The dataset (trialmatch_project) is the only source of patients and trials (the seeded demo
     patients/trials were removed). Patients are 'TM-########' MRNs or numeric ids, evaluated as of the dataset
     date. Returns (patient, trial, evaluation_date, from_dataset=True)."""
     if not clinical_data.configured():raise HTTPException(503,DATASET_OFF)
@@ -258,7 +258,7 @@ def transition(id:str,req:Transition,u=Depends(clinical)):
         if target not in allowed[u['role']].get(old,set()):raise HTTPException(403,'Invalid role or workflow transition')
         statuses=[x['status'] for x in s['criteria']]
         if target=='NOT_ELIGIBLE' and 'FAIL' not in statuses:raise HTTPException(409,'A documented FAIL is required')
-        # plan1.1 S3 (report §5, §10): a coordinator may mark a fully eligible case ready for coordinator outreach;
+        # Midterm report §5, §10: a coordinator may mark a fully eligible case ready for coordinator outreach;
         # anything with a FAIL or UNKNOWN must go to the investigator.
         if target=='READY_FOR_OUTREACH' and (not statuses or any(x!='PASS' for x in statuses)):raise HTTPException(409,'Every criterion must PASS; escalate for medical review')
         if target=='APPROVED_FOR_CONTACT' and (not statuses or any(x!='PASS' for x in statuses)):raise HTTPException(409,'Resolve every FAIL or UNKNOWN with source evidence before approval')
@@ -273,7 +273,7 @@ def transition(id:str,req:Transition,u=Depends(clinical)):
 MAX_NOTES=200
 @app.post('/api/screenings/{id}/notes')
 def add_note(id:str,req:Note,u=Depends(clinical)):
-    """plan1.1 S8b (report §8.4, §10): operational notes on a case (e.g. "patient asked to be called after 3 pm").
+    """Midterm report §8.4, §10: operational notes on a case (e.g. "patient asked to be called after 3 pm").
     Appended to the screening payload (no DDL); version-checked like a transition; audited. Notes never change eligibility."""
     with store.db(True) as con:
         s=store.get(con,'screenings',id)
@@ -328,7 +328,7 @@ def db_status(u=Depends(admin)):
 @app.get('/api/system')
 async def system(u=Depends(admin)):
     ai='offline';model=os.getenv('OLLAMA_MODEL','llama3.1:8b')
-    if not ai_enabled():ai='disabled'          # plan1.1 S5.3: don't report a local Ollama as 'ready' when the app won't use it
+    if not ai_enabled():ai='disabled'          # don't report a local Ollama as 'ready' when the app won't use it
     else:
         try:
             async with httpx.AsyncClient(timeout=2,trust_env=False) as client:
@@ -344,7 +344,7 @@ def ollama_host():
     return host
 ANSWER_CUT='\n[Answer cut off at the model length limit (300 tokens). Ask a narrower question for the rest.]'
 class ContextTooLarge(Exception):"Ollama rejected the prompt as longer than num_ctx (sent with truncate=false, so nothing is silently cut)."
-def ai_enabled():return os.getenv('AI_PROVIDER','disabled')=='ollama'   # plan1.1 S5.3: hosted builds run with AI disabled
+def ai_enabled():return os.getenv('AI_PROVIDER','disabled')=='ollama'   # hosted builds run with AI disabled
 def ai_timeout_seconds():return float(os.getenv('OLLAMA_TIMEOUT_SECONDS','120'))
 def ollama_num_ctx():
     n=int(os.getenv('OLLAMA_NUM_CTX','8192'))
@@ -489,7 +489,7 @@ async def ask_stream(req:AIRequest,u=Depends(clinical)):
 
 @app.get('/api/admin/benchmarks')
 def benchmarks(u=Depends(admin)):
-    """plan1.1 S7.5: the saved 10K/100K/1M benchmark (docs/reports/benchmarks-scale.json); static, so hosting needs no extra data."""
+    """the saved 10K/100K/1M benchmark (docs/reports/benchmarks-scale.json); static, so hosting needs no extra data."""
     f=ROOT.parent/'docs'/'reports'/'benchmarks-scale.json'
     if not f.exists():raise HTTPException(404,'No scale benchmark has been saved; see docs/BENCHMARKS-SCALE.md')
     return JSONResponse(json.loads(f.read_text(encoding='utf-8')))

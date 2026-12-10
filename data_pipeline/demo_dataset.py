@@ -1,4 +1,4 @@
-"""Build the offline 1 % dataset used by demo mode and by the opt-in browser checks (plan1.1 S1.4).
+"""Build the offline 1 % dataset used by demo mode and by the opt-in browser checks.
 
 There are no seeded patients or trials any more: without PROJECT_DATABASE_URL the clinical pages are empty. Demo mode
 (and any sqlite_demo run without a dataset URL) therefore builds this SQLite copy once and points the app at it.

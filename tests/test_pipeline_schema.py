@@ -1,4 +1,4 @@
-"""plan1.1 S7.1: the pipeline scripts accept only trialmatch_project or trialmatch_scale_* schemas, checked before
+"""the pipeline scripts accept only trialmatch_project or trialmatch_scale_* schemas, checked before
 .env is read or any database connection is made."""
 import subprocess, sys
 from pathlib import Path

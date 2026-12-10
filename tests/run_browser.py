@@ -1,6 +1,6 @@
 """Launch a fresh local synthetic workspace and run real browser checks (tests/browser_workflows.py).
 
-plan1.1 S1: the workspace has no seeded patients; the launcher builds the offline 1 % dataset on first start
+the workspace has no seeded patients; the launcher builds the offline 1 % dataset on first start
 (about 1 minute), so readiness waits up to 4 minutes. Works on Windows, macOS and Linux.
 
     python tests/run_browser.py [OUTPUT.json]

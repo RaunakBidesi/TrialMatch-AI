@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Behavior at scale: 10K / 100K / 1M clinical events (plan1.1 S7.3).
+"""Behavior at scale: 10K / 100K / 1M clinical events.
 
 Two jobs:
   combine  merge the per-schema outputs of `data_pipeline/benchmark.py --compare-indexes --json` (plus the generator
            manifests for the row counts) into docs/reports/benchmarks-scale.json, the static file the app serves on
-           the admin "Performance at scale" page. The 10K/100K schemas are kept on Supabase for live demos (plan1.1 U6b).
+           the admin "Performance at scale" page. The 10K/100K schemas are kept on Supabase for live demos.
   render   turn that JSON into docs/BENCHMARKS-SCALE.md. Every number in the Markdown is computed from the JSON
            (tests/test_benchmarks_scale.py re-renders and compares).
 

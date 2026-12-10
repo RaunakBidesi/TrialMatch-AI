@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row counts and on-disk sizes of every TrialMatch schema on Supabase (plan1.1 S11.1). Read-only.
+"""Row counts and on-disk sizes of every TrialMatch schema on Supabase. Read-only.
 
 Per table: exact row count (COUNT(*)), table size (heap + TOAST), index size and total, from
 pg_table_size / pg_indexes_size / pg_total_relation_size. Schemas: trialmatch_project (the dataset), trialmatch_app

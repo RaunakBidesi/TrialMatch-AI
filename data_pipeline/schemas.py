@@ -1,4 +1,4 @@
-"""Which PostgreSQL schemas the pipeline scripts may target (plan1.1 S7.1).
+"""Which PostgreSQL schemas the pipeline scripts may target.
 
 The dataset lives in trialmatch_project. For the behavior-at-scale benchmark, smaller copies are loaded into
 temporary schemas named trialmatch_scale_<something> and dropped afterwards. Any other name is refused, so a typo can

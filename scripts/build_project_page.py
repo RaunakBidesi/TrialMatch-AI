@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the project page (plan1.1 S11.2 / S11.3).
+"""Build the project page.
 
 docs/PROJECT-PAGE.md is hand-written prose plus generated blocks between `<!-- BEGIN:name -->` and `<!-- END:name -->`.
 The blocks are rendered from the saved reports, so every number on the page comes from a file:

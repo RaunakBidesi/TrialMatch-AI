@@ -1,4 +1,4 @@
-# Whitelist: only what the running web app needs goes into the image (plan1.1 S5.4).
+# Whitelist: only what the running web app needs goes into the image.
 # Never ship .env, data/ (local databases, accounts, backups), generated CSVs, tests or tooling.
 *
 !requirements.txt

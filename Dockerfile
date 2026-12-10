@@ -1,4 +1,4 @@
-# TrialMatch AI web app: one container for Render or Hugging Face Spaces (plan1.1 S5.4).
+# TrialMatch AI web app: one container for Render or Hugging Face Spaces.
 # The databases stay on Supabase; configure everything with environment variables (see docs/DEPLOY.md).
 # Nothing secret is baked in: .dockerignore is a whitelist, so .env, data/ and generated CSVs never enter the image.
 FROM python:3.12-slim

@@ -58,6 +58,8 @@ Key properties (all verified by `profile_data.py` and `tests/test_dataset.py`):
 | `build_sqlite.py` | Offline SQLite copy of the dataset (same tables and indexes) for tests and offline demos |
 | `validate_data.py` | Post-load checks: counts vs manifest, all foreign keys, consistency/chronology, diagnosis-group invariant, curated outcomes, database size (`--json`) |
 | `benchmark.py` | Timings + `EXPLAIN (ANALYZE, BUFFERS)` of the app's queries; `--compare-indexes` re-runs them without index access (non-destructive) |
+| `schemas.py` | The schema names the pipeline may target (`trialmatch_project`, `trialmatch_scale_*`) and the safe SQL for them |
+| `evaluate_accuracy.py` | Accuracy of the screening against the generator's known truth (`--truth`) → `docs/reports/accuracy.json`, [docs/ACCURACY.md](../docs/ACCURACY.md) |
 | `import_clinicaltrials.py` | Optional: fetch real public AML studies as *reference text only* |
 | `sql/schema.sql`, `sql/indexes.sql` | DDL and post-load indexes |
 | `output/` | Generated CSVs (git-ignored) + `manifest.json` + `expected_outcomes.json` |
@@ -76,7 +78,7 @@ python data_pipeline/generate_data.py --scale 0.01 --out data_pipeline/output-sm
 python data_pipeline/generate_data.py --force         # overwrite existing CSVs
 ```
 
-Options: `--out DIR`, `--seed N`, `--scale F` (scales every row target; curated patients and a minimum of 4 trials are always included), `--force`. Without `--force` it refuses to overwrite.
+Options: `--out DIR`, `--seed N`, `--scale F` (scales every row target; curated patients and a minimum of 4 trials are always included), `--force`, `--truth FILE` (also writes each patient's latent true state as JSON Lines, for the accuracy evaluation; the CSVs stay byte-identical). Without `--force` it refuses to overwrite.
 
 ## 2. Profile and verify
 
@@ -108,6 +110,30 @@ python data_pipeline/benchmark.py --repeats 5 --compare-indexes --json docs/repo
 ```
 
 `--compare-indexes` runs each query a second time inside a transaction with `SET LOCAL enable_indexscan/enable_bitmapscan/enable_indexonlyscan = off`, so nothing is dropped. Results and interpretation: [docs/BENCHMARKS.md](../docs/BENCHMARKS.md).
+
+## 4b. Behavior at scale (10K / 100K / 1M events)
+
+`load_postgres.py`, `validate_data.py` and `benchmark.py` take `--schema`, so smaller copies can live next to the full dataset:
+
+```bash
+python data_pipeline/generate_data.py --scale 0.01 --out data_pipeline/output-scale-1pct
+python data_pipeline/load_postgres.py --input data_pipeline/output-scale-1pct --schema trialmatch_scale_1pct
+python data_pipeline/validate_data.py --schema trialmatch_scale_1pct --manifest data_pipeline/output-scale-1pct/manifest.json
+python data_pipeline/benchmark.py --schema trialmatch_scale_1pct --compare-indexes --json docs/reports/benchmarks-scale-1pct.json
+python scripts/report_scale.py combine --run 1pct:<json>:<manifest> --run 10pct:<json>:<manifest> --run full:<json>:<manifest>
+python scripts/report_scale.py render    # → docs/reports/benchmarks-scale.json → docs/BENCHMARKS-SCALE.md
+```
+
+Same with `--scale 0.1` / `trialmatch_scale_10pct`. Results: [docs/BENCHMARKS-SCALE.md](../docs/BENCHMARKS-SCALE.md) (also on the admin page *Performance at scale*).
+
+## 4c. Accuracy evaluation
+
+```bash
+python data_pipeline/evaluate_accuracy.py --scale 1.0 --reference data_pipeline/output   # 3.0M patient × recruiting-trial pairs; several minutes
+python data_pipeline/evaluate_accuracy.py --render                                       # re-render docs/ACCURACY.md from the JSON
+```
+
+Regenerates the dataset with `--truth`, checks the CSVs equal the loaded ones, evaluates every patient against every recruiting trial and compares with the truth. Every disagreement gets a named cause; the run exits 1 if any is unexplained. Results: [docs/ACCURACY.md](../docs/ACCURACY.md).
 
 ## 5. Offline copy (no PostgreSQL)
 

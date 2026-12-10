@@ -23,8 +23,8 @@ Base URL (local): `http://127.0.0.1:8000`. All bodies are JSON. Interactive Open
 
 | Method | Path | Role | Body | Notes |
 |---|---|---|---|---|
-| POST | `/api/auth/login` | — | `{email, password, role}` | `role` must match the account's role. `429` after 10 failed attempts per email / 50 per IP (15-minute window). Constant-time even for unknown emails |
-| GET | `/api/auth/me` | any | — | Current user, CSRF token, expiry |
+| POST | `/api/auth/login` | — | `{email, password, role}` | `role` must match the account's role. `429` after 10 failed attempts per email / 50 per IP (15-minute window). Constant-time even for unknown emails. Behind a proxy the IP is the client address from `X-Forwarded-For`, counting `TRUSTED_PROXY_HOPS` from the right |
+| GET | `/api/auth/me` | any | — | Current user, CSRF token, expiry, and `ai_enabled` (whether this server offers the Copilot; also returned by login) |
 | POST | `/api/auth/logout` | any | `{}` | Revokes the session |
 | POST | `/api/auth/password` | any | `{current_password, new_password}` | New password ≥ 14 chars. Revokes **all** of the user's sessions |
 
@@ -43,8 +43,8 @@ Base URL (local): `http://127.0.0.1:8000`. All bodies are JSON. Interactive Open
 | Role | From | To |
 |---|---|---|
 | `crc` | `AUTOMATED_MATCH` | `CRC_REVIEWED` |
-| `crc` | `CRC_REVIEWED` | `NOT_ELIGIBLE` (requires at least one `FAIL`), `PENDING_MD_REVIEW` |
-| `crc` | — | `READY_FOR_OUTREACH` is **rejected** — a coordinator cannot authorize outreach |
+| `crc` | `CRC_REVIEWED` | `NOT_ELIGIBLE` (requires at least one `FAIL`), `READY_FOR_OUTREACH` (every criterion must be `PASS`; otherwise `409`), `PENDING_MD_REVIEW` |
+| `crc` | `READY_FOR_OUTREACH` | `PENDING_MD_REVIEW` (send a ready case to the investigator after all) |
 | `pi` | `PENDING_MD_REVIEW` | `APPROVED_FOR_CONTACT` (every criterion must be `PASS`), `MEDICALLY_EXCLUDED` |
 
 Anything else → `403 Invalid role or workflow transition`. A stale `version` → `409`. Every success increments `version` and writes an audit entry; PI transitions also write a `decisions` row.
@@ -67,7 +67,7 @@ Anything else → `403 Invalid role or workflow transition`. A stale `version` �
 | POST | `/api/users` | `{name, email, role, password (≥14)}` — create a user. `409` if the email exists |
 | PATCH | `/api/users/{id}` | `{role, active}` — change role/activation; revokes that user's sessions. Cannot demote/disable yourself or the last active admin |
 | GET | `/api/db/status` | Database mode, connectivity check, audit-chain validity, event count |
-| GET | `/api/system` | AI service status (`ready` / `model missing` / `offline`), configured model, database status |
+| GET | `/api/system` | AI service status (`ready` / `model missing` / `offline`, or `disabled` when `AI_PROVIDER` is not `ollama`, as on the hosted site), configured model, database status |
 | GET | `/api/admin/benchmarks` | Admin only. The saved behavior-at-scale benchmark (`docs/reports/benchmarks-scale.json`): sizes, and per query the server time with and without indexes at 10K/100K/1M clinical events, plus the plan nodes. 404 if no run is saved. Static file: needs no database |
 | GET | `/api/admin/dashboard?days=7&kind=all` | Aggregates: users, screenings, pending reviews, activity per day, role counts, workflow counts, recent events. `days` 1–90; `kind` ∈ `all, access, screening, decision, system` |
 
@@ -102,6 +102,6 @@ curl -s -c jar -H 'Content-Type: application/json' \
 
 # start a screening (CSRF header required)
 curl -s -b jar -H 'Content-Type: application/json' -H 'X-CSRF-Token: <token>' \
-  -d '{"patient":"p2","trial":"AML-204"}' \
+  -d '{"patient":"TM-00090001","trial":"AML-204"}' \
   http://127.0.0.1:8000/api/screenings
 ```

@@ -1,5 +1,5 @@
 """Synthetic real-Chromium workflow checks against a running launcher instance.
-plan1.1 S1: runs on the dataset (the launcher builds the offline 1 % copy in sqlite_demo mode); the patients are
+runs on the dataset (the launcher builds the offline 1 % copy in sqlite_demo mode); the patients are
 dataset patients TM-00090009 (Noah Williams, UNKNOWN ECOG) and TM-00090007 (Eleanor Brooks, FAIL prior transplant).
 Run: python tests/browser_workflows.py --url http://127.0.0.1:8765 --accounts PATH --output PATH
 Credentials are never printed or included in the report.
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
                 assert rr.value.status==200
                 expect(page.locator('#aiMessages')).to_contain_text('UNVERIFIED AI-GENERATED TEXT')
             else:
-                # plan1.1 S5.3: with AI_PROVIDER=disabled the server says so at sign-in; Ask is disabled and the panel explains why
+                # with AI_PROVIDER=disabled the server says so at sign-in; Ask is disabled and the panel explains why
                 assert page.get_by_role('button',name='Ask AI',exact=True).is_disabled() and page.locator('#aiPrompt').is_disabled()
                 expect(page.locator('#aiStatus')).to_contain_text('The AI Copilot is not available on this server. Rule-based results are shown.')
             record('Copilot on '+name,'Real Ollama answer and deterministic analysis returned; answer quality not certified.' if a.live else 'Deterministic analysis works; with the model disabled, Ask is disabled and the panel says the AI is not available.')
@@ -68,7 +68,7 @@ with sync_playwright() as pw:
             nav('pi-review');page.locator('#piQueueRows button').first.click();page.get_by_role('button',name='Medically exclude',exact=True).click();page.fill('#decisionRationale','Synthetic case exclusion after review of unresolved source evidence.');page.get_by_role('button',name='Confirm decision').click();expect(page.locator('#piEvidence')).to_contain_text('Read-only status');nav('pi-decisions');assert 'Synthetic case exclusion' in page.locator('#decisionRows').inner_text();record('PI exclusion rationale and decision history persisted')
             nav('pi-review');page.locator('#piQueueRows tr',has_text='Noah Williams').get_by_role('button',name='Review evidence').click()
             n_res=page.locator('[data-click^="openResolution"]').count();assert n_res==7,n_res
-            # plan1.1 S10 finding: Noah Williams has an UNKNOWN (ECOG), so approval is hidden until every criterion passes
+            # Noah Williams has an UNKNOWN (ECOG), so approval is hidden until every criterion passes
             assert page.get_by_role('button',name='Approve for contact',exact=True).count()==0
             expect(page.locator('#piEvidence')).to_contain_text('Approval needs every criterion PASS')
             for i in range(n_res):
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
     page.locator('#dashChart .dash-bar').last.click();page.wait_for_selector('#admin-audit.active');assert page.locator('#auditSearch').input_value();assert page.locator('#auditType').input_value()=='decision';record('Dashboard chart drills into dated audit records')
     nav('admin-home');page.locator('[data-click="dashboardUsers(\'pi\')"]').click();page.wait_for_selector('#admin-users.active');assert page.locator('#userRoleFilter').input_value()=='pi';record('Dashboard role breakdown drills into filtered user management')
     nav('admin-home');page.check('#dashAuto');assert page.locator('#dashAuto').is_checked();page.uncheck('#dashAuto');record('Dashboard automatic refresh can be enabled and stopped')
-    # plan1.1 S7.5: the saved 10K/100K/1M benchmark renders as a table with every query and size.
+    # the saved 10K/100K/1M benchmark renders as a table with every query and size.
     nav('admin-scale');expect(page.locator('#scaleTable tbody tr').first).to_be_visible()
     for lab in ('10K events','100K events','1M events'):expect(page.locator('#scaleTable thead')).to_contain_text(lab)
     expect(page.locator('#scaleTable')).to_contain_text('candidate_population');expect(page.locator('#scaleTable')).to_contain_text('(stopped)')
