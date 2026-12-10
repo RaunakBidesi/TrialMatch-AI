@@ -1,5 +1,5 @@
 # progress1.1 — execution log for plan1.1.md
-Last updated: 2026-12-10 (after S7.5)
+Last updated: 2026-12-10 (plan complete; final verification PASS)
 
 **Resume here:** read [plan1.1.md](plan1.1.md) → "How to use this plan", then find the first step below that isn't `done`. Its section says what was already done.
 
@@ -16,8 +16,8 @@ Last updated: 2026-12-10 (after S7.5)
 | S8 | done | 8a accuracy evaluation + 8b coordinator notes (both approved) | PASS |
 | S9 | done | `scripts/e2e_live.py` exit 0 on Supabase; audit chain valid; screenshots | PASS |
 | S10 | done | 3 role guides with screenshots + sign-in sections | PASS |
-| S11 | in_progress (done; awaiting verification) | table sizes JSON; PROJECT-PAGE.md passes the checklist test; publish HTML | — |
-| S12 | todo | docs synced; full regression green; summary + deploy checklist | — |
+| S11 | done | table sizes JSON; PROJECT-PAGE.md passes the checklist test; publish HTML | PASS |
+| S12 | done | docs synced; full regression green; summary + deploy checklist | PASS |
 
 ## User decisions log
 - 2026-12-10: U1–U9 as in plan1.1.md.
@@ -163,7 +163,7 @@ Last updated: 2026-12-10 (after S7.5)
 - `tests/test_guides.py`, 8 passed: per guide ≥ 3 images that exist, both sections, sample email + "see the project page"; every relative link in USER-GUIDE and the guides resolves; no stale strings in USER-GUIDE and it links all three guides.
 
 ## Step S11 — Project page
-- Status: in_progress (done; awaiting verification)
+- Status: done
 - Re-read the course requirements (`Class Project FA2026 (1).docx`, Final section) to align the page: live link + sample sign-in per user type; row count, size on disk of each table and its indexes, load time; final schema; guides; value proposition; working with the data; behavior at scale (plans + timings); engineering difficulties incl. one thing that did not work; sustainability; given more time. **Note: the doc says deliverables were due Wed 12/9 11:59 PM with the site live, presentations Thu 12/10.**
 - **11.1** `scripts/table_sizes.py` (read-only; explicit `SET default_transaction_read_only = on`) → `docs/reports/table-sizes.json`: per table exact rows, `pg_table_size`, `pg_indexes_size`, total, index count, for `trialmatch_project` (1,830,530 rows, 375.0 MB: tables 211.8 + indexes 163.3), `trialmatch_app` (209 rows, 0.5 MB), `trialmatch_scale_10pct` (179,733 rows, 34.0 MB), `trialmatch_scale_1pct` (17,700 rows, 4.0 MB). Database 425.3 MB; schemas 413.5 MB; other 11.8 MB (catalogs, Supabase schemas) → done-when met.
 - **11.2** `docs/PROJECT-PAGE.md`: hand-written prose + generated blocks (`<!-- BEGIN:x -->…<!-- END:x -->`) rendered by `scripts/build_project_page.py` from the reports: `schema` (every table/column/type/PK/FK parsed from `data_pipeline/sql/schema.sql` and `supabase/schema.sql`), `sizes`, `loads` (new `docs/reports/load-times.json`: 14 s / 25 s / 114 s for 17,700 / 179,733 / 1,830,530 rows, with sources), `scale` (7 key queries at 10K/100K/1M + without indexes + plan), `accuracy`, `live`, `signins` (emails only in the md). Sections: sample sign-ins, value proposition, users (+ how access rules are enforced on the server), final schema (Mermaid ER for both stores in the md + `docs/images/er-diagram-v2.mmd`, `er-diagram-app.mmd`), loaded at scale (+ skew from DATA-PROFILE), working with the data (per-table sources, generation/load/validation, v1 → v2), behavior at scale, accuracy, engineering difficulties (v1 data did not work; pooler ignoring the read-only option; the Postgres-only ambiguous-column bug; silent prompt truncation; 500 MB limit; bugs found by the live e2e and the accuracy run), design decisions with alternatives (two stores; one typed event table; computed screening state), sustainability, given more time (incl. D-7), changes since the midterm, codebase and setup. Two app screenshots.
@@ -179,6 +179,24 @@ Last updated: 2026-12-10 (after S7.5)
 - First check: browser sign-in returned 403 "Cross-origin request rejected" because `PUBLIC_ORIGIN` was the guessed URL (API smoke passed since httpx sends no Origin). User set `PUBLIC_ORIGIN` to the real URL; all three roles then sign in through Chromium, 0 page errors.
 - `scripts/smoke_container.py --url <live> --expect-ai-disabled --expect-benchmarks`: **23/23 PASS** (`docs/evidence/hosted-smoke.json`). Candidate search took 19.6 s live (region latency suspected; open).
 - Project page live block set with `build_project_page.py --url`; `publish/project-page.html` rebuilt.
+
+## Step S12 — Docs sync and final regression
+- Status: done
+- **12.1 docs sync** (2026-12-10):
+  - README: live link + project page link at the top, lifecycle diagram with READY_FOR_OUTREACH, status rows (tests, scale, accuracy, hosting), docs table (PROJECT-PAGE, BENCHMARKS-SCALE, ACCURACY, DEPLOY), no plan/.claude in the layout tree.
+  - ARCHITECTURE: no seed data / `seed.json` row; store pool; `rules-2.1`; Copilot offer = ready for outreach (crc) / open dossier (pi); container design decision.
+  - API: crc `CRC_REVIEWED → READY_FOR_OUTREACH` (all PASS, else 409) and `READY_FOR_OUTREACH → PENDING_MD_REVIEW` (checked against `allowed` in main.py:257); `ai_enabled`; `ai: disabled`; proxy IP for throttling; curl example uses TM-00090001.
+  - SECURITY: proxy-hop IP rule; outreach rule; "seed data" wording.
+  - OPERATIONS: `AI_PROVIDER` disabled behavior, `PORT`, `PUBLIC_ORIGIN` (403 symptom), `TRUSTED_PROXY_HOPS`, `SUPABASE_POOL_SIZE`; new "Demo accounts (hosted site)" section; demo reset wording.
+  - DEVELOPMENT + tests/README: 256 tests; rows for the 10 new test files; trial-adding row points at `datagen/trials.py`; opt-in `e2e_live.py` / `smoke_container.py`.
+  - scripts/README: 7 new scripts. data_pipeline/README: `schemas.py`, `evaluate_accuracy.py`, `--truth`, sections 4b (scale, `--schema`, `report_scale.py combine/render`) and 4c (accuracy).
+  - SUPABASE-SETUP: 375 MB / 425 MB with the kept scale copies, 480 MB guard, 49/49 on all three schemas, demo accounts, live URL.
+  - DATABASE: v2 Mermaid ER (dataset) + app Mermaid ER replace the v1 PNG (kept, labelled midterm v1); app `patients`/`trials` are workflow snapshots, not seeds. docs/README + requirements/README point to the new diagrams.
+  - CHANGELOG: "Final release" entry.
+  - Removed 76 `plan1.1 …` traceability tags from public code/doc comments (66 by pattern, 10 by hand); `main` has no references to the private plan files. Two midterm PDFs untouched.
+  - Stale-string grep (`p1`, `MRN-0084`, `send for investigator review`, `Legacy state; transition blocked`, `198 tests`) outside history files: only intentional hits remain (regression tests and `remove_legacy_demo.py` that check the legacy data is gone; `p5/p95` percentiles; `p2` as a Playwright page variable).
+- **12.2 regression** (after all edits): pytest **256 passed**; `node --check app/app.js` OK; `build_project_page.py --check` up to date; `browser_dataset.py` **22/22**, 0 page errors; `run_browser.py` **44 checks**; `browser_copilot_slow.py` **6/6**; `docker build` OK (223 MB, `trialmatch-ai:final`); container on Supabase `smoke_container.py` **23/23** (`docs/evidence/container-smoke.json`); hosted site **23/23** + browser sign-in for all 3 roles.
+  - Not rerun: `e2e_live.py` (writes tagged screenings to the live Supabase store that the demo shows; skipped so the live demo data stays as it is). Consequence: `docs/images/guide/crc-04-dossier-ready.png` still shows the narrow note box (cosmetic).
 
 ## Verification of S8, S9, S10 — 2026-12-10
 - Fresh subagent: **S8 PASS, S9 PASS, S10 PASS**, no blocking findings. pytest 252; browser_dataset 22/22; run_browser 44; no test count down; no skips.
@@ -213,5 +231,32 @@ Last updated: 2026-12-10 (after S7.5)
 | D-2 | S1 | Delete the legacy JS function declarations (`renderPatients` etc. at app.js lines 75–108)? | Keep them but make them unreachable (no `legacyFns.*` calls remain) | The `handlers` registry (line 166) references them by name before the dataset overrides replace them (line 366); deleting them would throw a ReferenceError at load. Removing them safely means restructuring the file: more risk for no user-visible gain |
 | D-1 | S0 | Does a read-only baseline need its own verifier? | No. Later verifiers re-check the numbers they depend on | It changes nothing, so there's nothing to grade; the numbers are re-measured where they matter |
 
+## Verification of S11, S12 and the whole plan (fresh subagent, 2026-12-10)
+- **S11: PASS.** All rubric sections; `--check` passes; test not weakened; prose numbers equal the JSON reports and a read-only live cross-check (425.3 MB database; schema sizes 0.5/375.0/34.0/4.0 MB; 1,000,000 events); `publish/`, `.env`, `data/demo-sign-ins.txt` ignored and untracked; `git grep -F` of every real secret on both branches and all commits: 0 hits.
+- **S12: FAIL → fixed → PASS.** Findings: README:51, OPERATIONS:14, SUPABASE-SETUP:47 still described seeded patients; an uppercase `PLAN1.1` tag in app.js:198; `docs/reports/load-times.json` cited progress1.1.md. All fixed; re-verified: pytest 256 (160 test functions, comment-only test diffs), `node --check` OK, page up to date, no public file references the plan files.
+- **Whole plan: PASS.** Non-blocking: DATA-SPEC.md and FILE-INVENTORY.json kept as historical records; recall shown as 23.5 % (0.2355).
+
 ## Summary
-(written at the end)
+**What works (2026-12-10).** The app is live at https://trialmatch-ai-um3m.onrender.com (Render, Docker, from `main`), backed by Supabase: the 1M-event dataset `trialmatch_project` (read-only) and the workflow store `trialmatch_app`, plus the 10K/100K copies for the scale demo. Three demo accounts (crc, pi, admin) sign in on the hosted site; passwords only in `data/demo-sign-ins.txt` and on `publish/project-page.html` (both git-ignored). Legacy p1–p5 removed; coordinator READY_FOR_OUTREACH for all-PASS cases; case notes; Performance-at-scale admin page; accuracy evaluation (0 unexplained); project page with every rubric section; role guides with screenshots. Tests: pytest 256, browser 22 + 44 + 6, container and hosted smoke 23/23.
+
+**Repository.** github.com/RaunakBidesi/TrialMatch-AI: `main` (clean, deployed) and `dev-workspace` (main + plan/progress/.claude). Promote public commits to `main` by cherry-pick; the plan/progress files stay off `main`.
+
+**Known limitations.**
+- AI Copilot is off on the hosted site (no model on the free host); it runs locally with Ollama.
+- Free plan: the site sleeps after 15 idle minutes (first load ~1 min). Candidate search took 19.6 s on the hosted site (likely Render↔Supabase region distance; open).
+- Same-day contradictory AML codes resolve to the later code (D-7; future work).
+- ER diagrams are Mermaid (rendered by GitHub); PNG rendering via a CDN was blocked by the permission classifier.
+- `crc-04-dossier-ready.png` predates the wider note box.
+
+**Deploy checklist** (done items checked):
+- [x] Push `main` to GitHub (no secrets; scan before push).
+- [x] Render → New → Blueprint from `render.yaml` on `main`.
+- [x] Set `SUPABASE_DB_URL`, `PROJECT_DATABASE_URL` (without quotes) in Render.
+- [x] Set `PUBLIC_ORIGIN` to the exact service URL (a mismatch gives 403 on browser sign-in).
+- [x] `smoke_container.py --url <site> --expect-ai-disabled --expect-benchmarks` → 23/23; browser sign-in for each role.
+- [x] Live link on the project page (`build_project_page.py --url`), `--html` rebuilt.
+- [ ] Test the link from another machine/network (user).
+- [ ] Save `publish/project-page.html` as PDF and upload to Canvas (user).
+- [ ] Before presenting: open the site ~1 min early to wake it; don't redeploy during the talk.
+- [ ] After the course: drop `trialmatch_scale_1pct` / `trialmatch_scale_10pct` (needs a fresh yes).
+
