@@ -1,0 +1,147 @@
+{
+ "url": "https://trialmatch-ai-um3m.onrender.com",
+ "when": "2026-12-10T21:37:50+00:00",
+ "ok": true,
+ "passed": 23,
+ "total": 23,
+ "checks": [
+  {
+   "check": "health",
+   "status": "PASS",
+   "detail": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"synthetic_only\":true}",
+   "ms": 203
+  },
+  {
+   "check": "anonymous state is refused",
+   "status": "PASS",
+   "detail": "401",
+   "ms": 447
+  },
+  {
+   "check": "crc: sign in",
+   "status": "PASS",
+   "detail": "demo.crc@trialmatch.demo",
+   "ms": 1467
+  },
+  {
+   "check": "crc: session says the AI is not available",
+   "status": "PASS",
+   "detail": "",
+   "ms": null
+  },
+  {
+   "check": "crc: workspace state",
+   "status": "PASS",
+   "detail": "5 screenings",
+   "ms": 1384
+  },
+  {
+   "check": "crc: dataset configured",
+   "status": "PASS",
+   "detail": "",
+   "ms": 4031
+  },
+  {
+   "check": "crc: directory search",
+   "status": "PASS",
+   "detail": "1 total",
+   "ms": 2091
+  },
+  {
+   "check": "crc: patient chart",
+   "status": "PASS",
+   "detail": "",
+   "ms": 1437
+  },
+  {
+   "check": "crc: live evaluation (TM-00090001 x AML-204: 7 PASS)",
+   "status": "PASS",
+   "detail": "POTENTIAL_MATCH rules-2.1 PPPPPPP",
+   "ms": 1293
+  },
+  {
+   "check": "crc: candidate search",
+   "status": "PASS",
+   "detail": "scanned 50",
+   "ms": 19566
+  },
+  {
+   "check": "pi: sign in",
+   "status": "PASS",
+   "detail": "demo.pi@trialmatch.demo",
+   "ms": 1420
+  },
+  {
+   "check": "pi: session says the AI is not available",
+   "status": "PASS",
+   "detail": "",
+   "ms": null
+  },
+  {
+   "check": "pi: workspace state",
+   "status": "PASS",
+   "detail": "5 screenings",
+   "ms": 1264
+  },
+  {
+   "check": "pi: dataset configured",
+   "status": "PASS",
+   "detail": "",
+   "ms": 2934
+  },
+  {
+   "check": "pi: directory search",
+   "status": "PASS",
+   "detail": "1 total",
+   "ms": 1549
+  },
+  {
+   "check": "pi: patient chart",
+   "status": "PASS",
+   "detail": "",
+   "ms": 1427
+  },
+  {
+   "check": "pi: live evaluation (TM-00090001 x AML-204: 7 PASS)",
+   "status": "PASS",
+   "detail": "POTENTIAL_MATCH rules-2.1 PPPPPPP",
+   "ms": 1222
+  },
+  {
+   "check": "admin: sign in",
+   "status": "PASS",
+   "detail": "demo.admin@trialmatch.demo",
+   "ms": 1449
+  },
+  {
+   "check": "admin: session says the AI is not available",
+   "status": "PASS",
+   "detail": "",
+   "ms": null
+  },
+  {
+   "check": "admin: workspace state",
+   "status": "PASS",
+   "detail": "0 screenings",
+   "ms": 1231
+  },
+  {
+   "check": "admin: dashboard",
+   "status": "PASS",
+   "detail": "",
+   "ms": 1017
+  },
+  {
+   "check": "admin: audit chain valid",
+   "status": "PASS",
+   "detail": "",
+   "ms": 994
+  },
+  {
+   "check": "admin: performance at scale data",
+   "status": "PASS",
+   "detail": "",
+   "ms": 402
+  }
+ ]
+}

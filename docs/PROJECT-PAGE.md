@@ -4,7 +4,7 @@
 Rutgers Data Management, Fall 2026. All patient data is synthetic.
 
 <!-- BEGIN:live -->
-**Live site:** TBD after deploy (Render; see [DEPLOY.md](DEPLOY.md)).
+**Live site:** https://trialmatch-ai-um3m.onrender.com
 <!-- END:live -->
 
 ## Sample sign-ins
