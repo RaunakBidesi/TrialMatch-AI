@@ -172,6 +172,14 @@ Last updated: 2026-12-10 (after S7.5)
 - **11.3** `python scripts/build_project_page.py --html` → `publish/project-page.html` (git-ignored, checked with `git check-ignore`): self-contained (CSS inline, screenshots base64-embedded, no scripts), sign-ins with passwords from `data/demo-sign-ins.txt`; `--url https://…` sets the live link in both the md and the HTML. Opened in Chromium: 0 page errors. **Never commit `publish/`.**
 - Tests `tests/test_project_page.py`, 4 passed: every rubric section present (+ "did not work", ≥ 2 images, 3 guide links); generated blocks current (`--check`); prose numbers equal their JSON sources (1,000,000 rows; 4 → 34 → 375 MB; 425 MB database; 44 % index share; 3.5 → 201 ms; >60 s without indexes; load rows = table rows); the HTML (with test passwords) opens in Chromium with no errors, contains the 3 emails + passwords and an embedded image, and building it never writes passwords into the md. Full pytest **256 passed**.
 
+## Deployment (2026-12-10, user-run on Render)
+- Repo: github.com/RaunakBidesi/TrialMatch-AI. `main` = one clean root commit (0556e76) without plan/progress/.claude/root screenshots; `dev-workspace` = main + those working files (shared history). Old v1 commit kept locally as `legacy-v1` and on remote `old-origin` (TrialMatch_AI). Secret scan against real `.env` values + demo passwords before push: no hits.
+- Workflow: edit on `dev-workspace`; keep public changes and private-file changes in separate commits; promote public commits to `main` by cherry-pick with the user's OK.
+- Render Blueprint from `main`; service URL **https://trialmatch-ai-um3m.onrender.com** (name `trialmatch-ai` was taken, so Render added a suffix).
+- First check: browser sign-in returned 403 "Cross-origin request rejected" because `PUBLIC_ORIGIN` was the guessed URL (API smoke passed since httpx sends no Origin). User set `PUBLIC_ORIGIN` to the real URL; all three roles then sign in through Chromium, 0 page errors.
+- `scripts/smoke_container.py --url <live> --expect-ai-disabled --expect-benchmarks`: **23/23 PASS** (`docs/evidence/hosted-smoke.json`). Candidate search took 19.6 s live (region latency suspected; open).
+- Project page live block set with `build_project_page.py --url`; `publish/project-page.html` rebuilt.
+
 ## Verification of S8, S9, S10 — 2026-12-10
 - Fresh subagent: **S8 PASS, S9 PASS, S10 PASS**, no blocking findings. pytest 252; browser_dataset 22/22; run_browser 44; no test count down; no skips.
 - 8a independently checked: regenerated CSVs byte-identical to `data_pipeline/output/`; generator adds no random draws; truth labs match the noise model (z mean ≈ 0, SD 1.00–1.02 over ~25–29K samples per lab); a strict re-check of every cause label on the full run against the raw records found no engine false PASS hidden behind a wrong label (variability 0 mismatches; transplant-missing 4,092/4,092 and CNS-missing 442/442 confirmed); 1 % and full runs reproduced.
