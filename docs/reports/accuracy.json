@@ -1,0 +1,1131 @@
+{
+ "title": "TrialMatch AI: rule-engine accuracy against the synthetic ground truth",
+ "generated": "2026-12-10T14:39:48",
+ "engine": "rules-2.1",
+ "seed": 20261111,
+ "scale": 1.0,
+ "as_of": "2026-12-01",
+ "reproduces_reference": true,
+ "runtime_s": 237.6,
+ "population": {
+  "patients": 50011,
+  "living_evaluated": 49440,
+  "recruiting_trials": 61,
+  "pairs": 3015840,
+  "truly_eligible_pairs": 128535
+ },
+ "pair_level": {
+  "confusion": {
+   "eligible": {
+    "POTENTIAL_MATCH": 30276,
+    "REVIEW_REQUIRED": 91818,
+    "NOT_MATCH": 6441
+   },
+   "ineligible": {
+    "POTENTIAL_MATCH": 3569,
+    "REVIEW_REQUIRED": 860097,
+    "NOT_MATCH": 2023639
+   }
+  },
+  "sensitivity_not_excluded": 0.9499,
+  "recall_potential_match": 0.2355,
+  "precision_potential_match": 0.8945,
+  "false_positives": 3569,
+  "false_negatives": 6441,
+  "false_positive_causes": {
+   "measurement variability near the threshold": 4033,
+   "recorded value has a unit slip (x10 error)": 12,
+   "ECOG changed since the last assessment": 8,
+   "initial and status AML codes on the same day (the later timestamp wins)": 7,
+   "transplant missing from the recorded procedure history": 1
+  },
+  "false_negative_causes": {
+   "measurement variability near the threshold": 6867,
+   "recorded value has a unit slip (x10 error)": 440,
+   "ECOG changed since the last assessment": 13,
+   "initial and status AML codes on the same day (the later timestamp wins)": 7
+  },
+  "truly_eligible_hidden_by_prefilter": 0
+ },
+ "precision_at_k": {
+  "10": {
+   "trials": 61,
+   "mean": 0.7967,
+   "baseline_mean": 0.1038
+  },
+  "50": {
+   "trials": 61,
+   "mean": 0.7931,
+   "baseline_mean": 0.1038
+  }
+ },
+ "per_field": {
+  "active_cns_disease": {
+   "evaluations": 1285440,
+   "counts": {
+    "FAIL/FAIL": 7150,
+    "FAIL/PASS": 442,
+    "FAIL/UNKNOWN": 5070,
+    "PASS/PASS": 801190,
+    "PASS/UNKNOWN": 471588
+   },
+   "unknown_rate": 0.3708,
+   "agreement_when_decided": 0.9995,
+   "false_pass": 442,
+   "false_fail": 0,
+   "causes": {
+    "no documented activity within the freshness window": 463554,
+    "conflicting CNS documentation in notes": 10790,
+    "CNS disease documented only in notes": 2314,
+    "CNS disease missing from the records": 442
+   }
+  },
+  "age": {
+   "evaluations": 3015840,
+   "counts": {
+    "FAIL/FAIL": 339496,
+    "PASS/PASS": 2676344
+   },
+   "unknown_rate": 0.0,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {}
+  },
+  "alt": {
+   "evaluations": 1483200,
+   "counts": {
+    "FAIL/FAIL": 5115,
+    "FAIL/PASS": 1530,
+    "FAIL/UNKNOWN": 12480,
+    "PASS/FAIL": 4395,
+    "PASS/PASS": 478050,
+    "PASS/UNKNOWN": 981630
+   },
+   "unknown_rate": 0.6702,
+   "agreement_when_decided": 0.9879,
+   "false_pass": 1530,
+   "false_fail": 4395,
+   "causes": {
+    "lab older than the freshness window": 658410,
+    "records stopped (no recent labs)": 201540,
+    "lab never recorded": 133170,
+    "measurement variability near the threshold": 4980,
+    "recorded value has a unit slip (x10 error)": 1935
+   }
+  },
+  "ast": {
+   "evaluations": 1483200,
+   "counts": {
+    "FAIL/FAIL": 5220,
+    "FAIL/PASS": 1380,
+    "FAIL/UNKNOWN": 12180,
+    "PASS/FAIL": 4695,
+    "PASS/PASS": 476565,
+    "PASS/UNKNOWN": 983160
+   },
+   "unknown_rate": 0.6711,
+   "agreement_when_decided": 0.9875,
+   "false_pass": 1380,
+   "false_fail": 4695,
+   "causes": {
+    "lab older than the freshness window": 658440,
+    "records stopped (no recent labs)": 201690,
+    "lab never recorded": 134490,
+    "measurement variability near the threshold": 5115,
+    "recorded value has a unit slip (x10 error)": 1680
+   }
+  },
+  "bilirubin": {
+   "evaluations": 1483200,
+   "counts": {
+    "FAIL/FAIL": 47644,
+    "FAIL/PASS": 12810,
+    "FAIL/UNKNOWN": 123214,
+    "PASS/FAIL": 15172,
+    "PASS/PASS": 412654,
+    "PASS/UNKNOWN": 871706
+   },
+   "unknown_rate": 0.6708,
+   "agreement_when_decided": 0.9427,
+   "false_pass": 12810,
+   "false_fail": 15172,
+   "causes": {
+    "lab older than the freshness window": 658230,
+    "records stopped (no recent labs)": 201120,
+    "lab never recorded": 134670,
+    "measurement variability near the threshold": 27146,
+    "recorded value has a unit slip (x10 error)": 1736
+   }
+  },
+  "creatinine": {
+   "evaluations": 1680960,
+   "counts": {
+    "FAIL/FAIL": 67186,
+    "FAIL/PASS": 13476,
+    "FAIL/UNKNOWN": 153030,
+    "PASS/FAIL": 18748,
+    "PASS/PASS": 453668,
+    "PASS/UNKNOWN": 974852
+   },
+   "unknown_rate": 0.671,
+   "agreement_when_decided": 0.9417,
+   "false_pass": 13476,
+   "false_fail": 18748,
+   "causes": {
+    "lab older than the freshness window": 747082,
+    "records stopped (no recent labs)": 229330,
+    "lab never recorded": 150382,
+    "measurement variability near the threshold": 31446,
+    "recorded value has a unit slip (x10 error)": 1866
+   }
+  },
+  "diagnosis": {
+   "evaluations": 3015840,
+   "counts": {
+    "FAIL/FAIL": 1554930,
+    "FAIL/UNKNOWN": 929551,
+    "PASS/PASS": 416651,
+    "PASS/UNKNOWN": 114708
+   },
+   "unknown_rate": 0.3463,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "no documented activity within the freshness window": 1044259
+   }
+  },
+  "disease_status": {
+   "evaluations": 593280,
+   "counts": {
+    "FAIL/FAIL": 64356,
+    "FAIL/PASS": 39,
+    "FAIL/UNKNOWN": 494386,
+    "PASS/FAIL": 58,
+    "PASS/PASS": 27935,
+    "PASS/UNKNOWN": 6506
+   },
+   "unknown_rate": 0.8443,
+   "agreement_when_decided": 0.999,
+   "false_pass": 39,
+   "false_fail": 58,
+   "causes": {
+    "no documented activity within the freshness window": 500892,
+    "initial and status AML codes on the same day (the later timestamp wins)": 97
+   }
+  },
+  "ecog": {
+   "evaluations": 1680960,
+   "counts": {
+    "FAIL/FAIL": 165976,
+    "FAIL/PASS": 300,
+    "FAIL/UNKNOWN": 251226,
+    "PASS/FAIL": 256,
+    "PASS/PASS": 518160,
+    "PASS/UNKNOWN": 745042
+   },
+   "unknown_rate": 0.5927,
+   "agreement_when_decided": 0.9992,
+   "false_pass": 300,
+   "false_fail": 256,
+   "causes": {
+    "ECOG never documented": 652086,
+    "ECOG assessment out of date": 344182,
+    "ECOG changed since the last assessment": 556
+   }
+  },
+  "flt3_mutated": {
+   "evaluations": 395520,
+   "counts": {
+    "FAIL/FAIL": 98120,
+    "FAIL/UNKNOWN": 266656,
+    "PASS/PASS": 21808,
+    "PASS/UNKNOWN": 8936
+   },
+   "unknown_rate": 0.6968,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "gene not tested": 273472,
+    "indeterminate genomic result": 2120
+   }
+  },
+  "hemoglobin": {
+   "evaluations": 1730400,
+   "counts": {
+    "FAIL/FAIL": 71610,
+    "FAIL/PASS": 14105,
+    "FAIL/UNKNOWN": 139685,
+    "PASS/FAIL": 17675,
+    "PASS/PASS": 507535,
+    "PASS/UNKNOWN": 979790
+   },
+   "unknown_rate": 0.6469,
+   "agreement_when_decided": 0.948,
+   "false_pass": 14105,
+   "false_fail": 17675,
+   "causes": {
+    "lab older than the freshness window": 817040,
+    "records stopped (no recent labs)": 250145,
+    "lab never recorded": 49420,
+    "measurement variability near the threshold": 31780,
+    "recorded value has a unit slip (x10 error)": 2870
+   }
+  },
+  "idh1_mutated": {
+   "evaluations": 98880,
+   "counts": {
+    "FAIL/FAIL": 42170,
+    "FAIL/UNKNOWN": 53186,
+    "PASS/PASS": 2266,
+    "PASS/UNKNOWN": 1258
+   },
+   "unknown_rate": 0.5506,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "gene not tested": 53528,
+    "indeterminate genomic result": 916
+   }
+  },
+  "idh2_mutated": {
+   "evaluations": 98880,
+   "counts": {
+    "FAIL/FAIL": 40850,
+    "FAIL/UNKNOWN": 53424,
+    "PASS/PASS": 3328,
+    "PASS/UNKNOWN": 1278
+   },
+   "unknown_rate": 0.5532,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "gene not tested": 53784,
+    "indeterminate genomic result": 918
+   }
+  },
+  "npm1_mutated": {
+   "evaluations": 49440,
+   "counts": {
+    "FAIL/FAIL": 19054,
+    "FAIL/UNKNOWN": 26604,
+    "PASS/PASS": 3013,
+    "PASS/UNKNOWN": 769
+   },
+   "unknown_rate": 0.5537,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "gene not tested": 26922,
+    "indeterminate genomic result": 451
+   }
+  },
+  "organ_function": {
+   "evaluations": 1730400,
+   "counts": {
+    "FAIL/FAIL": 222670,
+    "FAIL/PASS": 28315,
+    "FAIL/UNKNOWN": 505050,
+    "PASS/FAIL": 43785,
+    "PASS/PASS": 216020,
+    "PASS/UNKNOWN": 714560
+   },
+   "unknown_rate": 0.7048,
+   "agreement_when_decided": 0.8588,
+   "false_pass": 28315,
+   "false_fail": 43785,
+   "causes": {
+    "lab older than the freshness window": 733075,
+    "lab never recorded": 267015,
+    "records stopped (no recent labs)": 215355,
+    "measurement variability near the threshold": 69475,
+    "recorded value has a unit slip (x10 error)": 6790
+   }
+  },
+  "platelets": {
+   "evaluations": 1680960,
+   "counts": {
+    "FAIL/FAIL": 154733,
+    "FAIL/PASS": 17976,
+    "FAIL/UNKNOWN": 227224,
+    "PASS/FAIL": 20677,
+    "PASS/PASS": 398554,
+    "PASS/UNKNOWN": 861796
+   },
+   "unknown_rate": 0.6479,
+   "agreement_when_decided": 0.9347,
+   "false_pass": 17976,
+   "false_fail": 20677,
+   "causes": {
+    "lab older than the freshness window": 795702,
+    "records stopped (no recent labs)": 242318,
+    "lab never recorded": 49742,
+    "measurement variability near the threshold": 38206,
+    "recorded value has a unit slip (x10 error)": 1705
+   }
+  },
+  "prior_allogeneic_transplant": {
+   "evaluations": 1532640,
+   "counts": {
+    "FAIL/FAIL": 39866,
+    "FAIL/PASS": 4092,
+    "PASS/PASS": 1488682
+   },
+   "unknown_rate": 0.0,
+   "agreement_when_decided": 0.9973,
+   "false_pass": 4092,
+   "false_fail": 0,
+   "causes": {
+    "transplant missing from the recorded procedure history": 4092
+   }
+  },
+  "tp53_mutated": {
+   "evaluations": 247200,
+   "counts": {
+    "FAIL/FAIL": 46329,
+    "FAIL/UNKNOWN": 55160,
+    "PASS/PASS": 64526,
+    "PASS/UNKNOWN": 81185
+   },
+   "unknown_rate": 0.5516,
+   "agreement_when_decided": 1.0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "causes": {
+    "gene not tested": 134145,
+    "indeterminate genomic result": 2200
+   }
+  },
+  "wbc": {
+   "evaluations": 1582080,
+   "counts": {
+    "FAIL/FAIL": 34688,
+    "FAIL/PASS": 5005,
+    "FAIL/UNKNOWN": 48831,
+    "PASS/FAIL": 8234,
+    "PASS/PASS": 511785,
+    "PASS/UNKNOWN": 973537
+   },
+   "unknown_rate": 0.6462,
+   "agreement_when_decided": 0.9763,
+   "false_pass": 5005,
+   "false_fail": 8234,
+   "causes": {
+    "lab older than the freshness window": 744032,
+    "records stopped (no recent labs)": 227808,
+    "lab never recorded": 49696,
+    "measurement variability near the threshold": 12268,
+    "recorded value has a unit slip (x10 error)": 1803
+   }
+  }
+ },
+ "unexplained": {},
+ "false_positive_examples": [
+  {
+   "patient_id": 51,
+   "trial": "SYN-063",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.0,
+     "true": 1.6158
+    }
+   ]
+  },
+  {
+   "patient_id": 53,
+   "trial": "SYN-027",
+   "false_pass": [
+    {
+     "criterion": "Hemoglobin \u2265 8 g/dL",
+     "field": "hemoglobin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 9.0,
+     "true": 7.9805
+    }
+   ]
+  },
+  {
+   "patient_id": 53,
+   "trial": "SYN-028",
+   "false_pass": [
+    {
+     "criterion": "Hemoglobin \u2265 8 g/dL",
+     "field": "hemoglobin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 9.0,
+     "true": 7.9805
+    }
+   ]
+  },
+  {
+   "patient_id": 53,
+   "trial": "SYN-069",
+   "false_pass": [
+    {
+     "criterion": "Hemoglobin \u2265 8 g/dL",
+     "field": "hemoglobin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 9.0,
+     "true": 7.9805
+    }
+   ]
+  },
+  {
+   "patient_id": 75,
+   "trial": "SYN-063",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.4,
+     "true": 1.6875
+    }
+   ]
+  },
+  {
+   "patient_id": 126,
+   "trial": "SYN-063",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.0,
+     "true": 1.6318
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-018",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.3,
+     "true": 1.5837
+    },
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-064",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-074",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    },
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.3,
+     "true": 1.5837
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-086",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 209,
+   "trial": "AML-118",
+   "false_pass": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 78.0,
+     "true": 48.1795
+    }
+   ]
+  },
+  {
+   "patient_id": 209,
+   "trial": "SYN-015",
+   "false_pass": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 78.0,
+     "true": 48.1795
+    }
+   ]
+  },
+  {
+   "patient_id": 209,
+   "trial": "SYN-020",
+   "false_pass": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 78.0,
+     "true": 48.1795
+    }
+   ]
+  },
+  {
+   "patient_id": 209,
+   "trial": "SYN-082",
+   "false_pass": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 78.0,
+     "true": 48.1795
+    }
+   ]
+  },
+  {
+   "patient_id": 209,
+   "trial": "SYN-100",
+   "false_pass": [
+    {
+     "criterion": "Platelet count \u2265 75 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 78.0,
+     "true": 48.1795
+    }
+   ]
+  },
+  {
+   "patient_id": 241,
+   "trial": "AML-204",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 241,
+   "trial": "SYN-064",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 241,
+   "trial": "SYN-086",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 271,
+   "trial": "SYN-024",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.4,
+     "true": 1.5307
+    },
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    }
+   ]
+  },
+  {
+   "patient_id": 271,
+   "trial": "SYN-076",
+   "false_pass": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": true,
+     "true": false
+    },
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 110.0,
+     "true": 99.8352
+    }
+   ]
+  },
+  {
+   "patient_id": 300,
+   "trial": "SYN-067",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 3.0 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 3.0,
+     "true": 3.5155
+    }
+   ]
+  },
+  {
+   "patient_id": 322,
+   "trial": "SYN-040",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.3,
+     "true": 1.5496
+    }
+   ]
+  },
+  {
+   "patient_id": 322,
+   "trial": "SYN-058",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.3,
+     "true": 1.5496
+    }
+   ]
+  },
+  {
+   "patient_id": 404,
+   "trial": "SYN-024",
+   "false_pass": [
+    {
+     "criterion": "Hemoglobin \u2265 8 g/dL",
+     "field": "hemoglobin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 8.0,
+     "true": 7.981
+    }
+   ]
+  },
+  {
+   "patient_id": 421,
+   "trial": "SYN-010",
+   "false_pass": [
+    {
+     "criterion": "Total bilirubin \u2264 2.0 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.7,
+     "true": 2.124
+    }
+   ]
+  }
+ ],
+ "false_negative_examples": [
+  {
+   "patient_id": 11,
+   "trial": "SYN-035",
+   "false_fail": [
+    {
+     "criterion": "Hemoglobin \u2265 8 g/dL",
+     "field": "hemoglobin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 7.5,
+     "true": 8.406
+    }
+   ]
+  },
+  {
+   "patient_id": 17,
+   "trial": "SYN-056",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 52,
+   "trial": "SYN-040",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.8,
+     "true": 1.0972
+    }
+   ]
+  },
+  {
+   "patient_id": 52,
+   "trial": "SYN-058",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.8,
+     "true": 1.0972
+    }
+   ]
+  },
+  {
+   "patient_id": 52,
+   "trial": "SYN-062",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 57,
+   "trial": "SYN-024",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 57,
+   "trial": "SYN-076",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    },
+    {
+     "criterion": "AST \u2264 100 U/L",
+     "field": "ast",
+     "cause": "measurement variability near the threshold",
+     "recorded": 115.0,
+     "true": 83.5909
+    }
+   ]
+  },
+  {
+   "patient_id": 72,
+   "trial": "SYN-039",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 88.0,
+     "true": 108.7085
+    }
+   ]
+  },
+  {
+   "patient_id": 72,
+   "trial": "SYN-076",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 88.0,
+     "true": 108.7085
+    }
+   ]
+  },
+  {
+   "patient_id": 102,
+   "trial": "SYN-023",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 90.0,
+     "true": 121.1255
+    }
+   ]
+  },
+  {
+   "patient_id": 102,
+   "trial": "SYN-079",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 90.0,
+     "true": 121.1255
+    }
+   ]
+  },
+  {
+   "patient_id": 102,
+   "trial": "SYN-081",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 100 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 90.0,
+     "true": 121.1255
+    }
+   ]
+  },
+  {
+   "patient_id": 110,
+   "trial": "SYN-028",
+   "false_fail": [
+    {
+     "criterion": "AST \u2264 100 U/L",
+     "field": "ast",
+     "cause": "measurement variability near the threshold",
+     "recorded": 117.0,
+     "true": 99.4389
+    }
+   ]
+  },
+  {
+   "patient_id": 120,
+   "trial": "SYN-022",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 2.0 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 2.3,
+     "true": 1.4044
+    },
+    {
+     "criterion": "Serum creatinine \u2264 2.0 mg/dL",
+     "field": "creatinine",
+     "cause": "measurement variability near the threshold",
+     "recorded": 2.78,
+     "true": 1.995
+    }
+   ]
+  },
+  {
+   "patient_id": 154,
+   "trial": "SYN-064",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-015",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 48.0,
+     "true": 57.4094
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-042",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 48.0,
+     "true": 57.4094
+    }
+   ]
+  },
+  {
+   "patient_id": 172,
+   "trial": "SYN-098",
+   "false_fail": [
+    {
+     "criterion": "Platelet count \u2265 50 K/uL",
+     "field": "platelets",
+     "cause": "measurement variability near the threshold",
+     "recorded": 48.0,
+     "true": 57.4094
+    }
+   ]
+  },
+  {
+   "patient_id": 173,
+   "trial": "SYN-036",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 173,
+   "trial": "SYN-063",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.6,
+     "true": 1.3248
+    }
+   ]
+  },
+  {
+   "patient_id": 185,
+   "trial": "SYN-040",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.9,
+     "true": 1.4564
+    }
+   ]
+  },
+  {
+   "patient_id": 185,
+   "trial": "SYN-058",
+   "false_fail": [
+    {
+     "criterion": "Total bilirubin \u2264 1.5 mg/dL",
+     "field": "bilirubin",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.9,
+     "true": 1.4564
+    }
+   ]
+  },
+  {
+   "patient_id": 185,
+   "trial": "SYN-062",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 195,
+   "trial": "SYN-014",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    }
+   ]
+  },
+  {
+   "patient_id": 195,
+   "trial": "SYN-045",
+   "false_fail": [
+    {
+     "criterion": "Renal and hepatic function within protocol range",
+     "field": "organ_function",
+     "cause": "measurement variability near the threshold",
+     "recorded": false,
+     "true": true
+    },
+    {
+     "criterion": "Serum creatinine \u2264 1.5 mg/dL",
+     "field": "creatinine",
+     "cause": "measurement variability near the threshold",
+     "recorded": 1.84,
+     "true": 1.4497
+    }
+   ]
+  }
+ ]
+}

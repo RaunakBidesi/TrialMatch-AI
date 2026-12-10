@@ -1,0 +1,35 @@
+# Render Blueprint for the TrialMatch AI web app (plan1.1 S5.4). See docs/DEPLOY.md for the step-by-step guide.
+# Secrets use sync: false, so Render asks for them in the dashboard; they are never stored in this file.
+services:
+  - type: web
+    name: trialmatch-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: DATABASE_MODE
+        value: supabase
+      - key: SUPABASE_DB_URL          # workflow store (trialmatch_app), Supabase session pooler URL
+        sync: false
+      - key: SUPABASE_SSLMODE
+        value: require
+      - key: PROJECT_DATABASE_URL     # dataset (trialmatch_project), read-only access
+        sync: false
+      - key: PROJECT_DATABASE_SSLMODE
+        value: require
+      - key: DATASET_AS_OF
+        value: "2026-12-01"
+      - key: AI_PROVIDER              # no model on the free host; the Copilot panel says so
+        value: disabled
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PUBLIC_ORIGIN            # e.g. https://trialmatch-ai.onrender.com (no trailing slash)
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: SESSION_MINUTES
+        value: "30"
+      - key: SUPABASE_POOL_SIZE
+        value: "4"

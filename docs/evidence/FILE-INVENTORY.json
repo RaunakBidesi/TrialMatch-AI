@@ -1,0 +1,371 @@
+{
+  "original": {
+    "input_zip_sha256": "c82e9aed297231e101dc5f1b0c0430df811575195713b54bf6948aa5d88728af",
+    "file_count": 13,
+    "files": [
+      {
+        "path": ".env.example",
+        "bytes": 455,
+        "sha256": "394cf5a4cd36c469a5166b32512d7a9733a850b823643230dd9132b5981b1ae3",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 49,
+        "sha256": "1d08751d45552846516f55e8681bea45faf82ea90cedbf38be10da7485cbff18",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "LICENSE-NOTICE.txt",
+        "bytes": 124,
+        "sha256": "ec61554f61e5778630f916a377c28a452e2e27bc01e3ec642862b5401102f052",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "README.md",
+        "bytes": 8004,
+        "sha256": "096718dd43a5c1a0d061aedace3b5680783323165671790e9e43441a00531156",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "TEST-REPORT.txt",
+        "bytes": 2096,
+        "sha256": "363311cc5069aa6f9aae527c6b941c68262b74e2d0f35e033b63eb97bf7e3815",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "app/index.html",
+        "bytes": 81425,
+        "sha256": "95a04b891bbd0239ce48115d995028ee26d1eaf2904298f2d0a990b382ac7239",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "app/main.py",
+        "bytes": 7179,
+        "sha256": "779d7de5c8625314dd88dba3a9df6a7b52aa4d8a22a0bc9a8ba859b748a24eba",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "requirements.txt",
+        "bytes": 80,
+        "sha256": "a308ec3123abe1947da90c469578da6c82cecd4006f7ac3c54733f45a4763fee",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "scripts/start_mac_linux.sh",
+        "bytes": 3198,
+        "sha256": "85212eeea4c96abdc7bfd85f1089ed46b66533677d91b3d1ebef62cbc2262c7c",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "scripts/start_windows.bat",
+        "bytes": 996,
+        "sha256": "ef084c6d0ac361b8444e93b6b866d847df388321b79b016c2c2298513bafcbf5",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "start.bat",
+        "bytes": 1021,
+        "sha256": "cdc7af7c3bb33ceb9c87deeed36d9d5589d0a65edab01a2745815b34fdea0f20",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "start.sh",
+        "bytes": 129,
+        "sha256": "744692005d4f951aa388c0c18c600f554fadfc343e313d73d181fcf35573f909",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      },
+      {
+        "path": "supabase/schema.sql",
+        "bytes": 3523,
+        "sha256": "3e0ac43630fd272e6995efe779ba6ef031f20befd33ffb5208b354d430d003d1",
+        "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+      }
+    ]
+  },
+  "release": "2.0.0",
+  "supabase": "Deferred by user; explicit --demo launcher supplied",
+  "note": "This manifest lists every other distributed file and SHA-256. Its own checksum is intentionally excluded to avoid self-reference. No runtime/model weights, initialized DB, private credentials or .env are distributed.",
+  "final_files": [
+    {
+      "path": ".env.example",
+      "bytes": 720,
+      "sha256": "80f9afe7732c5092ed822f04f5fcf7d3db22963af9eb6a162aff6b28c585b852"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 71,
+      "sha256": "9ef84f36b03e392aeb016aeb2652e97c1bd344e338e8f19ce256935d6812d516"
+    },
+    {
+      "path": "INSTALL-MAC.md",
+      "bytes": 5554,
+      "sha256": "c720b98df76fe1da0bf8e7fe995a16499403ff0e09c30141e62a1f5f572e8b76"
+    },
+    {
+      "path": "LICENSE-NOTICE.txt",
+      "bytes": 124,
+      "sha256": "ec61554f61e5778630f916a377c28a452e2e27bc01e3ec642862b5401102f052"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10574,
+      "sha256": "1eb877cb79ab2a7917f0f59cb603e1c5344225023d346f6e634bbcb7c6d80be2"
+    },
+    {
+      "path": "Start-Demo.command",
+      "bytes": 209,
+      "sha256": "8eea27e07b643a1d16155747bafed774062dab608799fd7bcb68cc7768deef77"
+    },
+    {
+      "path": "Start-TrialMatch.command",
+      "bytes": 207,
+      "sha256": "88e01fb1baf7d594d2fa3c896bc0f77af9bffc20131aa8f4f4a80d1953394d38"
+    },
+    {
+      "path": "TrialMatch-AI-Change-Log.md",
+      "bytes": 4378,
+      "sha256": "b406793ff60be22b87e5dcf1f4417e69acab598ef892be8db59fdd2aa61893c3"
+    },
+    {
+      "path": "app/app.js",
+      "bytes": 47450,
+      "sha256": "f061c8977642527713340f45ed8c6ec873e76efdd549a37efba2a0df3fc3e321"
+    },
+    {
+      "path": "app/eligibility.py",
+      "bytes": 1743,
+      "sha256": "1c754dc2288a38a6d34582cc8fb6a26debd87b13621e16fc851923581daa2229"
+    },
+    {
+      "path": "app/index.html",
+      "bytes": 41165,
+      "sha256": "dc1098c8698709888722aeadeef77a89c47e10461f2f59b39b286ab0f9870e1b"
+    },
+    {
+      "path": "app/main.py",
+      "bytes": 24218,
+      "sha256": "16b2464e199fc7d05323fbaf84071536c4da67bd2c467670320bfdc95fffc61f"
+    },
+    {
+      "path": "app/seed.json",
+      "bytes": 9526,
+      "sha256": "956f29defa585d9d3ea225a187cf0f06af1faf3abe5c24858831636d027d5e5c"
+    },
+    {
+      "path": "app/store.py",
+      "bytes": 7109,
+      "sha256": "7c231ced5b7f27b221761dcfd439622f0ce9a150519c037dd7b3bfc5ded7b268"
+    },
+    {
+      "path": "docs/STARTER-TEST-REPORT.txt",
+      "bytes": 2096,
+      "sha256": "363311cc5069aa6f9aae527c6b941c68262b74e2d0f35e033b63eb97bf7e3815"
+    },
+    {
+      "path": "docs/TrialMatch-AI-Audit-Report.pdf",
+      "bytes": 89866,
+      "sha256": "c497e37401eea77fd0baff196d05c317c6e6518df4358a031efc5ce56bba5728"
+    },
+    {
+      "path": "docs/TrialMatch-AI-Test-Report.pdf",
+      "bytes": 65680,
+      "sha256": "0067e74a9f9fe033ccbe3f761c0c4aed0e70c9c881fd1dc6980135dbe50c05c3"
+    },
+    {
+      "path": "docs/audit-findings.json",
+      "bytes": 22075,
+      "sha256": "299b207aba1e394d11e5baee3d803cd5a6937d10f9b47065b108bb3f73663649"
+    },
+    {
+      "path": "docs/evidence/api-tests.log",
+      "bytes": 714,
+      "sha256": "911ce1911bfbaafadcf5258e4def91bbd7d4adbc55a83c61ce2d9c2b16af13ef"
+    },
+    {
+      "path": "docs/evidence/api-tests.xml",
+      "bytes": 7589,
+      "sha256": "b465fad561d0ec3e78e39caf9bf9b711346b9011390334cf65dfcf90fe3ec22e"
+    },
+    {
+      "path": "docs/evidence/browser-live-tests.json",
+      "bytes": 5571,
+      "sha256": "cf75ecb65d0ba8b3c0ee1d2425841ee53bdadc6ff41faebb2f12e1293f36caaa"
+    },
+    {
+      "path": "docs/evidence/browser-tests.json",
+      "bytes": 6209,
+      "sha256": "6a6de40eaba023bd0faf6e8532d0401d639ac68e124b68138b668b74f729428a"
+    },
+    {
+      "path": "docs/evidence/browser-tests.log",
+      "bytes": 57,
+      "sha256": "c8fb0226b6b57cfa0cb81ee27abb22e5ff28b6a47c451f766c49f7f68cca2d2a"
+    },
+    {
+      "path": "docs/evidence/clean-install.json",
+      "bytes": 778,
+      "sha256": "a73e851f1785eff0c89535ff3eb8fe16b03f6b1c8540f5706ec7890644654503"
+    },
+    {
+      "path": "docs/evidence/clean-install.log",
+      "bytes": 69,
+      "sha256": "6169ddaa3cf9d034536f66b8756a30e75ce02fd94c02d77f3f0cb2cb1523030d"
+    },
+    {
+      "path": "docs/evidence/dependency-audit-final.json",
+      "bytes": 2899,
+      "sha256": "379156a3cc9468fdb9bd57158c25828e99688c0ab4fbc9c456a21b7334aecb39"
+    },
+    {
+      "path": "docs/evidence/dependency-audit-final.log",
+      "bytes": 31,
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "docs/evidence/input-inventory.json",
+      "bytes": 4006,
+      "sha256": "87f645c34d791cc46d180431a0fed77a1af635904740a8ac7c1c94df3d83cad9"
+    },
+    {
+      "path": "docs/evidence/live-ollama-final.json",
+      "bytes": 3782,
+      "sha256": "ebac6bcc5e202fe96769d9fa083fb49de5e8608687d65ed4fbb1caf82cf33185"
+    },
+    {
+      "path": "docs/evidence/live-ollama-final.log",
+      "bytes": 680,
+      "sha256": "0b73353293b4fbfc8fe4eb79d53402e73ae32be51b823946905348864abe73f7"
+    },
+    {
+      "path": "docs/evidence/live-ollama-initial.json",
+      "bytes": 3276,
+      "sha256": "bedd5709f1fe201eec4fc8bd3db99cf4f6ff298b7838ab8e07d4e01292c3233e"
+    },
+    {
+      "path": "docs/evidence/ollama-runtime-sha256.txt",
+      "bytes": 89,
+      "sha256": "bc84d50569428239702089ad5bce54e4b45fa30113524f7a55664e54062c7075"
+    },
+    {
+      "path": "docs/evidence/pip-check.log",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "docs/evidence/static-checks.json",
+      "bytes": 299,
+      "sha256": "fd1dfc5e20052cd92a667a30efbe1b8d11e430d28f00aabb25b61270e985af47"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 70,
+      "sha256": "048608319ff3d338812b87067bba76a0f4541b2a16e188e79c91f90b8018c182"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "bytes": 907,
+      "sha256": "c9b0502558e6b803168b3bb2e104a46f8f2bfbf9c2dd0c7183a5a35e0bbf3230"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 423,
+      "sha256": "3643cf89c6c4468b0a8ecb5e9fda081940595d4a72d19194923e2151a6563097"
+    },
+    {
+      "path": "scripts/backup.py",
+      "bytes": 1392,
+      "sha256": "b3cc314459d4bd1b27bca40c8a8afd7986d190b8e34ea44d9f89d33d55ca9d2f"
+    },
+    {
+      "path": "scripts/launch.py",
+      "bytes": 4040,
+      "sha256": "507dc43334e03da958465f34839d3e2f755bf00efdd11e6a4197847c1820e196"
+    },
+    {
+      "path": "scripts/share_demo.sh",
+      "bytes": 414,
+      "sha256": "562828b0daa99dd8a23f894117c4d77261d44f7aace053985e1273eeee828f54"
+    },
+    {
+      "path": "scripts/start_mac_linux.sh",
+      "bytes": 533,
+      "sha256": "f6139de5951f3b44554aa65c318fc3a2207820a8c3911e4825cd3498dad6c203"
+    },
+    {
+      "path": "scripts/start_windows.bat",
+      "bytes": 540,
+      "sha256": "5a1cf9c22633cc0569a41111e9cdafadaebfd427a0626d4994db4823ab01e9cc"
+    },
+    {
+      "path": "start-demo.bat",
+      "bytes": 57,
+      "sha256": "09cf284c1f3779e52485f9f6b45514b4fc5ad8c1fbcee8c3695c30fff965a748"
+    },
+    {
+      "path": "start.bat",
+      "bytes": 88,
+      "sha256": "d38e4cc888e3dfff7e26cfd45c41891f4140094b4664ab1320f1472866c521fc"
+    },
+    {
+      "path": "start.sh",
+      "bytes": 101,
+      "sha256": "e3e6bbe3b461fac2a42cfac07245040e0141a66f637105f0454bf2c30dba6c42"
+    },
+    {
+      "path": "supabase/schema.sql",
+      "bytes": 2758,
+      "sha256": "e2ddd29a4a0753f829a995a5b6cb7bcd30d3c3c2c3bca157c659c69f550ff898"
+    },
+    {
+      "path": "tests/browser_workflows.py",
+      "bytes": 11815,
+      "sha256": "a08dcd6305f7c1a732765390b4b98c6dc44588bf55470b0dd527578648c9b5bc"
+    },
+    {
+      "path": "tests/clean_install.py",
+      "bytes": 3513,
+      "sha256": "c99449cea1164062e9970603fedfd67521e635f2c10a3d83e9768c145b1b59cc"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 1186,
+      "sha256": "76689586634a1ee12ff8e1d420971eca578d7c44669657d10315c6142b471f24"
+    },
+    {
+      "path": "tests/live_ollama.py",
+      "bytes": 6057,
+      "sha256": "ab2d476701905d95356bc385a3f9ee276eb20d488b55b2521c9f7b5d39a6ef6e"
+    },
+    {
+      "path": "tests/run_browser.py",
+      "bytes": 1538,
+      "sha256": "2c9fd197bb10cad13c4b9d4135be88da020f66e93affdcbea8b48b381da1fc05"
+    },
+    {
+      "path": "tests/test_api.py",
+      "bytes": 15871,
+      "sha256": "eddcc5c3a925ecd52cdbc7de68cac331e657abab8e51031142bcd7130219e8a9"
+    },
+    {
+      "path": "tests/test_backup.py",
+      "bytes": 904,
+      "sha256": "9307a1cf0ba7af052175683bee28ce810bcafdd5580d8e89ccc56b3d92d7b1fc"
+    },
+    {
+      "path": "tests/test_eligibility.py",
+      "bytes": 2177,
+      "sha256": "f28722b7ab0578e8b9d590d1420687a3656b166461588b9e81533a4725d80a81"
+    },
+    {
+      "path": "tests/test_launch.py",
+      "bytes": 861,
+      "sha256": "d7ad142cd5e5958aae2a616b9f689b98e9fb4d9f078adb623017dc2ae54791e0"
+    },
+    {
+      "path": "tests/test_package.py",
+      "bytes": 1488,
+      "sha256": "8c392542280f1bd62d57838e42a2156d41b0c04a62de6fa81902d10515302116"
+    }
+  ]
+}

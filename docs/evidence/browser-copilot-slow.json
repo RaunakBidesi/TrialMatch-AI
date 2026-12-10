@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-10T13:34:53",
+  "delay_seconds": 160,
+  "server_timeout_seconds": 300,
+  "results": [
+    {
+      "name": "progress: spinner and server stages in order while waiting",
+      "ok": true,
+      "detail": "['Sending the question to the server', 'Running the AML-204 criteria on the structured record', \"Reading Marcus Webb's chart for the model (labs, genomics, medications, notes)\", 'Model is reading 4,684 characters of records']"
+    },
+    {
+      "name": "progress: partial answer visible before the answer is complete",
+      "ok": true,
+      "detail": "'UNVERIFIED AI-GENERATED TEXT\\nFirst part of the answer. '"
+    },
+    {
+      "name": "progress: final text equals label + full answer; all stages ticked",
+      "ok": true,
+      "detail": "'Done in 14 s'; 'UNVERIFIED AI-GENERATED TEXT\\nFirst part of the answer. Second part. Fi'"
+    },
+    {
+      "name": "answer cut at the length limit is labelled in the panel",
+      "ok": true,
+      "detail": "'fy source records and approved protocol. Human review required; this system cannot enroll or contact patients.'"
+    },
+    {
+      "name": "progress states the server limit",
+      "ok": true,
+      "detail": "'Working\u2026 (limit 5 min)'"
+    },
+    {
+      "name": "answer taking 160 s (> 150 s) is displayed",
+      "ok": true,
+      "detail": "shown after 161 s: 'UNVERIFIED AI-GENERATED TEXT\\nSLOW ANSWER DELIVERED.\\n\\nSynthetic screening support'"
+    }
+  ],
+  "ok": true
+}

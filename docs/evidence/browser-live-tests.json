@@ -1,0 +1,197 @@
+{
+  "browser": "Chromium Headless Shell via Playwright; real HTTP, synthetic local SQLite mode",
+  "results": [
+    {
+      "name": "Anonymous login screen; Copilot hidden",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "crc login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "CRC create -> dossier -> review -> escalate persisted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Second case prepared for independent PI exclusion workflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Refresh restores server session and screening",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Patient search, empty results, chart navigation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Trial search and protocol-specific missing-criteria disclosure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Copilot on crc-home",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on crc-queue",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on crc-patients",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on crc-trials",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on crc-chart",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on crc-dossier",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Logout clears clinical context",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pi login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Copilot on pi-home",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on pi-review",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on pi-decisions",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on pi-evidence",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "Copilot on pi-chart",
+      "status": "PASS",
+      "detail": "Real Ollama answer and deterministic analysis returned; answer quality not certified."
+    },
+    {
+      "name": "PI exclusion rationale and decision history persisted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "PI evidence resolution and contact-approval workflow through browser",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Logout clears clinical context",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "admin login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Admin page admin-home",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin page admin-users",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin page admin-permissions",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin page admin-audit",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin page admin-pipeline",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin page admin-reference",
+      "status": "PASS",
+      "detail": "Clinical Copilot hidden by role; backend API access denial separately tested."
+    },
+    {
+      "name": "Admin creates persistent user",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Admin changes role and disables account",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Audit search and CSV export",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Administrator live database and AI health status",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "System health network interruption handled without page crash",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Mobile navigation smoke check",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Logout clears clinical context",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "page_errors": [],
+  "live_model": "Executed through real Ollama"
+}

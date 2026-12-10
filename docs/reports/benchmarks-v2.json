@@ -1,0 +1,413 @@
+{
+  "generated": "2026-12-09T18:53:10",
+  "server_version": "17.11",
+  "repeats": 5,
+  "compare_indexes": true,
+  "note": "Timings include the network round trip to the database; execution_ms is the server-side EXPLAIN ANALYZE time.",
+  "queries": [
+    {
+      "name": "patient_event_history",
+      "purpose": "Latest 100 events of the busiest patient (chart history page)",
+      "index": "idx_event_patient_date",
+      "with_indexes": {
+        "median_ms": 24.112,
+        "min_ms": 21.346,
+        "max_ms": 42.187,
+        "rows": 100,
+        "execution_ms": 0.355,
+        "shared_hit": 43,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Incremental Sort",
+          "Index Scan using idx_event_patient_date on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 75.624,
+        "min_ms": 74.158,
+        "max_ms": 166.102,
+        "rows": 100,
+        "execution_ms": 53.734,
+        "shared_hit": 12136,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on clinical_event"
+        ]
+      },
+      "speedup": 3.1
+    },
+    {
+      "name": "chart_all_events",
+      "purpose": "Every event of one patient up to the as-of date (chart + evidence)",
+      "index": "idx_event_patient_date",
+      "with_indexes": {
+        "median_ms": 25.408,
+        "min_ms": 23.909,
+        "max_ms": 39.532,
+        "rows": 600,
+        "execution_ms": 0.683,
+        "shared_hit": 207,
+        "shared_read": 0,
+        "plan": [
+          "Incremental Sort",
+          "Index Scan using idx_event_patient_date on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 84.43,
+        "min_ms": 81.704,
+        "max_ms": 219.72,
+        "rows": 600,
+        "execution_ms": 75.006,
+        "shared_hit": 12137,
+        "shared_read": 0,
+        "plan": [
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on clinical_event"
+        ]
+      },
+      "speedup": 3.3
+    },
+    {
+      "name": "evidence_batch_100",
+      "purpose": "Events of 100 patients in one query (candidate scan page)",
+      "index": "idx_event_patient_date",
+      "with_indexes": {
+        "median_ms": 84.094,
+        "min_ms": 72.376,
+        "max_ms": 106.469,
+        "rows": 6258,
+        "execution_ms": 8.081,
+        "shared_hit": 1818,
+        "shared_read": 0,
+        "plan": [
+          "Incremental Sort",
+          "Index Scan using idx_event_patient_date on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 134.478,
+        "min_ms": 133.325,
+        "max_ms": 143.951,
+        "rows": 6258,
+        "execution_ms": 84.222,
+        "shared_hit": 12137,
+        "shared_read": 0,
+        "plan": [
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on clinical_event"
+        ]
+      },
+      "speedup": 1.6
+    },
+    {
+      "name": "event_type_date",
+      "purpose": "Count of LAB events since 2025-01-01 (operational reporting)",
+      "index": "idx_event_type_date",
+      "with_indexes": {
+        "median_ms": 59.895,
+        "min_ms": 52.59,
+        "max_ms": 107.37,
+        "rows": 1,
+        "execution_ms": 46.167,
+        "shared_hit": 2357,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Gather",
+          "Aggregate",
+          "Index Only Scan using idx_event_type_date on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 98.088,
+        "min_ms": 96.448,
+        "max_ms": 102.497,
+        "rows": 1,
+        "execution_ms": 93.142,
+        "shared_hit": 12072,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Gather",
+          "Aggregate",
+          "Seq Scan on clinical_event"
+        ]
+      },
+      "speedup": 1.6
+    },
+    {
+      "name": "diagnosis_cohort",
+      "purpose": "Patients with an AML diagnosis code (cohort selection)",
+      "index": "idx_event_diagnosis (partial)",
+      "with_indexes": {
+        "median_ms": 30.964,
+        "min_ms": 28.096,
+        "max_ms": 49.198,
+        "rows": 1,
+        "execution_ms": 10.284,
+        "shared_hit": 5456,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Sort",
+          "Index Scan using idx_event_diagnosis on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 79.048,
+        "min_ms": 77.722,
+        "max_ms": 83.389,
+        "rows": 1,
+        "execution_ms": 59.697,
+        "shared_hit": 12130,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on clinical_event"
+        ]
+      },
+      "speedup": 2.6
+    },
+    {
+      "name": "candidate_population",
+      "purpose": "AML-204 candidate population size (the app's pre-filter SQL)",
+      "index": "idx_patient_dx, idx_event_patient_date, idx_event_diagnosis",
+      "with_indexes": {
+        "median_ms": 282.399,
+        "min_ms": 206.101,
+        "max_ms": 774.977,
+        "rows": 1,
+        "execution_ms": 366.976,
+        "shared_hit": 110244,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Seq Scan on patient",
+          "Bitmap Heap Scan on clinical_event",
+          "Bitmap Index Scan using idx_event_diagnosis",
+          "Index Only Scan using idx_event_patient_date on clinical_event"
+        ]
+      },
+      "without_indexes": {
+        "timed_out": true,
+        "median_ms": null,
+        "limit_ms": 60000,
+        "plan": [
+          "(did not finish within the limit)"
+        ]
+      },
+      "speedup": "> 212"
+    },
+    {
+      "name": "directory_by_diagnosis",
+      "purpose": "Directory page filtered by diagnosis",
+      "index": "idx_patient_dx",
+      "with_indexes": {
+        "median_ms": 21.524,
+        "min_ms": 20.206,
+        "max_ms": 48.798,
+        "rows": 51,
+        "execution_ms": 0.133,
+        "shared_hit": 7,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Index Scan using patient_pkey on patient"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 33.321,
+        "min_ms": 30.638,
+        "max_ms": 34.863,
+        "rows": 51,
+        "execution_ms": 10.464,
+        "shared_hit": 848,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Seq Scan on patient"
+        ]
+      },
+      "speedup": 1.5
+    },
+    {
+      "name": "directory_mrn_prefix",
+      "purpose": "Directory search by MRN prefix",
+      "index": "idx_patient_mrn (text_pattern_ops)",
+      "with_indexes": {
+        "median_ms": 23.056,
+        "min_ms": 20.821,
+        "max_ms": 40.158,
+        "rows": 11,
+        "execution_ms": 0.693,
+        "shared_hit": 3,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Bitmap Heap Scan on patient",
+          "Bitmap Index Scan using idx_patient_mrn"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 27.612,
+        "min_ms": 26.445,
+        "max_ms": 40.241,
+        "rows": 11,
+        "execution_ms": 6.158,
+        "shared_hit": 848,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Seq Scan on patient"
+        ]
+      },
+      "speedup": 1.2
+    },
+    {
+      "name": "directory_name_search",
+      "purpose": "Directory search by name substring (no index can serve a leading wildcard)",
+      "index": "none (sequential scan expected)",
+      "with_indexes": {
+        "median_ms": 65.746,
+        "min_ms": 64.348,
+        "max_ms": 81.856,
+        "rows": 1,
+        "execution_ms": 44.988,
+        "shared_hit": 937,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Index Scan using patient_pkey on patient"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 57.977,
+        "min_ms": 57.541,
+        "max_ms": 60.284,
+        "rows": 1,
+        "execution_ms": 37.881,
+        "shared_hit": 848,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Seq Scan on patient"
+        ]
+      },
+      "speedup": 0.9
+    },
+    {
+      "name": "genomic_cohort",
+      "purpose": "Patients with a positive FLT3 result (biomarker cohort)",
+      "index": "idx_genomic_gene_result",
+      "with_indexes": {
+        "median_ms": 24.983,
+        "min_ms": 23.293,
+        "max_ms": 48.757,
+        "rows": 1,
+        "execution_ms": 5.875,
+        "shared_hit": 2274,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Sort",
+          "Bitmap Heap Scan on genomic_result",
+          "Bitmap Index Scan using idx_genomic_gene_result"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 44.336,
+        "min_ms": 41.212,
+        "max_ms": 136.794,
+        "rows": 1,
+        "execution_ms": 21.657,
+        "shared_hit": 3018,
+        "shared_read": 0,
+        "plan": [
+          "Aggregate",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on genomic_result"
+        ]
+      },
+      "speedup": 1.8
+    },
+    {
+      "name": "trial_screening_queue",
+      "purpose": "Top 100 REVIEW_REQUIRED screenings of a trial by score",
+      "index": "idx_screening_trial_status",
+      "with_indexes": {
+        "median_ms": 22.516,
+        "min_ms": 19.746,
+        "max_ms": 37.853,
+        "rows": 100,
+        "execution_ms": 0.285,
+        "shared_hit": 92,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Bitmap Heap Scan on screening_result",
+          "Bitmap Index Scan using idx_screening_trial_status"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 22.975,
+        "min_ms": 21.972,
+        "max_ms": 25.813,
+        "rows": 100,
+        "execution_ms": 2.395,
+        "shared_hit": 336,
+        "shared_read": 0,
+        "plan": [
+          "Limit",
+          "Sort",
+          "Seq Scan on screening_result"
+        ]
+      },
+      "speedup": 1.0
+    },
+    {
+      "name": "screening_dossier_evidence",
+      "purpose": "Criterion evidence of one screening",
+      "index": "idx_evidence_screening",
+      "with_indexes": {
+        "median_ms": 19.736,
+        "min_ms": 18.598,
+        "max_ms": 37.782,
+        "rows": 7,
+        "execution_ms": 0.041,
+        "shared_hit": 3,
+        "shared_read": 0,
+        "plan": [
+          "Index Scan using idx_evidence_screening on screening_evidence"
+        ]
+      },
+      "without_indexes": {
+        "median_ms": 41.118,
+        "min_ms": 37.943,
+        "max_ms": 45.573,
+        "rows": 7,
+        "execution_ms": 18.523,
+        "shared_hit": 4184,
+        "shared_read": 0,
+        "plan": [
+          "Seq Scan on screening_evidence"
+        ]
+      },
+      "speedup": 2.1
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+ "when": "2026-12-10T14:19:11",
+ "tag": "[E2E test 2026-12-10]",
+ "ok": true,
+ "steps": [
+  {
+   "step": "CRC directory search",
+   "status": "PASS",
+   "detail": "Showing 1\u20131 of 1 patients"
+  },
+  {
+   "step": "CRC chart and live AML-204 evaluation (7 PASS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "CRC full event history",
+   "status": "PASS",
+   "detail": "Showing 45 of 45 events"
+  },
+  {
+   "step": "CRC candidates on AML-204",
+   "status": "PASS",
+   "detail": "Scanned 100 of 25,485 \u00b7 1 potential \u00b7 67 review \u00b7 32 not a match"
+  },
+  {
+   "step": "CRC all-PASS candidate -> CRC_REVIEWED -> READY_FOR_OUTREACH + case note",
+   "status": "PASS",
+   "detail": "TM-00000209 (s64e75f5e5596d0ce)"
+  },
+  {
+   "step": "CRC UNKNOWN candidate -> CRC_REVIEWED -> PENDING_MD_REVIEW",
+   "status": "PASS",
+   "detail": "TM-00000194 (sf02d84f6cfbe568c)"
+  },
+  {
+   "step": "PI sees the READY case read-only",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "PI medically excludes the pending case through the decision dialog",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "Admin dashboard, users, Performance at scale; audit chain valid",
+   "status": "PASS",
+   "detail": "186 audit events"
+  }
+ ],
+ "new_rows": [
+  {
+   "screening": "s64e75f5e5596d0ce",
+   "patient": "TM-00000209",
+   "trial": "AML-204",
+   "final_status": "READY_FOR_OUTREACH",
+   "note": true
+  },
+  {
+   "screening": "sf02d84f6cfbe568c",
+   "patient": "TM-00000194",
+   "trial": "AML-204",
+   "final_status": "MEDICALLY_EXCLUDED"
+  }
+ ],
+ "page_errors": [],
+ "unexpected_failed_requests": [],
+ "screenshots": [
+  "admin-01-dashboard.png",
+  "admin-02-users.png",
+  "admin-03-performance.png",
+  "crc-01-directory.png",
+  "crc-02-chart-evaluation.png",
+  "crc-03-candidates.png",
+  "crc-04-dossier-ready.png",
+  "crc-05-queue.png",
+  "pi-01-queue.png",
+  "pi-02-evidence.png",
+  "pi-03-decision.png"
+ ],
+ "audit_chain_valid": true,
+ "audit_events": 186
+}

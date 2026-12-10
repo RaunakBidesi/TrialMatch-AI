@@ -1,0 +1,40 @@
+{
+  "seed": 20261111,
+  "scale": 1.0,
+  "as_of": "2026-12-01",
+  "engine_version": "rules-2.1",
+  "counts": {
+    "facility": 40,
+    "provider": 500,
+    "patient": 50011,
+    "encounter": 250000,
+    "clinical_event": 1000000,
+    "clinical_note": 100000,
+    "genomic_result": 200425,
+    "trial": 100,
+    "eligibility_criterion": 843,
+    "screening_result": 24235,
+    "screening_evidence": 204176,
+    "app_user": 200
+  },
+  "screening_status": {
+    "POTENTIAL_MATCH": 1802,
+    "REVIEW_REQUIRED": 10851,
+    "NOT_MATCH": 11582
+  },
+  "curated_patient_ids": [
+    90001,
+    90002,
+    90003,
+    90004,
+    90005,
+    90006,
+    90007,
+    90008,
+    90009,
+    90010,
+    90011
+  ],
+  "synthetic_only": true,
+  "note": "All patient-level records, names and trial rows are synthetic. app_user password_hash is a placeholder and is not valid for application login."
+}

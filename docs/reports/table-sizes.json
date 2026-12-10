@@ -1,0 +1,398 @@
+{
+ "generated": "2026-12-10T14:55:55",
+ "same_database": true,
+ "database_mb": 425.3,
+ "schemas_total_mb": 413.5,
+ "other_mb": 11.8,
+ "note": "Sizes from pg_table_size (heap + TOAST), pg_indexes_size and pg_total_relation_size; rows are exact COUNT(*). other_mb = system catalogs, Supabase's own schemas and free space inside the database files.",
+ "schemas": [
+  {
+   "schema": "trialmatch_project",
+   "tables": [
+    {
+     "table": "clinical_event",
+     "rows": 1000000,
+     "indexes": 4,
+     "table_mb": 94.36,
+     "index_mb": 115.15,
+     "total_mb": 209.51
+    },
+    {
+     "table": "encounter",
+     "rows": 250000,
+     "indexes": 2,
+     "table_mb": 25.78,
+     "index_mb": 15.48,
+     "total_mb": 41.26
+    },
+    {
+     "table": "screening_evidence",
+     "rows": 204176,
+     "indexes": 2,
+     "table_mb": 32.73,
+     "index_mb": 6.34,
+     "total_mb": 39.07
+    },
+    {
+     "table": "genomic_result",
+     "rows": 200425,
+     "indexes": 3,
+     "table_mb": 23.16,
+     "index_mb": 14.59,
+     "total_mb": 37.75
+    },
+    {
+     "table": "clinical_note",
+     "rows": 100000,
+     "indexes": 2,
+     "table_mb": 26.1,
+     "index_mb": 6.2,
+     "total_mb": 32.3
+    },
+    {
+     "table": "patient",
+     "rows": 50011,
+     "indexes": 3,
+     "table_mb": 6.66,
+     "index_mb": 2.94,
+     "total_mb": 9.59
+    },
+    {
+     "table": "screening_result",
+     "rows": 24235,
+     "indexes": 4,
+     "table_mb": 2.66,
+     "index_mb": 2.43,
+     "total_mb": 5.09
+    },
+    {
+     "table": "eligibility_criterion",
+     "rows": 843,
+     "indexes": 2,
+     "table_mb": 0.18,
+     "index_mb": 0.07,
+     "total_mb": 0.25
+    },
+    {
+     "table": "provider",
+     "rows": 500,
+     "indexes": 1,
+     "table_mb": 0.05,
+     "index_mb": 0.03,
+     "total_mb": 0.08
+    },
+    {
+     "table": "app_user",
+     "rows": 200,
+     "indexes": 1,
+     "table_mb": 0.04,
+     "index_mb": 0.02,
+     "total_mb": 0.05
+    },
+    {
+     "table": "trial",
+     "rows": 100,
+     "indexes": 1,
+     "table_mb": 0.03,
+     "index_mb": 0.02,
+     "total_mb": 0.05
+    },
+    {
+     "table": "facility",
+     "rows": 40,
+     "indexes": 1,
+     "table_mb": 0.01,
+     "index_mb": 0.02,
+     "total_mb": 0.02
+    }
+   ],
+   "rows": 1830530,
+   "table_mb": 211.8,
+   "index_mb": 163.3,
+   "total_mb": 375.0
+  },
+  {
+   "schema": "trialmatch_app",
+   "tables": [
+    {
+     "table": "audit",
+     "rows": 187,
+     "indexes": 1,
+     "table_mb": 0.13,
+     "index_mb": 0.02,
+     "total_mb": 0.15
+    },
+    {
+     "table": "screenings",
+     "rows": 5,
+     "indexes": 2,
+     "table_mb": 0.1,
+     "index_mb": 0.03,
+     "total_mb": 0.13
+    },
+    {
+     "table": "users",
+     "rows": 6,
+     "indexes": 2,
+     "table_mb": 0.02,
+     "index_mb": 0.03,
+     "total_mb": 0.05
+    },
+    {
+     "table": "attempts",
+     "rows": 1,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "decisions",
+     "rows": 2,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "patients",
+     "rows": 5,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "sessions",
+     "rows": 2,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "trials",
+     "rows": 1,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    }
+   ],
+   "rows": 209,
+   "table_mb": 0.4,
+   "index_mb": 0.2,
+   "total_mb": 0.5
+  },
+  {
+   "schema": "trialmatch_scale_10pct",
+   "tables": [
+    {
+     "table": "clinical_event",
+     "rows": 100000,
+     "indexes": 4,
+     "table_mb": 9.84,
+     "index_mb": 8.48,
+     "total_mb": 18.32
+    },
+    {
+     "table": "encounter",
+     "rows": 25000,
+     "indexes": 2,
+     "table_mb": 2.6,
+     "index_mb": 1.32,
+     "total_mb": 3.92
+    },
+    {
+     "table": "genomic_result",
+     "rows": 20268,
+     "indexes": 3,
+     "table_mb": 2.38,
+     "index_mb": 1.19,
+     "total_mb": 3.57
+    },
+    {
+     "table": "screening_evidence",
+     "rows": 17175,
+     "indexes": 2,
+     "table_mb": 2.79,
+     "index_mb": 0.56,
+     "total_mb": 3.35
+    },
+    {
+     "table": "clinical_note",
+     "rows": 10000,
+     "indexes": 2,
+     "table_mb": 2.63,
+     "index_mb": 0.55,
+     "total_mb": 3.19
+    },
+    {
+     "table": "patient",
+     "rows": 5011,
+     "indexes": 3,
+     "table_mb": 0.66,
+     "index_mb": 0.35,
+     "total_mb": 1.02
+    },
+    {
+     "table": "screening_result",
+     "rows": 2113,
+     "indexes": 4,
+     "table_mb": 0.25,
+     "index_mb": 0.24,
+     "total_mb": 0.49
+    },
+    {
+     "table": "eligibility_criterion",
+     "rows": 81,
+     "indexes": 2,
+     "table_mb": 0.05,
+     "index_mb": 0.03,
+     "total_mb": 0.08
+    },
+    {
+     "table": "app_user",
+     "rows": 20,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "trial",
+     "rows": 10,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "facility",
+     "rows": 5,
+     "indexes": 1,
+     "table_mb": 0.01,
+     "index_mb": 0.02,
+     "total_mb": 0.02
+    },
+    {
+     "table": "provider",
+     "rows": 50,
+     "indexes": 1,
+     "table_mb": 0.01,
+     "index_mb": 0.02,
+     "total_mb": 0.02
+    }
+   ],
+   "rows": 179733,
+   "table_mb": 21.3,
+   "index_mb": 12.8,
+   "total_mb": 34.0
+  },
+  {
+   "schema": "trialmatch_scale_1pct",
+   "tables": [
+    {
+     "table": "clinical_event",
+     "rows": 10000,
+     "indexes": 4,
+     "table_mb": 0.98,
+     "index_mb": 0.91,
+     "total_mb": 1.88
+    },
+    {
+     "table": "genomic_result",
+     "rows": 2126,
+     "indexes": 3,
+     "table_mb": 0.29,
+     "index_mb": 0.17,
+     "total_mb": 0.46
+    },
+    {
+     "table": "encounter",
+     "rows": 2500,
+     "indexes": 2,
+     "table_mb": 0.29,
+     "index_mb": 0.16,
+     "total_mb": 0.45
+    },
+    {
+     "table": "clinical_note",
+     "rows": 1000,
+     "indexes": 2,
+     "table_mb": 0.31,
+     "index_mb": 0.09,
+     "total_mb": 0.4
+    },
+    {
+     "table": "screening_evidence",
+     "rows": 1339,
+     "indexes": 2,
+     "table_mb": 0.26,
+     "index_mb": 0.08,
+     "total_mb": 0.34
+    },
+    {
+     "table": "patient",
+     "rows": 511,
+     "indexes": 3,
+     "table_mb": 0.09,
+     "index_mb": 0.08,
+     "total_mb": 0.17
+    },
+    {
+     "table": "screening_result",
+     "rows": 150,
+     "indexes": 4,
+     "table_mb": 0.04,
+     "index_mb": 0.06,
+     "total_mb": 0.1
+    },
+    {
+     "table": "eligibility_criterion",
+     "rows": 35,
+     "indexes": 2,
+     "table_mb": 0.02,
+     "index_mb": 0.03,
+     "total_mb": 0.05
+    },
+    {
+     "table": "app_user",
+     "rows": 10,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "trial",
+     "rows": 4,
+     "indexes": 1,
+     "table_mb": 0.02,
+     "index_mb": 0.02,
+     "total_mb": 0.03
+    },
+    {
+     "table": "facility",
+     "rows": 5,
+     "indexes": 1,
+     "table_mb": 0.01,
+     "index_mb": 0.02,
+     "total_mb": 0.02
+    },
+    {
+     "table": "provider",
+     "rows": 20,
+     "indexes": 1,
+     "table_mb": 0.01,
+     "index_mb": 0.02,
+     "total_mb": 0.02
+    }
+   ],
+   "rows": 17700,
+   "table_mb": 2.3,
+   "index_mb": 1.7,
+   "total_mb": 4.0
+  }
+ ]
+}

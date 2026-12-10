@@ -1,0 +1,135 @@
+{
+  "results": [
+    {
+      "name": "5.1 directory: 511 total, paging, diagnosis filter, name search",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "5.5 status pills escape values outside the known vocabulary",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S1 no seeded demo patients anywhere (directory, Copilot selector)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "5.2 chart: labs, genomics, notes; AML-204 evaluation 7 PASS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "6.4 Copilot preselects the open chart patient; Analyze returns 7 PASS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3a coordinator: all-PASS prompt shown; No writes nothing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3b coordinator: Yes creates the screening and marks it ready for outreach; no repeat prompt",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S3 ready-for-outreach dossier: notice shown; coordinator escalates to the investigator",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3c no prompt when a criterion is UNKNOWN (90003)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "5.2 complete event history: load more + type filter",
+      "status": "PASS",
+      "detail": "busiest patient 177: 600 events"
+    },
+    {
+      "name": "5.3 candidates: criteria modal, full population scan, filter, start CRC review",
+      "status": "PASS",
+      "detail": "Owen W. Ramirez"
+    },
+    {
+      "name": "5.3 pre-screened results view",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "5.4 start-screening modal with server patient search; CRC review + escalation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3e switching patient mid-answer: no prompt, nothing written",
+      "status": "PASS",
+      "detail": "Mary N. Jackson TM-00000209 AML-118"
+    },
+    {
+      "name": "9.3f stale state: Yes reports the true status and writes nothing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S3 dossier: ready-for-outreach action only when every criterion passes",
+      "status": "PASS",
+      "detail": "TM-00000465 AML-118; none for TM-00090004"
+    },
+    {
+      "name": "PI directory (511) and approval of a dataset patient",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S3 investigator sees ready-for-outreach cases read-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S8b case notes: coordinator and investigator add notes; markup shown as text; status unchanged",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3d investigator: prompt opens the screening dossier; nothing approved",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S1 dataset not configured: directory and trials show the notice, no fallback data",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "9.3b audit: Marcus Webb prompt transitions (7/7, Copilot prompt, ready for outreach) then a manual escalation",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "failed_requests": [
+    {
+      "url": "/api/auth/me",
+      "status": 401,
+      "signed_in": false
+    }
+  ],
+  "expected_failed_requests": [
+    {
+      "url": "/api/auth/me",
+      "status": 401,
+      "signed_in": false
+    }
+  ],
+  "unexpected_failed_requests": [],
+  "passed": 22,
+  "ok": true
+}

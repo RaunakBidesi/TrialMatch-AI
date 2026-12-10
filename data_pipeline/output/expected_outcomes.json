@@ -1,0 +1,158 @@
+{
+  "trial_id": 1,
+  "protocol_code": "AML-204",
+  "criteria_order": [
+    "Age 18 years or older",
+    "Confirmed AML diagnosis",
+    "FLT3 mutation present",
+    "Renal and hepatic function within protocol range",
+    "Performance status ECOG 0\u20132",
+    "No prior allogeneic transplant",
+    "No active CNS disease"
+  ],
+  "patients": {
+    "90001": {
+      "name": "Marcus Webb",
+      "scenario": "clear_eligible",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90002": {
+      "name": "Tessa Alvarez",
+      "scenario": "narrowly_eligible",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90003": {
+      "name": "Gerald Pruitt",
+      "scenario": "missing_lab",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "UNKNOWN",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90004": {
+      "name": "Helen Marchetti",
+      "scenario": "conflicting_evidence",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "UNKNOWN"
+      ]
+    },
+    "90005": {
+      "name": "Raymond Okafor",
+      "scenario": "exclusion_failure",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "90006": {
+      "name": "Linda Kowalczyk",
+      "scenario": "biomarker_failure",
+      "expected": [
+        "PASS",
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90007": {
+      "name": "Eleanor Brooks",
+      "scenario": "demo_prior_transplant",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL",
+        "PASS"
+      ]
+    },
+    "90008": {
+      "name": "Olivia Chen",
+      "scenario": "demo_flt3_negative",
+      "expected": [
+        "PASS",
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90009": {
+      "name": "Noah Williams",
+      "scenario": "demo_stale_ecog",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "UNKNOWN",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90010": {
+      "name": "James Wilson",
+      "scenario": "demo_poor_performance",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "90011": {
+      "name": "Amara Patel",
+      "scenario": "demo_hepatic_failure",
+      "expected": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "input_zip_sha256": "c82e9aed297231e101dc5f1b0c0430df811575195713b54bf6948aa5d88728af",
+  "file_count": 13,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 455,
+      "sha256": "394cf5a4cd36c469a5166b32512d7a9733a850b823643230dd9132b5981b1ae3",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 49,
+      "sha256": "1d08751d45552846516f55e8681bea45faf82ea90cedbf38be10da7485cbff18",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "LICENSE-NOTICE.txt",
+      "bytes": 124,
+      "sha256": "ec61554f61e5778630f916a377c28a452e2e27bc01e3ec642862b5401102f052",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "README.md",
+      "bytes": 8004,
+      "sha256": "096718dd43a5c1a0d061aedace3b5680783323165671790e9e43441a00531156",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "TEST-REPORT.txt",
+      "bytes": 2096,
+      "sha256": "363311cc5069aa6f9aae527c6b941c68262b74e2d0f35e033b63eb97bf7e3815",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "app/index.html",
+      "bytes": 81425,
+      "sha256": "95a04b891bbd0239ce48115d995028ee26d1eaf2904298f2d0a990b382ac7239",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "app/main.py",
+      "bytes": 7179,
+      "sha256": "779d7de5c8625314dd88dba3a9df6a7b52aa4d8a22a0bc9a8ba859b748a24eba",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 80,
+      "sha256": "a308ec3123abe1947da90c469578da6c82cecd4006f7ac3c54733f45a4763fee",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "scripts/start_mac_linux.sh",
+      "bytes": 3198,
+      "sha256": "85212eeea4c96abdc7bfd85f1089ed46b66533677d91b3d1ebef62cbc2262c7c",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "scripts/start_windows.bat",
+      "bytes": 996,
+      "sha256": "ef084c6d0ac361b8444e93b6b866d847df388321b79b016c2c2298513bafcbf5",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "start.bat",
+      "bytes": 1021,
+      "sha256": "cdc7af7c3bb33ceb9c87deeed36d9d5589d0a65edab01a2745815b34fdea0f20",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "start.sh",
+      "bytes": 129,
+      "sha256": "744692005d4f951aa388c0c18c600f554fadfc343e313d73d181fcf35573f909",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    },
+    {
+      "path": "supabase/schema.sql",
+      "bytes": 3523,
+      "sha256": "3e0ac43630fd272e6995efe779ba6ef031f20befd33ffb5208b354d430d003d1",
+      "review": "Inspected in full: source/content, references and intended behavior; native OS/live service execution limits reported separately."
+    }
+  ]
+}

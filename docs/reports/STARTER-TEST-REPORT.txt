@@ -1,0 +1,32 @@
+TRIALMATCH AI STARTER - VERIFICATION REPORT
+==========================================
+
+Static/package checks performed:
+- ZIP archive integrity: PASS
+- FastAPI Python module compilation: PASS
+- Inline JavaScript syntax check (Node.js): PASS
+- macOS/Linux launcher shell syntax checks (bash -n): PASS
+- Duplicate HTML IDs: none found
+- Inline event-handler function references: all resolve
+- Coordinator, investigator, and administrator login form fields: present
+- AI Copilot launcher, panel, patient/trial selectors, prompt, and status elements: present
+- AI action handlers are asynchronous and parse successfully
+
+API integration checks performed using FastAPI TestClient:
+- GET /: HTTP 200 and HTML returned
+- GET /api/health: HTTP 200
+- GET /api/db/status: HTTP 200; correctly reports Supabase not configured
+- POST /api/ai/analyze: HTTP 200 with sample synthetic context; criteria and human-review disclaimer returned
+- POST /api/ai/ask: HTTP 200 with Ollama offline; local-context fallback returned
+- POST /api/ai/ask with invalid short question: HTTP 422 validation response
+
+NOT VERIFIED / NOT PRODUCTION READY:
+- A full interactive real-browser session was not run because a Chromium browser binary was unavailable in the test environment.
+- Live Ollama model inference was not tested; Ollama was not running in the test environment.
+- Cloudflare tunnel creation and external access were not re-tested from this environment.
+- Windows launcher was reviewed but not executed on Windows.
+- Supabase connectivity, persistence, and RLS policies were not exercised against a live Supabase project.
+- Application records, role sessions, decisions, and audit events remain browser-memory/local starter behavior; backend authentication and full database persistence are not implemented.
+- This package is a prototype only. Do not use real patient information or PHI. It is not validated clinical software and is not HIPAA-compliant.
+
+The tests above verify code parsing and API behavior in a controlled local test harness; they do not certify every end-user workflow or production deployment.

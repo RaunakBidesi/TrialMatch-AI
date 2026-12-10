@@ -1,0 +1,112 @@
+erDiagram
+    FACILITY ||--o{ PROVIDER : employs
+    FACILITY ||--o{ ENCOUNTER : hosts
+    FACILITY ||--o{ APP_USER : "has staff"
+    PROVIDER ||--o{ ENCOUNTER : sees
+    PROVIDER ||--o{ CLINICAL_EVENT : records
+    PATIENT ||--o{ ENCOUNTER : has
+    PATIENT ||--o{ CLINICAL_EVENT : has
+    PATIENT ||--o{ CLINICAL_NOTE : has
+    PATIENT ||--o{ GENOMIC_RESULT : has
+    PATIENT ||--o{ SCREENING_RESULT : "screened in"
+    ENCOUNTER ||--o{ CLINICAL_EVENT : contains
+    TRIAL ||--o{ ELIGIBILITY_CRITERION : defines
+    TRIAL ||--o{ SCREENING_RESULT : "screens for"
+    SCREENING_RESULT ||--o{ SCREENING_EVIDENCE : "backed by"
+    ELIGIBILITY_CRITERION ||--o{ SCREENING_EVIDENCE : "evaluated in"
+
+    FACILITY {
+        bigint facility_id PK
+        varchar name
+        varchar facility_type
+        varchar state
+    }
+    PROVIDER {
+        bigint provider_id PK
+        bigint facility_id FK
+        varchar specialty
+        varchar npi
+    }
+    PATIENT {
+        bigint patient_id PK
+        varchar mrn "TM-00000000"
+        varchar display_name
+        date date_of_birth
+        varchar sex
+        boolean deceased_flag
+        varchar primary_diagnosis "AML MDS ALL ..."
+    }
+    ENCOUNTER {
+        bigint encounter_id PK
+        bigint patient_id FK
+        timestamp encounter_date
+        varchar encounter_type
+        bigint facility_id FK
+        bigint provider_id FK
+    }
+    CLINICAL_EVENT {
+        bigint event_id PK
+        bigint patient_id FK
+        timestamp event_date
+        varchar event_type "DIAGNOSIS LAB VITAL ..."
+        varchar diagnosis_code
+        varchar lab_code
+        decimal lab_value
+        varchar medication_code
+        varchar procedure_code
+        bigint encounter_id FK
+    }
+    CLINICAL_NOTE {
+        bigint note_id PK
+        bigint patient_id FK
+        timestamp note_date
+        varchar note_type
+        text note_text
+    }
+    GENOMIC_RESULT {
+        bigint genomic_id PK
+        bigint patient_id FK
+        timestamp test_date
+        varchar gene
+        varchar variant
+        varchar result
+    }
+    TRIAL {
+        bigint trial_id PK
+        varchar nct_id
+        varchar protocol_code "AML-204"
+        varchar phase
+        varchar condition
+        varchar status
+    }
+    ELIGIBILITY_CRITERION {
+        bigint criterion_id PK
+        bigint trial_id FK
+        varchar criterion_type
+        varchar structured_field
+        varchar operator
+        varchar value
+        int max_age_days "freshness window"
+    }
+    SCREENING_RESULT {
+        bigint screening_id PK
+        bigint patient_id FK
+        bigint trial_id FK
+        decimal match_score
+        varchar screening_status
+        varchar engine_version
+        date as_of
+    }
+    SCREENING_EVIDENCE {
+        bigint evidence_id PK
+        bigint screening_id FK
+        bigint criterion_id FK
+        varchar result "PASS FAIL UNKNOWN"
+        varchar source_type
+        bigint source_id
+    }
+    APP_USER {
+        bigint user_id PK
+        bigint facility_id FK
+        varchar role
+    }

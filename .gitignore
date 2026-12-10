@@ -1,0 +1,35 @@
+# Secrets - never commit credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime state (demo SQLite DB, generated initial accounts, Ollama log)
+data/*
+!data/README.md
+
+# Generated million-row CSVs (regenerate with data_pipeline/generate_data.py)
+data_pipeline/output/*.csv
+data_pipeline/output-smoke/
+data_pipeline/output-reference/
+data_pipeline/output-scale-*/
+
+# Generated project page with filled-in sign-ins (plan1.1 S11)
+publish/
+
+# Test artifacts
+browser-tests*.log
+browser-tests*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/

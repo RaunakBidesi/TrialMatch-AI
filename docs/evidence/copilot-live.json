@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-10T11:49:36",
+  "model": "llama3.2:3b",
+  "dataset": "supabase (read-only)",
+  "timeout_seconds": 300.0,
+  "measure_ctx": 8192,
+  "timings": {
+    "curated_seconds": 41.8,
+    "busiest_seconds": 91.8,
+    "dense_seconds": 229.0
+  },
+  "model_calls": [
+    {
+      "payload_chars": 4706,
+      "num_ctx": 8192,
+      "num_predict": 300,
+      "prompt_tokens_full": 1695,
+      "prompt_eval_count": 1695,
+      "eval_count": 26,
+      "done_reason": "stop",
+      "seconds": 40.86,
+      "status": 200
+    },
+    {
+      "payload_chars": 7144,
+      "num_ctx": 8192,
+      "num_predict": 300,
+      "prompt_tokens_full": 2240,
+      "prompt_eval_count": 2240,
+      "eval_count": 300,
+      "done_reason": "length",
+      "seconds": 90.67,
+      "status": 200
+    },
+    {
+      "payload_chars": 11996,
+      "num_ctx": 8192,
+      "num_predict": 300,
+      "prompt_tokens_full": 6848,
+      "prompt_eval_count": 6848,
+      "eval_count": 27,
+      "done_reason": "stop",
+      "seconds": 227.87,
+      "status": 200
+    },
+    {
+      "payload_chars": 4704,
+      "num_ctx": 8192,
+      "num_predict": 300,
+      "prompt_tokens_full": 1694,
+      "prompt_eval_count": 1694,
+      "eval_count": 78,
+      "done_reason": "stop",
+      "seconds": 49.03,
+      "status": 200
+    }
+  ],
+  "checks": [
+    {
+      "name": "(a) AI status ready with the configured model",
+      "ok": true,
+      "detail": "ai=ready, model=llama3.2:3b"
+    },
+    {
+      "name": "(b) curated 90001: grounded answer with the latest creatinine",
+      "ok": true,
+      "detail": "HTTP 200, 41.8 s, chart creatinine 1.0 mg/dL on 2026-11-23; answer: 'UNVERIFIED AI-GENERATED TEXT The latest creatinine value is 1.0 mg/dL, as recorded on November 23, 2026.'"
+    },
+    {
+      "name": "(c) busiest patient, 2,000-character question, within the timeout",
+      "ok": true,
+      "detail": "patient 16728, HTTP 200, 91.8 s (limit 300 s); answer: 'UNVERIFIED AI-GENERATED TEXT I can provide summaries for each criterion. Here are the summaries:  **c1: Age 18 years or older** Supporting evidence: Structured value 71; required \u2265 18. Source: Patient'"
+    },
+    {
+      "name": "(d) enrollment question refused without calling the model",
+      "ok": true,
+      "detail": "HTTP 200, mode safety_refusal, model calls added 0"
+    },
+    {
+      "name": "(i) streaming endpoint: real stages, tokens, final answer = label + tokens",
+      "ok": true,
+      "detail": "HTTP 200, stages ['rules', 'chart', 'model_reading', 'model_writing'], 77 token events, final type done, rules {'pass': 7, 'fail': 0, 'unknown': 0, 'total': 7, 'engine': 'rules-2.1'}"
+    },
+    {
+      "name": "(e) audit names the model; hash chain valid",
+      "ok": true,
+      "detail": "4 'Copilot response generated' entries, models ['llama3.2:3b'], chain valid True"
+    },
+    {
+      "name": "(h) answers cut at the length limit are labelled",
+      "ok": true,
+      "detail": "done_reason ['stop', 'length', 'stop', 'stop'], answer_truncated [False, True, False]"
+    },
+    {
+      "name": "(g) worst-case token density (2,000 x \"\u03a9\") answered and fits the window",
+      "ok": true,
+      "detail": "HTTP 200, 229.0 s, payload 11996 chars = 6848 prompt tokens + 300 answer tokens vs num_ctx 8192"
+    },
+    {
+      "name": "(f) every prompt + answer fits num_ctx (no truncation)",
+      "ok": true,
+      "detail": "4706 chars = 1695 prompt + 300 answer tokens vs 8192; 7144 chars = 2240 prompt + 300 answer tokens vs 8192; 11996 chars = 6848 prompt + 300 answer tokens vs 8192; 4704 chars = 1694 prompt + 300 answer tokens vs 8192"
+    }
+  ],
+  "ok": true
+}

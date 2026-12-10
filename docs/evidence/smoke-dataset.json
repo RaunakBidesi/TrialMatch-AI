@@ -1,0 +1,68 @@
+{
+  "as_of": "2026-12-01",
+  "engine": "rules-2.1",
+  "counts": {
+    "patient": 50011,
+    "encounter": 250000,
+    "clinical_event": 1000000,
+    "clinical_note": 100000,
+    "genomic_result": 200425,
+    "trial": 100,
+    "eligibility_criterion": 843,
+    "screening_result": 24235,
+    "screening_evidence": 204176
+  },
+  "checks": [
+    {
+      "name": "backend is PostgreSQL",
+      "ok": true,
+      "detail": "postgres"
+    },
+    {
+      "name": "directory total = manifest",
+      "ok": true,
+      "detail": "50,011"
+    },
+    {
+      "name": "name search finds curated patient",
+      "ok": true,
+      "detail": "[90001]"
+    },
+    {
+      "name": "curated outcomes (live)",
+      "ok": true,
+      "detail": "11/11 match"
+    },
+    {
+      "name": "live evaluation == precomputed (sample)",
+      "ok": true,
+      "detail": "200/200 identical"
+    },
+    {
+      "name": "chart latency median < 2.5s",
+      "ok": true,
+      "detail": "median 0.32s, max 0.40s over 5 (incl. busiest patients)"
+    },
+    {
+      "name": "candidate scan (100 patients) median < 6.0s",
+      "ok": true,
+      "detail": "median 0.38s, max 7.39s; AML-204 population {25485}"
+    }
+  ],
+  "chart_seconds": [
+    0.22,
+    0.193,
+    0.319,
+    0.401,
+    0.384
+  ],
+  "scan_seconds": [
+    7.386,
+    0.395,
+    0.364,
+    0.378,
+    0.354
+  ],
+  "passed": 7,
+  "failed": 0
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrialMatch AI | Clinical Research Workspace</title>
+<style>
+:root{
+ --navy:#18324b;--navy2:#244b66;--teal:#16877f;--teal2:#e8f5f3;--mint:#cce9e3;
+ --ink:#203246;--muted:#718195;--line:#e4eaf0;--bg:#f3f6f9;--white:#fff;
+ --green:#18856f;--greenbg:#e9f6f1;--red:#c94b55;--redbg:#fff0f0;
+ --amber:#a87522;--amberbg:#fff7e8;--blue:#3f77a5;--bluebg:#edf5fb;
+ --purple:#526b85;--purplebg:#eff3f7;--shadow:0 10px 30px rgba(20,40,63,.055)
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex}.sidebar{width:252px;background:linear-gradient(180deg,#18324b,#10283c);color:#dce7ef;display:flex;flex-direction:column;padding:22px 15px;flex-shrink:0}
+.brand{display:flex;gap:11px;align-items:center;padding:3px 10px 23px}.logo{height:38px;width:38px;border-radius:12px;background:linear-gradient(145deg,#16877f,#3d9dba);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 7px 18px #081a2a66}.brand b{display:block;color:white;font-size:16px;letter-spacing:-.4px}.brand small{display:block;color:#9eb3c4;font-size:9px;letter-spacing:1.35px;text-transform:uppercase}
+.workspace{padding:10px 10px 14px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0a;margin:0 4px 16px}.workspace label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:#91a8ba;display:block;margin:0 0 6px}.workspace select{width:100%;background:#203c56;border:1px solid #ffffff25;color:white;border-radius:8px;padding:9px;font-size:12px}
+.navlabel{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#829aae;padding:12px 12px 6px}.nav{width:100%;border:0;background:transparent;color:#c2d0dc;text-align:left;display:flex;align-items:center;gap:11px;padding:10px 12px;margin:2px 0;border-radius:9px;font-size:12px}.nav:hover{background:#ffffff12;color:#fff}.nav.active{background:#24536a;color:#fff;box-shadow:inset 3px 0 #54c2b0}.nav .ico{width:19px;text-align:center;font-size:15px}.nav .count{margin-left:auto;background:#315a6c;color:#d9f4ef;border-radius:20px;padding:2px 7px;font-size:9px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 8px 0;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d9ece9;color:#176e69;font-weight:750;font-size:11px;flex-shrink:0}.sidefoot b{display:block;color:white;font-size:11px}.sidefoot small{color:#9eb3c4;font-size:10px}
+.main{min-width:0;flex:1}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.crumb{color:var(--muted);font-size:11px}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:13px}.demo{background:#fff5e3;border:1px solid #f0dfba;color:#95641d;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:700}.topuser{display:flex;align-items:center;gap:8px}.topuser small{display:block;color:var(--muted);font-size:10px}.content{padding:27px 30px 50px;max-width:1600px;margin:auto}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.eyebrow{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:6px}.head h1{font-size:25px;letter-spacing:-.8px;color:var(--navy);margin:0 0 5px}.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}[hidden]{display:none!important}.btn{border:1px solid var(--line);background:white;color:#385066;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.btn:hover{border-color:#9cc6c0;background:#fbfefd}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.primary:hover{background:#116d69}.btn.dark{background:var(--navy);border-color:var(--navy);color:white}.btn.danger{color:var(--red);border-color:#efd4d5;background:#fffafa}.btn.sm{padding:6px 9px;font-size:10px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:17px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.metric{padding:16px 17px}.metricline{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:650}.metricicon{height:31px;width:31px;border-radius:10px;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-size:15px}.metric strong{display:block;color:var(--navy);font-size:27px;letter-spacing:-1px;margin:8px 0 0}.metric small{color:var(--muted);font-size:10px}.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{overflow:hidden}.panelhead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h3{font-size:12px;color:var(--navy);margin:0}.panelbody{padding:16px 18px}.muted{color:var(--muted)}.tiny{font-size:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#fafcfd;color:#8190a0;text-transform:uppercase;letter-spacing:.7px;font-size:9px;padding:11px 13px;border-bottom:1px solid var(--line)}td{padding:12px 13px;border-bottom:1px solid #edf1f4;font-size:11px}tbody tr:hover{background:#f8fbfc}tbody tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:9px}.person b{display:block;font-size:11px;color:#273d51}.person small{display:block;color:var(--muted);font-size:9px}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.15px}.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.pass{background:var(--greenbg);color:var(--green)}.fail{background:var(--redbg);color:var(--red)}.unknown{background:var(--amberbg);color:var(--amber)}.review{background:var(--bluebg);color:var(--blue)}.purple{background:var(--purplebg);color:var(--purple)}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:13px;flex-wrap:wrap}.search{flex:1;min-width:190px}.search input,.field input,.field select,.field textarea,.toolbar select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font-size:11px;color:var(--ink);outline:none}.search input:focus,.field input:focus,.field textarea:focus{border-color:#7bb5ad;box-shadow:0 0 0 3px #147d7812}.toolbar select{width:auto;min-width:145px}.tag{font-size:9px;color:var(--muted);background:#f2f5f7;border-radius:5px;padding:4px 7px}.notice{padding:11px 13px;border:1px solid #efdfbd;background:#fff8eb;color:#8d641f;border-radius:9px;font-size:10px;margin-bottom:14px}.notice.info{border-color:#d8e5f1;background:#f3f8fc;color:#496a8c}.notice.good{border-color:#d5eae2;background:#f1faf6;color:#317a65}.twoCol{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:15px}.patienthero{padding:18px 20px;background:linear-gradient(110deg,#edf5f7,#f4f8fb);display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line)}.patienthero .avatar{width:47px;height:47px;font-size:14px}.patienthero h2{margin:0;color:var(--navy);font-size:17px}.patienthero p{margin:3px 0 0;color:var(--muted);font-size:10px}.tabs{display:flex;gap:18px;padding:0 18px;border-bottom:1px solid var(--line)}.tab{background:none;border:0;padding:12px 0;font-size:10px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}.tab.active{color:var(--teal);border-color:var(--teal)}.criterion{padding:12px 0;border-bottom:1px solid #edf1f4;display:flex;justify-content:space-between;gap:12px}.criterion:last-child{border:0}.criterion b{font-size:11px}.criterion p{font-size:10px;color:var(--muted);margin:4px 0}.evidence{padding:9px 11px;border-left:3px solid #8dbdb5;background:#f5faf9;border-radius:0 7px 7px 0;font-size:10px;color:#53697a;margin-top:7px}.timeline{border-left:2px solid #e2ece9;margin:4px 0 0 6px;padding-left:16px}.event{position:relative;padding:0 0 15px}.event:before{content:"";position:absolute;left:-22px;top:4px;width:8px;height:8px;border-radius:50%;background:#51a79b;border:2px solid white;box-shadow:0 0 0 1px #a4cbc4}.event b{font-size:10px}.event small{display:block;color:var(--muted);font-size:9px}.statrow{padding:12px 0;border-bottom:1px solid #edf1f4}.statrow:last-child{border:0}.statrow small{display:block;color:var(--muted);font-size:9px}.statrow b{display:block;color:var(--navy);font-size:16px;margin-top:3px}.bar{height:6px;background:#edf1f4;border-radius:9px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#16877f,#54b6a8);border-radius:9px}.queueitem{padding:13px 0;border-bottom:1px solid #edf1f4;display:flex;gap:11px;align-items:flex-start}.queueitem:last-child{border:0}.queueitem b{font-size:11px}.queueitem small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.queueitem .right{margin-left:auto;text-align:right}.callout{border-radius:10px;background:#f4f8fb;padding:13px;border:1px solid #e2ebf1}.callout b{font-size:11px}.callout p{font-size:10px;color:var(--muted);margin:5px 0 0}.modalback{display:none;position:fixed;inset:0;background:#10233899;z-index:20;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(560px,100%);background:white;border-radius:14px;box-shadow:0 25px 90px #07172766;overflow:hidden}.modalhead,.modalfoot{padding:15px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modalhead h3{font-size:14px;margin:0;color:var(--navy)}.modalbody{padding:18px 20px}.modalfoot{border:0;border-top:1px solid var(--line);justify-content:flex-end;gap:8px;background:#fafcfd}.field{margin-bottom:13px}.field label{display:block;font-size:10px;color:#53687a;font-weight:750;margin-bottom:5px}.field textarea{min-height:85px;resize:vertical}.toast{position:fixed;right:22px;bottom:22px;background:#17394b;color:#fff;border-radius:9px;padding:11px 15px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(9px);transition:.2s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.empty{text-align:center;padding:26px;color:var(--muted);font-size:11px}.roleintro{display:flex;align-items:center;gap:10px;margin-bottom:17px}.rolebadge{padding:5px 9px;border-radius:20px;background:#e8f3f2;color:#147d78;font-size:9px;font-weight:800}.permission{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #edf1f4;font-size:10px}.permission:last-child{border:0}.check{color:var(--green);font-weight:800}.cross{color:#b6c0c9}.minihead{font-size:10px;font-weight:800;color:var(--navy);margin:0 0 9px}.splitcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.statusflow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.flowbox{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;text-align:center}.flowbox b{font-size:9px;display:block}.flowbox small{font-size:8px;color:var(--muted)}.mobilemenu{display:none}
+@media(max-width:1050px){.sidebar{width:220px}.cards{grid-template-columns:repeat(2,1fr)}.content{padding:22px}.grid2,.twoCol{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{width:100%;padding:12px;min-height:0}.brand{padding:3px 5px 12px}.workspace{margin:0 0 10px}.navgroup{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav{white-space:nowrap;width:auto;padding:8px}.sidefoot{display:none}.topbar{padding:0 15px}.content{padding:18px 13px}.head{display:block}.actions{margin-top:12px}.cards{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px}.metric strong{font-size:22px}.grid3,.splitcards{grid-template-columns:1fr}.statusflow{grid-template-columns:1fr 1fr}}
+
+.login-screen{min-height:100vh;background:radial-gradient(circle at 12% 12%,#dcefeb 0,transparent 32%),radial-gradient(circle at 90% 85%,#e4eef5 0,transparent 34%),#f5f8fa;padding:42px 22px;display:flex;align-items:center;justify-content:center}
+.login-shell{width:min(1160px,100%);margin:auto}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:46px}.login-logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#16877f,#3d9dba);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 10px 22px #a84d9b35}.login-brand b{display:block;color:#18324b;font-size:18px}.login-brand small{display:block;color:#718195;font-size:9px;letter-spacing:1.6px}.login-copy{text-align:center;margin-bottom:28px}.login-copy h1{font-size:38px;letter-spacing:-1.5px;color:#18324b;margin:0 0 7px}.login-copy p{color:#718195;margin:0;font-size:13px}.login-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.login-card{background:#fff;border:1px solid #e2eaf0;border-radius:19px;padding:23px;box-shadow:0 15px 40px #18324b0c;position:relative;overflow:hidden}.login-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#18324b,#16877f)}.login-card.pi-login:before{background:linear-gradient(90deg,#244b66,#3f77a5)}.login-card.admin-login:before{background:linear-gradient(90deg,#526b85,#16877f)}.login-icon{width:43px;height:43px;border-radius:13px;background: #e8f5f3;color:#16877f;display:grid;place-items:center;font-size:20px;margin-bottom:16px}.pi-login .login-icon{background:#edf5fb;color:#3f77a5}.admin-login .login-icon{background:#fff4e9;color:#a87522}.login-tag{font-size:8px;font-weight:850;letter-spacing:1.3px;color:#16877f}.login-card h2{font-size:19px;color:#18324b;margin:5px 0}.login-card p{font-size:10px;color:#718195;min-height:32px;margin:0 0 17px}.login-card label{display:block;font-size:9px;color:#526b85;font-weight:750;margin:10px 0 5px}.login-card input{width:100%;padding:10px 11px;border:1px solid #dce7eb;border-radius:8px;font-size:11px;color:#18324b;background:#f8fbfc;outline:none}.login-card input:focus{border-color:#16877f;box-shadow:0 0 0 3px #16877f1a}.login-card button{margin-top:17px;width:100%;border:0;border-radius:9px;padding:11px 12px;color:white;background:linear-gradient(100deg,#18324b,#16877f);font-weight:750;font-size:10px;display:flex;justify-content:space-between}.pi-login button{background:linear-gradient(100deg,#244b66,#3f77a5)}.admin-login button{background:linear-gradient(100deg,#526b85,#16877f)}.login-foot{display:flex;justify-content:space-between;color:#9b8ba1;font-size:9px;margin-top:22px}.login-error{display:none;margin:0 auto 15px;max-width:600px;background:#fff0f1;border:1px solid #f4cbd1;color:#b52f53;padding:10px 13px;border-radius:9px;font-size:11px}
+@media(max-width:850px){.login-grid{grid-template-columns:1fr;max-width:500px;margin:auto}.login-card p{min-height:0}.login-brand{margin-bottom:28px}.login-copy h1{font-size:30px}.login-foot{display:block;text-align:center;line-height:2}.login-screen{padding:25px 14px}}
+
+
+/* AI copilot */
+.ai-launch{position:fixed;right:22px;bottom:22px;z-index:18;border:0;border-radius:999px;background:linear-gradient(135deg,#18324b,#16877f);color:#fff;padding:13px 18px;font-weight:800;font-size:12px;box-shadow:0 12px 32px #18324b40;display:flex;align-items:center;gap:9px}
+.ai-panel{display:none;position:fixed;right:22px;bottom:82px;width:min(460px,calc(100vw - 28px));height:min(680px,calc(100vh - 115px));z-index:19;background:#fff;border:1px solid #dce7eb;border-radius:16px;box-shadow:0 24px 80px #10233840;overflow:hidden;flex-direction:column}
+.ai-panel.open{display:flex}.ai-head{padding:15px 17px;background:#18324b;color:white;display:flex;align-items:center;justify-content:space-between}
+.ai-head b{font-size:13px}.ai-head small{display:block;color:#bcd2df;font-size:10px;margin-top:3px}
+.ai-body{padding:15px;overflow:auto;flex:1;background:#f7fafb}.ai-msg{padding:11px 12px;border-radius:11px;margin:0 0 10px;font-size:11px;line-height:1.55;white-space:pre-wrap}.ai-msg.bot{background:#fff;border:1px solid #e2eaf0;color:#294258}.ai-msg.user{background:#e8f5f3;color:#185c58;margin-left:34px}
+.ai-controls{padding:13px;border-top:1px solid #e5ebef;background:white}.ai-controls select,.ai-controls textarea{width:100%;border:1px solid #dce7eb;border-radius:8px;padding:9px;font:11px inherit;margin-bottom:8px;color:#203246}.ai-controls textarea{height:66px;resize:vertical}.ai-actions{display:flex;gap:7px}.ai-actions button{border:0;border-radius:8px;padding:9px 11px;font-size:10px;font-weight:800}.ai-send{background:#16877f;color:white;flex:1}.ai-analyze{background:#edf5fb;color:#244b66}.ai-status{font-size:9px;color:#718195;margin-top:7px}
+.ai-progress{margin-top:8px;border:1px solid #dce7eb;border-radius:8px;padding:8px 10px;background:#f7fafb;font-size:10px;color:#294258}.ai-progress.ok{border-color:#bfe3d6}.ai-progress.bad{border-color:#f0c4c4;background:#fdf5f5}
+.ai-progress-head{display:flex;align-items:center;gap:7px}.ai-progress-time{margin-left:auto;color:#718195;font-variant-numeric:tabular-nums}
+.ai-spinner{width:12px;height:12px;border:2px solid #cfe3e1;border-top-color:#16877f;border-radius:50%;display:none;animation:aispin .8s linear infinite}.ai-progress.busy .ai-spinner{display:inline-block}
+.ai-progress-steps{list-style:none;margin:6px 0 0;padding:0}.ai-progress-steps li{padding:2px 0 2px 17px;position:relative;color:#718195}.ai-progress-steps li::before{position:absolute;left:0;top:2px;width:12px;text-align:center}
+.ai-progress-steps li.done::before{content:'✓';color:#16877f;font-weight:800}.ai-progress-steps li.now{color:#203246;font-weight:700}.ai-progress-steps li.now::before{content:'';top:4px;left:1px;width:8px;height:8px;border:2px solid #cfe3e1;border-top-color:#16877f;border-radius:50%;animation:aispin .8s linear infinite}.ai-progress-steps li.failed::before{content:'✕';color:#b4383a;font-weight:800}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.ai-offer{border:1px solid #bfe3d6;background:#eef8f5;border-radius:11px;padding:11px 12px;margin:0 0 10px;font-size:11px;color:#185c58}.ai-offer p{margin:0 0 5px;font-weight:700}.ai-offer small{display:block;color:#4f6b78;margin-bottom:8px}
+.ai-offer-actions{display:flex;gap:7px}.ai-offer-actions button{border:0;border-radius:8px;padding:7px 11px;font-size:10px;font-weight:800;cursor:pointer}.ai-offer-yes{background:#16877f;color:#fff}.ai-offer-no{background:#fff;color:#294258;border:1px solid #dce7eb!important}.ai-offer-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.ai-launch{right:12px;bottom:12px}.ai-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:calc(100vh - 90px)}}
+
+
+.deploy-state{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.deploy-chip{font-size:9px;border-radius:30px;padding:5px 9px;background:#edf5fb;color:#355c7b;font-weight:750}
+.deploy-chip.ok{background:#e9f6f1;color:#18856f}
+.deploy-chip.warn{background:#fff7e8;color:#a87522}
+@media(max-width:720px){.topbar{height:auto;min-height:66px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}.topright{flex-wrap:wrap;gap:7px}.demo{font-size:8px}}
+
+.dashboard-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px}.dashboard-toolbar label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:5px}.dashboard-toolbar select{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 12px;color:var(--ink);font-size:11px}.dashboard-toolbar .dash-auto{display:flex;align-items:center;gap:6px;padding:8px 0;margin:0}.dash-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:16px}.dash-tile{border:0;text-align:left;display:block;width:100%;background:transparent;padding:0;color:inherit}.dash-tile:focus-visible{outline:3px solid #16877f;outline-offset:6px;border-radius:6px}.dash-chart{height:184px;display:flex;align-items:end;gap:5px;overflow:auto;border-bottom:1px solid var(--line);padding-top:20px}.dash-bar{height:100%;min-width:8px;flex:1;background:transparent;border:0;padding:0;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative}.dash-bar span{display:block;width:100%;background:linear-gradient(0deg,#16877f,#69bab0);border-radius:5px 5px 0 0;min-height:3px;transition:height .25s}.dash-bar:hover span,.dash-bar:focus span{background:#244b66}.dash-bar small{font-size:9px;color:var(--muted);margin-bottom:5px}.dash-axis{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);padding-top:9px}.dash-role{width:100%;background:none;border:0;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}.dash-role b{font-size:12px}.dash-role small{font-size:10px;float:right;color:var(--muted)}.dash-role .bar{margin-top:9px}.dash-details{padding:10px 18px;background:#f8fafc;border-top:1px solid var(--line);font-size:10px}.dash-details pre{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}.dash-service{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.dash-service:last-child{border:0}.dash-service b{font-size:11px}.dash-service small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.dash-activity{display:flex;width:100%;justify-content:space-between;gap:15px;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;text-align:left;color:var(--ink)}.dash-activity:hover{background:#f4faf8}.dash-activity b{font-size:11px;display:block}.dash-activity small{font-size:10px;color:var(--muted)}.dash-dot{height:9px;width:9px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:8px}
+@media(max-width:1050px){.dash-grid{grid-template-columns:1fr}}@media(max-width:720px){.dashboard-toolbar{gap:9px}.dashboard-toolbar>div{flex:1}.dashboard-toolbar select{width:100%}.dash-chart{height:150px}.dash-activity{flex-wrap:wrap;gap:4px}}
+
+.ds-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #e5ebef;font-size:11px}
+.ds-pager .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ds-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ds-filters input,.ds-filters select{padding:7px 9px;border:1px solid #d6dde3;border-radius:8px;font:inherit;font-size:11px}
+.ds-filters input[type=number]{width:74px}
+.spark{vertical-align:middle}
+.note-text{white-space:pre-wrap;font-size:11px;line-height:1.45;margin:4px 0 0}
+.badge-dead{background:#f3e3e3;color:#8a2c2c}
+.ds-flag{color:#a05a00;font-weight:800}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+ <div class="login-shell">
+  <div class="login-brand"><div class="login-logo">✚</div><div><b>TrialMatch AI</b><small>CLINICAL RESEARCH PLATFORM</small></div></div>
+  <div class="login-copy"><div class="eyebrow">SECURE WORKSPACE ACCESS</div><h1>Welcome back.</h1><p>Sign in to your dedicated clinical research workspace.</p></div>
+  <div class="login-grid">
+   <section class="login-card crc-login">
+    <div class="login-icon">♙</div><span class="login-tag">CARE COORDINATION</span><h2>Coordinator</h2><p>Patient records, trial matching and first-pass screening.</p>
+    <label>Email address</label><input id="loginCrcEmail" type="email" value="sarah.chen@trialmatch.local">
+    <label>Password</label><input id="loginCrcPass" type="password" placeholder="Enter your password"><div class="tiny muted">Use the private account credentials generated on first startup.</div>
+    <button data-click="loginAs('crc')">Sign in as Coordinator <span>→</span></button>
+   </section>
+   <section class="login-card pi-login">
+    <div class="login-icon">⚕</div><span class="login-tag">MEDICAL OVERSIGHT</span><h2>Investigator</h2><p>Escalated candidate reviews and documented medical decisions.</p>
+    <label>Email address</label><input id="loginPiEmail" type="email" value="mrivera@trialmatch.local">
+    <label>Password</label><input id="loginPiPass" type="password" placeholder="Enter your password"><div class="tiny muted">Use the private account credentials generated on first startup.</div>
+    <button data-click="loginAs('pi')">Sign in as Investigator <span>→</span></button>
+   </section>
+   <section class="login-card admin-login">
+    <div class="login-icon">⚙</div><span class="login-tag">PLATFORM OPERATIONS</span><h2>Administrator</h2><p>User accounts, access governance, audit and configuration.</p>
+    <label>Email address</label><input id="loginAdminEmail" type="email" value="alex.morgan@trialmatch.local">
+    <label>Password</label><input id="loginAdminPass" type="password" placeholder="Enter your password"><div class="tiny muted">Use the private account credentials generated on first startup.</div>
+    <button data-click="loginAs('admin')">Sign in as Administrator <span>→</span></button>
+   </section>
+  </div>
+  <div class="login-foot"><span>● Secure workspace access</span><span>Role-specific access · No shared dashboard</span></div>
+ </div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✚</div><div><b>TrialMatch AI</b><small>Clinical research workspace</small></div></div>
+ <div class="workspace" id="signedInCard"><label>Authenticated workspace</label><div style="display:flex;align-items:center;gap:9px"><div class="avatar" id="workspaceAvatar">SC</div><div><b id="workspaceRole" style="font-size:11px;color:white">Coordinator workspace</b><small style="display:block;color:#d8c4e8;font-size:9px">Signed in</small></div></div><button class="btn sm" style="width:100%;justify-content:center;margin-top:11px;background:#ffffff14;border-color:#ffffff30;color:white" data-click="logout()">Sign out</button></div>
+ <div id="navigation"></div>
+ <div class="sidefoot"><div class="avatar" id="sideAvatar">SC</div><div><b id="sideName">Sarah Chen</b><small id="sideRole">Clinical Research Coordinator</small></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Workspace <span style="padding:0 6px">/</span><b id="crumb">Overview</b></div><div class="topright"><span class="demo">● SYNTHETIC EVALUATION</span><button class="btn sm" data-click="openPassword()">Change password</button><div class="topuser"><div class="avatar" id="topAvatar">SC</div><div><b id="topName" style="font-size:10px">Sarah Chen</b><small id="topRole">CRC</small></div></div></div></header>
+ <div class="content" id="content">
+  <!-- CRC -->
+  <section class="page active" id="crc-home">
+   <div class="head"><div><div class="eyebrow">Clinical operations · coordinator workspace</div><h1>Coordinator overview</h1><div class="sub">Your screening activity and patient triage at a glance.</div></div><div class="actions"><button class="btn" data-click="go('crc-patients')">＋ Find patients</button><button class="btn primary" data-click="startScreening()">▶ Run screening</button></div></div>
+   <div class="cards" id="crcMetrics"></div>
+   <div class="grid2"><div class="panel"><div class="panelhead"><h3>My screening queue</h3><button class="btn sm" data-click="go('crc-queue')">View all →</button></div><div class="tablewrap"><table><thead><tr><th>Patient</th><th>Trial</th><th>Evidence</th><th>Workflow status</th><th></th></tr></thead><tbody id="crcRecent"></tbody></table></div></div>
+   <div class="panel"><div class="panelhead"><h3>Coordinator priorities</h3><span class="tag">Today</span></div><div class="panelbody" id="crcPriorities"></div></div></div>
+   <div class="panel" style="margin-top:15px"><div class="panelhead"><h3>Active recruiting trials</h3><button class="btn sm" data-click="go('crc-trials')">Browse trials →</button></div><div class="panelbody" id="crcTrialHighlights"></div></div>
+  </section>
+  <section class="page" id="crc-queue">
+   <div class="head"><div><div class="eyebrow">Coordinator workspace</div><h1>Screening queue</h1><div class="sub">Review automated candidate matches, triage evidence, and route ambiguous cases to the investigator.</div></div><button class="btn primary" data-click="startScreening()">＋ New screening</button></div>
+   <div class="notice info">CRC actions are limited to first-pass triage. Medical clearance is reserved for the PI / Sub-I.</div>
+   <div class="toolbar"><div class="search"><input id="queueSearch" placeholder="Search patient, MRN or trial…" data-input="renderQueue()"></div><select id="queueFilter" data-change="renderQueue()"><option value="all">All statuses</option><option value="AUTO">Automated match</option><option value="CRC">CRC reviewed</option><option value="PENDING_MD_REVIEW">Pending MD review</option><option value="READY_FOR_OUTREACH">Ready for outreach</option><option value="NOT_ELIGIBLE">Not eligible</option></select></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Patient</th><th>Trial</th><th>Pass</th><th>Fail</th><th>Unknown</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead><tbody id="queueRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="crc-patients">
+   <div class="head"><div><div class="eyebrow">Patient records</div><h1>Patient directory</h1><div class="sub">Search patient records and open the longitudinal chart.</div></div><span class="tag">Patient records</span></div>
+   <div id="crcDirectory"></div>
+  </section>
+  <section class="page" id="crc-candidates"><div id="candidateView"></div></section>
+  <section class="page" id="crc-trials">
+   <div class="head"><div><div class="eyebrow">Protocol library</div><h1>Clinical trials</h1><div class="sub">Browse recruiting protocols and inspect eligibility criteria.</div></div><button class="btn" data-click="toast('Trial ingestion is a planned backend integration.')">＋ Import protocol</button></div>
+   <div class="toolbar"><div class="search"><input id="trialSearch" placeholder="Search trial title, NCT ID or condition…" data-input="renderTrials()"></div><select id="trialStatus" data-change="renderTrials()"><option value="all">All statuses</option><option>Recruiting</option><option>Active, not recruiting</option><option>Not yet recruiting</option><option>Completed</option></select></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Protocol</th><th>Phase</th><th>Condition</th><th>Recruitment</th><th>Candidate count</th><th></th></tr></thead><tbody id="trialRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="crc-chart"><div id="patientChart"></div></section>
+  <section class="page" id="crc-dossier"><div id="screenDossier"></div></section>
+  <!-- PI -->
+  <section class="page" id="pi-home">
+   <div class="head"><div><div class="eyebrow">Medical oversight · investigator workspace</div><h1>Investigator overview</h1><div class="sub">Review escalated candidates and make documented medical pre-clearance decisions.</div></div><button class="btn primary" data-click="go('pi-review')">Review escalations →</button></div>
+   <div class="cards" id="piMetrics"></div>
+   <div class="grid2"><div class="panel"><div class="panelhead"><h3>Cases awaiting medical review</h3><span class="tag">PI action required</span></div><div id="piHomeQueue" class="panelbody"></div></div><div class="panel"><div class="panelhead"><h3>Decision integrity</h3></div><div class="panelbody"><div class="callout"><b>Medical authority stays with the investigator</b><p>AI summarizes evidence and flags uncertainty. Only an authorized PI / Sub-I can resolve escalated cases and record medical clearance or exclusion.</p></div><div class="statrow"><small>Decisions require rationale</small><b>100% documented</b></div><div class="statrow"><small>AI autonomous clearance</small><b>Disabled</b></div></div></div></div>
+   <div class="panel" style="margin-top:15px"><div class="panelhead"><h3>Recent investigator decisions</h3><button class="btn sm" data-click="go('pi-decisions')">Decision history →</button></div><div class="tablewrap"><table><thead><tr><th>Patient</th><th>Trial</th><th>Decision</th><th>Reviewer</th><th>Rationale</th></tr></thead><tbody id="piRecentDecisions"></tbody></table></div></div>
+  </section>
+  <section class="page" id="pi-review">
+   <div class="head"><div><div class="eyebrow">Investigator workspace</div><h1>Medical review queue</h1><div class="sub">Only escalated cases are presented for medical determination.</div></div></div>
+   <div class="notice">The PI / Sub-I resolves UNKNOWN criteria and records APPROVED_FOR_CONTACT or MEDICALLY_EXCLUDED with a documented rationale.</div>
+   <div class="toolbar"><div class="search"><input id="piSearch" placeholder="Search escalated patient or trial…" data-input="renderPIQueue()"></div><span class="tag">Pending physician review</span></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Patient</th><th>Trial</th><th>Pass / Fail / Unknown</th><th>Escalation reason</th><th>Updated</th><th></th></tr></thead><tbody id="piQueueRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="pi-evidence"><div id="piEvidence"></div></section>
+  <section class="page" id="pi-decisions">
+   <div class="head"><div><div class="eyebrow">Medical governance</div><h1>Decision history</h1><div class="sub">Documented investigator outcomes for escalated candidates.</div></div></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Patient</th><th>Trial</th><th>Final status</th><th>Investigator</th><th>Rationale</th><th>Timestamp</th></tr></thead><tbody id="decisionRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="pi-chart"><div id="piPatientChart"></div></section>
+  <section class="page" id="pi-patients">
+   <div class="head"><div><div class="eyebrow">Patient records</div><h1>Patient directory</h1><div class="sub">Search the synthetic patient population and open the longitudinal chart.</div></div><span class="tag">Read only</span></div>
+   <div id="piDirectory"></div>
+  </section>
+  <!-- ADMIN -->
+  <section class="page" id="admin-home">
+   <div class="head"><div><div class="eyebrow">Platform operations · administrator workspace</div><h1>System administration</h1><div class="sub">Manage access, monitor platform operations, and inspect the audit trail.</div></div><button class="btn primary" data-click="go('admin-users')">＋ Manage users</button></div>
+   <div class="dashboard-toolbar">
+    <div><label for="dashDays">Reporting window</label><select id="dashDays" data-change="refreshDashboard()"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="1">Today</option></select></div>
+    <div><label for="dashKind">Activity type</label><select id="dashKind" data-change="refreshDashboard()"><option value="all">All activity</option><option value="access">Access & security</option><option value="screening">Screening</option><option value="decision">Medical decisions</option><option value="system">System</option></select></div>
+    <button class="btn primary" id="dashRefresh" data-click="refreshDashboard()">↻ Refresh dashboard</button>
+    <label class="dash-auto"><input id="dashAuto" type="checkbox" data-change="toggleDashboardRefresh()"> Refresh every 30s</label>
+    <span id="dashUpdated" class="tiny muted" aria-live="polite">Loading recorded activity…</span>
+   </div>
+   <div id="dashboardError" class="notice" hidden role="status"></div>
+   <div class="cards" id="adminMetrics"></div>
+   <div class="dash-grid"><div class="panel"><div class="panelhead"><div><h3>Workspace activity</h3><small class="muted tiny">Recorded audit events · select a day to inspect the log</small></div><span id="dashEventTotal" class="tag"></span></div><div class="panelbody"><div id="dashChart" class="dash-chart" aria-label="Daily activity chart"></div><div class="dash-axis"><span id="dashStart"></span><span id="dashEnd"></span></div></div></div>
+   <div class="panel"><div class="panelhead"><h3>Access by role</h3><button class="btn sm" data-click="go('admin-permissions')">Permissions</button></div><div class="panelbody" id="dashRoles"></div></div></div>
+   <div class="dash-grid" style="margin-top:16px"><div class="panel"><div class="panelhead"><h3>Connected services</h3><button class="btn sm" data-click="showSystem()">Refresh system health</button></div><div class="panelbody" id="dashServices"></div><details class="dash-details"><summary>Technical health details</summary><pre id="systemStatus"></pre></details></div>
+   <div class="panel"><div class="panelhead"><h3>Screening workflow</h3><span class="tag">Aggregate counts only</span></div><div class="panelbody" id="dashWorkflow"></div></div></div>
+   <div class="panel" style="margin-top:16px"><div class="panelhead"><div><h3>Recent recorded activity</h3><small class="muted tiny">Filtered by the selected window and activity type</small></div><button class="btn sm" data-click="openDashboardAudit()">Open audit log →</button></div><div class="panelbody" id="dashRecent"></div></div>
+
+  </section>
+  <section class="page" id="admin-users">
+   <div class="head"><div><div class="eyebrow">Identity & access management</div><h1>User management</h1><div class="sub">Create user accounts and assign application roles.</div></div><button class="btn primary" data-click="openUserModal()">＋ Add user</button></div>
+   <div class="notice info">Role assignment controls the workspace and allowed actions. This role-based workspace controls are reflected in the interface. Enforce authorization at the API and database layer.</div>
+   <div class="toolbar"><label for="userRoleFilter">Show role</label><select id="userRoleFilter" data-change="renderUsers()"><option value="all">All roles</option><option value="crc">Coordinators</option><option value="pi">Investigators</option><option value="admin">Administrators</option></select></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Account</th><th>Last activity</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="admin-permissions">
+   <div class="head"><div><div class="eyebrow">Access control</div><h1>Role permissions</h1><div class="sub">Review the permission boundaries defined for each user type.</div></div></div>
+   <div class="notice">This permission matrix reflects the responsibilities defined for TrialMatch AI. Authorization policies must also be enforced by the connected identity provider, API, and database.</div>
+   <div class="grid3" id="permissionCards"></div>
+  </section>
+  <section class="page" id="admin-scale">
+   <div class="head"><div><div class="eyebrow">Database engineering</div><h1>Performance at scale</h1><div class="sub">The same queries measured on 10K, 100K and 1M clinical events, with and without indexes (saved benchmark run).</div></div><button class="btn" data-click="renderScale()">Reload</button></div>
+   <div id="scaleReport"></div>
+  </section>
+  <section class="page" id="admin-audit">
+   <div class="head"><div><div class="eyebrow">Governance & traceability</div><h1>Audit log</h1><div class="sub">Every screening status transition and administrative action is recorded in the application activity log.</div></div><button class="btn" data-click="exportAudit()">↓ Export CSV</button></div>
+   <div class="toolbar"><div class="search"><input id="auditSearch" placeholder="Search actor, action or record…" data-input="renderAudit()"></div><select id="auditType" data-change="renderAudit()"><option value="all">All activity</option><option value="screening">Screening</option><option value="access">Access management</option><option value="decision">Investigator decisions</option></select></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="admin-pipeline">
+   <div class="head"><div><div class="eyebrow">Data operations</div><h1>Pipeline & indexing</h1><div class="sub">Inspect the proposed ingestion and screening pipeline stages.</div></div><button class="btn primary" data-click="showSystem()">Check connected services</button></div>
+   <div class="notice info">Pipeline controls are simulated. No external clinical data is ingested by this standalone prototype.</div>
+   <div class="panel"><div class="panelhead"><h3>Proposed processing stages</h3><span class="tag">Architecture view</span></div><div class="panelbody" id="pipelineRows"></div></div>
+  </section>
+  <section class="page" id="admin-reference">
+   <div class="head"><div><div class="eyebrow">Configuration</div><h1>Reference data</h1><div class="sub">Review controlled vocabularies and allowed workflow states.</div></div></div>
+   <div class="grid2"><div class="panel"><div class="panelhead"><h3>Screening status enum</h3></div><div class="panelbody" id="stateRows"></div></div><div class="panel"><div class="panelhead"><h3>Evidence result vocabulary</h3></div><div class="panelbody"><div class="statrow"><b>PASS</b><small>Evidence supports criterion</small></div><div class="statrow"><b>FAIL</b><small>Evidence contradicts criterion</small></div><div class="statrow"><b>UNKNOWN</b><small>Evidence is missing, insufficient or ambiguous</small></div></div></div></div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Review</h3><button class="btn sm" data-click="closeModal()">✕</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- AI Copilot controls -->
+<button id="aiLauncher" class="ai-launch" type="button" data-click="toggleAIPanel()" aria-label="Open TrialMatch AI Copilot">
+  <span aria-hidden="true">✦</span> TrialMatch AI Copilot
+</button>
+<section id="aiPanel" class="ai-panel" role="dialog" aria-label="TrialMatch AI Copilot">
+  <div class="ai-head">
+    <div><b>TrialMatch AI Copilot</b><small>Clinical research screening assistant</small></div>
+    <button type="button" data-click="toggleAIPanel()" aria-label="Close AI Copilot" style="border:0;background:#ffffff20;color:white;border-radius:7px;padding:6px 10px">✕</button>
+  </div>
+  <div class="ai-controls" style="border-top:0;border-bottom:1px solid #e5ebef">
+    <label for="aiPatient" style="display:block;font-size:10px;font-weight:750;margin-bottom:5px">Patient</label>
+    <input id="aiPatientSearch" placeholder="Find a patient by name or MRN, then press Enter" data-change="aiSearchPatients(this.value)" style="margin-bottom:5px">
+    <select id="aiPatient"></select>
+    <label for="aiTrial" style="display:block;font-size:10px;font-weight:750;margin:2px 0 5px">Clinical trial</label>
+    <select id="aiTrial"></select>
+    <div class="ai-actions">
+      <button class="ai-analyze" type="button" data-click="runAIAnalysis()">Analyze eligibility</button>
+    </div>
+  </div>
+  <div id="aiMessages" class="ai-body">
+    <div class="ai-msg bot">Hello. I can organize the selected patient and protocol information, summarize evidence, and identify missing information for coordinator review. I cannot make medical or enrollment decisions.</div>
+  </div>
+  <div class="ai-controls">
+    <textarea id="aiPrompt" placeholder="Ask about the selected patient, trial criteria, or missing evidence…"></textarea>
+    <div class="ai-actions"><button class="ai-send" type="button" data-click="askAICopilot()">Ask AI</button></div>
+    <div id="aiStatus" class="ai-status">Checking AI service…</div>
+  </div>
+</section>
+
+<script src="/assets/app.js" defer></script>
+</body></html>

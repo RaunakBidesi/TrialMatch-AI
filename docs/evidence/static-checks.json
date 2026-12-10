@@ -1,0 +1,20 @@
+[
+  {
+    "check": "python_compile",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "check": "javascript_syntax",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "check": "bash_syntax",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  }
+]

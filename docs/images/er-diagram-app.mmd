@@ -1,0 +1,49 @@
+erDiagram
+    USERS ||--o{ SESSIONS : "signs in"
+    PATIENTS ||--o{ SCREENINGS : "screened in"
+    TRIALS ||--o{ SCREENINGS : "screens for"
+    SCREENINGS ||--o{ DECISIONS : "decided by PI"
+
+    USERS {
+        text id PK
+        text email UK
+        text role "crc pi admin"
+        int active
+        text hash "scrypt + salt"
+    }
+    SESSIONS {
+        text token PK "sha256 of the cookie token"
+        text user_id FK
+        float expires
+        text csrf
+    }
+    PATIENTS {
+        text id PK "MRN"
+        text payload "snapshot from trialmatch_project"
+    }
+    TRIALS {
+        text id PK "protocol code"
+        text payload "criteria snapshot"
+    }
+    SCREENINGS {
+        text id PK
+        text patient FK
+        text trial FK
+        text payload "status, criteria, version, notes"
+    }
+    DECISIONS {
+        bigint id PK
+        text screening FK
+        text payload "PI decision + rationale"
+    }
+    AUDIT {
+        bigint id PK
+        text payload
+        text prev "previous hash"
+        text hash "sha256(prev + payload)"
+    }
+    ATTEMPTS {
+        text key PK "email: or ip:"
+        int count
+        float until
+    }
